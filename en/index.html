@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UW Math 126 · Autumn 2026 · Final Exam Knowledge Tree</title>
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f4ef; --ink:#1c1c1e; --mute:#5f6368; --line:#b9b6ad;
+    --c12:#2563eb; --c13:#059669; --c14:#ea580c; --c11:#9333ea;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:16px;line-height:1.7;display:flex;flex-direction:column}
+  header{padding:14px 22px;background:#fff;border-bottom:1px solid #e4e2db;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+  header h1{font-size:21px;margin:0;font-weight:700}
+  .legend span{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:14px;color:var(--mute)}
+  .legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+  .tools button{font:inherit;font-size:14px;border:1px solid #d6d3ca;background:#fff;border-radius:8px;padding:3px 12px;cursor:pointer}
+  .tools button:hover{background:#f0eee7}
+  .tools a.lang{font:inherit;font-size:14px;border:1px solid #d6d3ca;background:#fff;border-radius:8px;padding:3px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
+  .tools a.lang:hover{background:#f0eee7}
+  main{flex:1;display:flex;min-height:0}
+  #stage{flex:1;overflow:auto;position:relative}
+  #canvas{position:relative;transform-origin:0 0}
+  svg#edges{position:absolute;left:0;top:0;overflow:visible}
+  path.e{fill:none;stroke:var(--line);stroke-width:2.2;transition:.2s}
+  path.e.hl{stroke:#d1342f;stroke-width:3.4}
+  path.e.dim{opacity:.15}
+  .elab{position:absolute;transform:translate(-50%,-50%);background:var(--bg);color:#6b6860;font-size:12.5px;padding:0 6px;border-radius:6px;white-space:nowrap;pointer-events:none;transition:.2s}
+  .elab.hl{background:#d1342f;color:#fff;z-index:5}
+  .elab.dim{opacity:.15}
+  .node{position:absolute;width:200px;background:#fff;border-radius:12px;border:1.5px solid #e2dfd6;border-top:6px solid var(--c);padding:7px 12px 9px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.06);transition:.2s;z-index:2}
+  .node:hover{box-shadow:0 4px 14px rgba(0,0,0,.12);transform:translateY(-1px)}
+  .node .t{font-weight:700;font-size:16.5px;line-height:1.35}
+  .node .s{font-size:12.5px;color:var(--mute)}
+  .node .star{color:#e2a400;font-size:13px;margin-left:4px}
+  .node .f{font-size:13.5px;margin-top:3px;color:#333;overflow:hidden}
+  .node.active{box-shadow:0 0 0 3px var(--c),0 6px 18px rgba(0,0,0,.15)}
+  .node.dim{opacity:.28}
+  .node.on-path{box-shadow:0 0 0 3px #d1342f}
+  .chtag{position:absolute;font-weight:700;font-size:15px;color:var(--c);letter-spacing:.5px}
+  aside{position:fixed;right:0;bottom:0;top:var(--hh,64px);z-index:20;width:460px;box-shadow:-8px 0 24px rgba(0,0,0,.08);transition:transform .25s,width .25s;font-size:17px;line-height:1.85;background:#fff;border-left:1px solid #e4e2db;overflow:auto;padding:18px 24px 40px}
+  aside h2{margin:0 0 2px;font-size:22px}
+  aside h3{font-size:15px;margin:18px 0 4px;color:var(--mute);letter-spacing:.5px}
+  aside p{margin:4px 0}
+  aside ul{margin:4px 0;padding-left:20px}
+  aside li{margin:3px 0}
+  .sec{font-size:14px;color:var(--mute)}
+  .box{border-radius:10px;padding:8px 12px;margin:6px 0}
+  .box.derive{background:#fff4e8;border-left:4px solid var(--c14)}
+  .box.intu{background:#eef6ff;border-left:4px solid var(--c12)}
+  .box.f{background:#f7f7f4;border:1px solid #ebe9e2;overflow-x:auto}
+  .box.trap{background:#fdeeee;border-left:4px solid #d1342f}
+  .chip{display:inline-block;font-size:13.5px;border-radius:999px;padding:1px 10px;margin:3px 4px 3px 0;color:#fff;cursor:pointer;background:var(--c)}
+  .chip small{opacity:.85}
+  .path-btn{display:block;width:100%;text-align:left;font:inherit;font-size:14.5px;border:1px solid #e4e2db;background:#faf9f6;border-radius:10px;padding:8px 12px;margin:6px 0;cursor:pointer}
+  .path-btn:hover,.path-btn.on{border-color:#d1342f;background:#fff1f0}
+  .path-btn b{color:#d1342f}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+  th,td{border:1px solid #e4e2db;padding:5px 8px;text-align:left;vertical-align:top}
+  th{background:#f5f4ef}
+  .katex{font-size:1.08em}
+  .node .katex{font-size:1em}
+  aside.big{width:min(920px,62vw)}
+  aside.wide{width:94vw}
+  aside.closed{transform:translateX(105%)}
+  .close{float:right;font:inherit;font-size:14px;border:1px solid #d6d3ca;background:#fff;border-radius:8px;padding:2px 12px;cursor:pointer;margin-left:6px}
+  .node .t{font-size:17.5px} .node .s{font-size:13.5px} .node .f{font-size:14.5px} .elab{font-size:13.5px}
+  aside h2{font-size:26px}
+  aside h3{font-size:16px;margin-top:26px;padding-bottom:3px;border-bottom:2px solid #eeece6;color:#444}
+  .box.plain{background:#fbfaf7;border:1px solid #ebe9e2;padding:10px 16px}
+  .box.plain p{margin:8px 0}
+  ol.steps{margin:6px 0;padding-left:24px}
+  ol.steps li{margin:6px 0}
+  .ex{border:1.5px solid #e2dfd6;border-radius:12px;margin:12px 0;overflow:hidden}
+  .ex .q{background:#f3f1ea;padding:8px 14px;font-weight:500}
+  .ex .q b{color:var(--c)}
+  .ex ol{margin:8px 0 4px;padding-left:38px}
+  .ex ol li{margin:5px 0}
+  .ex .a{background:#ecf8f1;border-top:1px solid #d5ecdf;padding:7px 14px}
+  .ex .a b{color:#0a7a4d}
+  table.how td:first-child{white-space:nowrap;font-weight:500;width:34%}
+  .back{font:inherit;font-size:13.5px;border:none;background:none;color:var(--c12);cursor:pointer;padding:0;margin-bottom:8px}
+  :root{--p1:#2563eb;--p2:#ea580c;--p3:#9333ea}
+  aside{transition:transform .25s}
+  #canvas{transition:transform .25s}
+  .tools{margin-left:auto;display:flex;gap:6px;align-items:center}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tab{font:inherit;font-size:15px;font-weight:500;border:1.5px solid #e2dfd6;background:#faf9f6;border-radius:10px;padding:5px 16px;cursor:pointer;color:#333;border-bottom:4px solid var(--c,#999)}
+  .tab:hover{background:#f0eee7}
+  .tab.on{background:var(--c,#1c1c1e);color:#fff;border-color:var(--c,#1c1c1e)}
+  .node{width:210px}
+  .ptitle{position:absolute;left:40px;top:24px;display:flex;gap:14px;align-items:center}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:var(--c);color:#fff;font-size:26px;font-weight:700;flex:none}
+  .ov-name{font-size:20px;font-weight:700;line-height:1.3}
+  #canvas.ovmode{transform:none!important}
+  .ov-wrap{padding:24px 32px 60px;max-width:1400px;margin:0 auto}
+  .ov-intro{background:#fff;border-radius:12px;padding:12px 18px;margin-bottom:18px;border:1px solid #e4e2db;font-size:16.5px}
+  .ov-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .ov-col{background:#fff;border-radius:14px;border:1px solid #e4e2db;border-top:8px solid var(--c);padding:16px 18px}
+  .ov-h{display:flex;gap:12px;align-items:center;cursor:pointer;margin-bottom:6px}
+  .ov-h .ov-name{color:var(--c)}
+  .ov-p{font-size:15px;color:#444;margin:6px 0 10px}
+  .ov-item{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer;border-bottom:1px dashed #eeece6;font-size:15.5px}
+  .ov-item:hover{background:#f5f4ef}
+  .ov-item .star{color:#e2a400}
+  .ov-wrap h2{font-size:21px;margin:30px 0 10px}
+  .ov-wrap table{background:#fff;font-size:15px}
+  table.bridge td{vertical-align:middle}
+  table.bridge td.arr{color:#999;text-align:center;width:24px}
+  .xp{font-size:12px;background:#666;color:#fff;border-radius:4px;padding:0 5px;margin-left:4px}
+  .box.derive{border-left-color:#ea580c}
+  /* ===== Performance & motion ===== */
+  #stage{position:relative;overscroll-behavior:contain;scroll-behavior:auto}
+  .view.off{position:absolute;left:0;top:0;right:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+  .elab{contain:layout style}
+  .view{opacity:0;transform:translateY(8px)}
+  .view.in{opacity:1;transform:none;transition:opacity .22s ease-out,transform .26s cubic-bezier(.2,.8,.2,1)}
+  .sizer{position:relative}
+  .canvas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+  svg.edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+  path.e{transition:stroke .18s ease,opacity .18s ease;stroke-width:2.4}
+  path.e.hl{stroke:#d1342f;stroke-width:3.4}
+  .elab{transition:opacity .18s ease,background-color .18s ease,color .18s ease}
+  .node{transition:transform .18s cubic-bezier(.2,.8,.2,1),opacity .18s ease;contain:layout style;will-change:transform,opacity;backface-visibility:hidden}
+  .elab{will-change:opacity}
+  .node:hover{box-shadow:0 1px 3px rgba(0,0,0,.06);transform:translateY(-2px)}
+  .node::after{content:"";position:absolute;inset:-1.5px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.14);opacity:0;transition:opacity .18s ease;pointer-events:none}
+  .node:hover::after{opacity:1}
+  .node.active{box-shadow:0 0 0 3px var(--c)}
+  /* When focused: dim the nodes and lines that aren't lit */
+  .canvas.focus .node:not(.lit){opacity:.25}
+  .canvas.focus path.e:not(.hl),.canvas.focus .elab:not(.hl){opacity:.12}
+  .node.dim,.node.on-path{opacity:1}
+  aside{width:min(860px,50vw);will-change:transform;transition:transform .3s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain;contain:strict}
+  aside.wide{width:94vw}
+  aside.closed{transform:translateX(102%);box-shadow:none}
+
+  /* Big blocks off-screen skip layout and paint until you scroll to them */
+  aside .ex,aside .box.plain,aside .box.f,aside table.how,aside ol.steps{content-visibility:auto;contain-intrinsic-size:auto 260px}
+  @keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .tab,.path-btn,.ov-item,.chip,.close,.tools button,.pn-b{transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .12s ease}
+  .tab:active,.path-btn:active,.chip:active,.pn-b:active,.close:active{transform:scale(.97)}
+  .chip:hover{filter:brightness(1.08)}
+  .pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .pn-b{font:inherit;font-size:15px;border:1.5px solid #e2dfd6;background:#faf9f6;border-radius:10px;padding:6px 14px;cursor:pointer}
+  .pn-b:hover{border-color:#999;background:#fff}
+  /* ===== Interactive figures ===== */
+  .fig{border:1.5px solid #e2dfd6;border-radius:12px;background:#fff;margin:10px 0 14px;overflow:hidden}
+  .fig-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;background:#f6f5f0;border-bottom:1px solid #ebe9e2;font-size:15.5px}
+  .fig-reset{font:inherit;font-size:13px;border:1px solid #d6d3ca;background:#fff;border-radius:6px;padding:0 8px;margin-left:6px;cursor:pointer}
+  .fig canvas{display:block;touch-action:none;background:#fcfcfa}
+  .fig canvas.d3{cursor:grab}
+  .fig canvas.d3.grab{cursor:grabbing}
+  .fig-c{display:flex;flex-wrap:wrap;gap:8px 22px;padding:10px 14px;border-top:1px solid #eeece6;font-size:14.5px}
+  .fig-c label{display:flex;align-items:center;gap:8px}
+  .fig-c span{color:#555;white-space:nowrap}
+  .fig-c input[type=range]{width:150px;accent-color:#d1342f}
+  .fig-c output{min-width:38px;font-variant-numeric:tabular-nums;color:#222;font-weight:500}
+  .fig-c select{font:inherit;font-size:14px;border:1px solid #d6d3ca;border-radius:6px;padding:2px 6px;background:#fff}
+  .fig-r{padding:8px 14px;background:#f2f7ff;border-top:1px solid #e1ebfa;font-size:15px;font-variant-numeric:tabular-nums;min-height:2.2em}
+  .fig-tip{padding:8px 14px;font-size:14.5px;color:#444;border-top:1px solid #eeece6;line-height:1.75}
+  /* ===== Problem-solving plan ===== */
+  .plan{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;padding:10px 14px;background:#fffaf0;border-bottom:1px solid #f0e4c6;font-size:15.5px;align-items:baseline}
+  .plan span{font-size:13px;font-weight:700;color:#fff;border-radius:6px;padding:1px 8px;white-space:nowrap}
+  .plan .pg{background:#d1342f} .plan .pn2{background:#2563eb} .plan .ph{background:#059669}
+  .stp{padding:6px 14px 0;font-size:13px;font-weight:700;color:#888;letter-spacing:.5px}
+  details.qa{border:1px solid #e9e6de;border-radius:10px;margin:6px 0;background:#fcfbf8}
+  details.qa summary{cursor:pointer;padding:7px 12px;font-weight:500;list-style:none}
+  details.qa summary::before{content:'Q';display:inline-block;background:#9333ea;color:#fff;border-radius:5px;font-size:12px;padding:0 6px;margin-right:8px}
+  details.qa[open] summary{border-bottom:1px dashed #e9e6de}
+  details.qa div{padding:7px 12px 9px}
+  @media (prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}}
+  @media (max-width:1000px){.ov-cols{grid-template-columns:1fr} aside,aside.wide{width:100vw}}
+</style>
+</head>
+<body>
+<header>
+  <h1>UW Math 126 · Final Exam Knowledge Tree</h1>
+  <nav class="tabs">
+    <button class="tab" data-p="0" onclick="overview()">Overview</button>
+    <button class="tab" data-p="1" style="--c:var(--p1)" onclick="openPart(1)">① Analytic Geometry &amp; Vector Algebra</button>
+    <button class="tab" data-p="2" style="--c:var(--p2)" onclick="openPart(2)">② Multivariable Functions</button>
+    <button class="tab" data-p="3" style="--c:var(--p3)" onclick="openPart(3)">③ Series</button>
+  </nav>
+  <div class="tools">
+    <span class="sec">★ = frequently tested</span>
+    <button onclick="zoom(-.1)">Zoom out</button><button onclick="zoom(.1)">Zoom in</button><button onclick="fit()">Fit to window</button>
+    <a class="lang" href="../">中文</a>
+  </div>
+</header>
+<main>
+  <div id="stage"></div>
+  <aside id="panel"></aside>
+</main>
+
+<script>
+const CH={12:'var(--c12)',13:'var(--c13)',14:'var(--c14)',11:'var(--c11)'};
+const CHN={12:'Ch12 Vectors & 3D Geometry',13:'Ch13 Vector Functions & Motion',14:'Ch14 Multivariable Differentiation',11:'Ch11 Series & Taylor'};
+/* ---------- Nodes ---------- */
+const N=[
+{id:'vec',ch:12,x:300,y:40,t:'Vectors & 3D Coordinates',s:'12.1–12.2',star:1,f:String.raw`\(|\mathbf a|=\sqrt{a_1^2+a_2^2+a_3^2}\)`,
+ what:'Quantities with size and direction; plus points, distances, and spheres in 3D space.',
+ use:'The language of the whole course. Lines, planes, curves, gradients—all written with vectors.',
+ derive:'Add a z-axis to the 2D plane. The distance formula is just the Pythagorean theorem used twice.',
+ intu:'A vector = an arrow. You can slide it anywhere; only its length and direction matter.',
+ F:String.raw`$$|\mathbf a|=\sqrt{a_1^2+a_2^2+a_3^2},\qquad \mathbf u=\frac{\mathbf a}{|\mathbf a|}$$ $$(x-h)^2+(y-k)^2+(z-l)^2=r^2$$`,
+ types:['Complete the square to find a sphere\'s center and radius','Describe a region like 1 ≤ x²+y²+z² ≤ 4','Find a vector with a given direction and length','Force balance (several forces adding to 0)'],
+ trap:'For a sphere\'s equation, complete the square first, then read off the center; the right side must be positive to be a sphere.'},
+
+{id:'dot',ch:12,x:120,y:170,t:'Dot Product',s:'12.3',star:2,f:String.raw`\(\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta\)`,
+ what:'How much two vectors point the same way; the result is a number.',
+ use:'Angles, testing perpendicularity, projections, work. The later directional derivative ∇f·u is also a dot product.',
+ derive:String.raw`Law of cosines: \(|\mathbf a-\mathbf b|^2=|\mathbf a|^2+|\mathbf b|^2-2|\mathbf a||\mathbf b|\cos\theta\). Expand the left side by components and cancel the matching terms to get \(a_1b_1+a_2b_2+a_3b_3=|\mathbf a||\mathbf b|\cos\theta\).`,
+ intu:'Same direction → large positive; perpendicular → 0; opposite → negative.',
+ F:String.raw`$$\mathbf a\cdot\mathbf b=a_1b_1+a_2b_2+a_3b_3=|\mathbf a||\mathbf b|\cos\theta$$ $$\mathbf a\perp\mathbf b\iff\mathbf a\cdot\mathbf b=0,\qquad W=\mathbf F\cdot\mathbf D$$`,
+ types:['Find the angle between two vectors','Test for perpendicularity / find c making two vectors perpendicular','Compute work'],
+ trap:'To get the angle, use cos⁻¹; watch your calculator\'s degree/radian mode.'},
+
+{id:'proj',ch:12,x:0,y:300,t:'Projections',s:'12.3',star:1,f:String.raw`\(\mathrm{comp}_{\mathbf a}\mathbf b=\frac{\mathbf a\cdot\mathbf b}{|\mathbf a|}\)`,
+ what:'The “shadow” of b in the direction of a.',
+ use:'Split a force into “along” and “perpendicular” parts; the distance from a point to a plane is also a projection.',
+ derive:String.raw`Shadow length \(=|\mathbf b|\cos\theta\). Use the dot-product formula to replace cos: \(|\mathbf b|\cos\theta=\frac{\mathbf a\cdot\mathbf b}{|\mathbf a|}\). Then multiply by the unit vector in the a direction \(\frac{\mathbf a}{|\mathbf a|}\) to get the vector projection.`,
+ intu:'The sun shines straight down along a; b casts a shadow onto the line of a.',
+ F:String.raw`$$\mathrm{comp}_{\mathbf a}\mathbf b=\frac{\mathbf a\cdot\mathbf b}{|\mathbf a|}\qquad \mathrm{proj}_{\mathbf a}\mathbf b=\frac{\mathbf a\cdot\mathbf b}{|\mathbf a|^2}\,\mathbf a$$`,
+ types:['Scalar projection, vector projection','Write b as “parallel to a + perpendicular to a”'],
+ trap:'comp is a number, proj is a vector; one denominator is |a|, the other is |a|².'},
+
+{id:'cross',ch:12,x:480,y:170,t:'Cross Product',s:'12.4',star:2,f:String.raw`\(|\mathbf a\times\mathbf b|=|\mathbf a||\mathbf b|\sin\theta\)`,
+ what:'Builds a vector perpendicular to both a and b; its length = the area of the parallelogram spanned by a and b.',
+ use:'Normal vectors of planes, areas, volumes, torque, and the curvature formula.',
+ derive:'Find a vector whose dot product with both a and b is 0; solving gives the determinant formula. Its length = base |a| × height |b|sinθ.',
+ intu:'Right hand: curl your fingers from a to b, and your thumb points along a×b.',
+ F:String.raw`$$\mathbf a\times\mathbf b=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\a_1&a_2&a_3\\b_1&b_2&b_3\end{vmatrix}$$ $$\text{triangle area}=\tfrac12|\mathbf a\times\mathbf b|,\qquad V=|\mathbf a\cdot(\mathbf b\times\mathbf c)|$$`,
+ types:['Parallelogram / triangle area','Parallelepiped volume; four points coplanar ⇔ triple product = 0','Find a vector perpendicular to two vectors (→ a plane\'s normal vector)','Torque τ = r × F'],
+ trap:'a×b = −(b×a); the middle j term in the determinant carries a minus sign.'},
+
+{id:'line',ch:12,x:760,y:170,t:'Lines',s:'12.5',star:2,f:String.raw`\(\mathbf r(t)=\mathbf r_0+t\mathbf v\)`,
+ what:'How to write a line in space.',
+ use:'Tangent lines, normal lines, and the intersection line of two planes are all lines. It is also the simplest example of a Ch13 curve r(t).',
+ derive:'Start at a point r₀, then walk t steps in direction v. Let t run over all reals and you trace out the whole line.',
+ intu:'A line = one point + one direction.',
+ F:String.raw`$$x=x_0+at,\ \ y=y_0+bt,\ \ z=z_0+ct$$ $$\frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}$$`,
+ types:['Line through two points','Two lines: parallel? intersecting (find the point)? skew?','Intersection of a line and a plane (substitute, solve for t)'],
+ trap:'When testing whether two lines intersect, use different parameters t and s.'},
+
+{id:'plane',ch:12,x:260,y:300,t:'Planes',s:'12.5',star:3,f:String.raw`\(\mathbf n\cdot(\mathbf r-\mathbf r_0)=0\)`,
+ what:'Pin down a plane with “one point + one normal vector n”.',
+ use:'The Ch14 tangent plane is exactly this formula, with n found from partial derivatives instead.',
+ derive:String.raw`Pick any point r on the plane; the vector \(\mathbf r-\mathbf r_0\) lies in the plane, so it is perpendicular to n → their dot product is 0.<br>Where n comes from: through three points → take the <b>cross product</b> of two edges; parallel to another plane → just reuse that plane\'s n.`,
+ intu:'n is like a toothpick standing up on a tabletop; all directions perpendicular to the toothpick make up the tabletop.',
+ F:String.raw`$$a(x-x_0)+b(y-y_0)+c(z-z_0)=0,\qquad \mathbf n=\langle a,b,c\rangle$$ $$\text{direction of two planes' intersection}=\mathbf n_1\times\mathbf n_2$$`,
+ types:['Plane through three points','Plane through a point and containing a line','Angle between two planes (use the angle between n₁ and n₂)','Intersection line of two planes'],
+ trap:'The angle between planes is usually taken acute; parallel planes have proportional n.'},
+
+{id:'dist',ch:12,x:0,y:430,t:'Distance Formulas',s:'12.5',star:1,f:String.raw`\(D=\frac{|ax_1+by_1+cz_1+d|}{\sqrt{a^2+b^2+c^2}}\)`,
+ what:'Distance from a point to a plane, a point to a line, or between two parallel planes.',
+ use:'A common last-part question on geometry problems.',
+ derive:'Pick any point P₀ on the plane and connect it to P₁. The shortest distance always runs along n, so project P₀P₁ onto n and take its length.',
+ intu:'The shortest path is always to “go straight across perpendicularly”.',
+ F:String.raw`$$D_{\text{pt-plane}}=\frac{|ax_1+by_1+cz_1+d|}{\sqrt{a^2+b^2+c^2}}\qquad D_{\text{pt-line}}=\frac{|\overrightarrow{P_0P}\times\mathbf v|}{|\mathbf v|}$$`,
+ types:['Point to plane','Distance between two parallel planes (first pick a point on one plane)','Point to line'],
+ trap:'For the d in the formula, write the plane as ax+by+cz+d=0 first, then read it off.'},
+
+{id:'quad',ch:12,x:480,y:430,t:'Quadric Surfaces',s:'12.6',star:2,f:String.raw`\(\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1\)`,
+ what:'The surface a quadratic equation draws in space.',
+ use:'In Ch14 the graph of z=f(x,y) is a surface; the saddle surface is exactly the “saddle point” in the second-derivative test.',
+ derive:'The method is called traces: set x=k, y=k, or z=k and see whether the cross-section is an ellipse, hyperbola, or parabola; stack them to get the surface.',
+ intu:'Like slicing bread with a knife and looking at the shape of each slice.',
+ F:String.raw`<table><tr><th>Equation</th><th>Surface</th></tr>
+ <tr><td>\(+\,+\,+\ =1\)</td><td>Ellipsoid</td></tr>
+ <tr><td>\(+\,+\,-\ =1\)</td><td>Hyperboloid of one sheet (one connected piece)</td></tr>
+ <tr><td>\(+\,-\,-\ =1\)</td><td>Hyperboloid of two sheets (two separate pieces)</td></tr>
+ <tr><td>\(+\,+\,-\ =0\)</td><td>Cone</td></tr>
+ <tr><td>\(z=x^2+y^2\)</td><td>Elliptic paraboloid (bowl)</td></tr>
+ <tr><td>\(z=y^2-x^2\)</td><td>Hyperbolic paraboloid (saddle)</td></tr>
+ <tr><td>One variable missing</td><td>Cylinder</td></tr></table>`,
+ types:['Match equation ↔ graph','Complete the square first, then identify it and name the axis of symmetry','Find the shape of a given cross-section'],
+ trap:'When it “=1”: one minus sign → one sheet; two minus signs → two sheets.'},
+
+{id:'vfun',ch:13,x:1000,y:40,t:'Vector Functions r(t)',s:'13.1',star:1,f:String.raw`\(\mathbf r(t)=\langle f(t),g(t),h(t)\rangle\)`,
+ what:'Position changing with time → a curve in space.',
+ use:'Describes a moving particle; later, velocity, arc length, and curvature are all built on it.',
+ derive:'Generalize the line r₀+tv: each component need not be linear—it can be any function.',
+ intu:'t is the clock; r(t) is where the particle is at that moment.',
+ F:String.raw`$$\mathbf r(t)=\langle f(t),\,g(t),\,h(t)\rangle$$`,
+ types:['Parametrize the intersection of two surfaces (e.g. cylinder x²+y²=1 → x=cos t, y=sin t)','Check which surface a curve lies on (substitute and verify)','Two particles: paths crossing vs. an actual collision','Intersection of a curve and a plane'],
+ trap:'A collision requires the same position at the same time t; crossing only requires the paths to share a point.'},
+
+{id:'deriv',ch:13,x:1000,y:170,t:'Derivatives & Tangent Lines',s:'13.2',star:2,f:String.raw`\(\mathbf T=\frac{\mathbf r'(t)}{|\mathbf r'(t)|}\)`,
+ what:'Which way a curve goes and how fast at a point.',
+ use:'Velocity, arc length, and curvature all start from r′(t); the tangent-line equation is frequently tested.',
+ derive:String.raw`Same as single-variable: \(\mathbf r'(t)=\lim_{h\to0}\frac{\mathbf r(t+h)-\mathbf r(t)}{h}\). Splitting it up means differentiating each component on its own.`,
+ intu:'r′(t) is the particle\'s velocity arrow right now, lying along the curve.',
+ F:String.raw`$$\mathbf r'(t)=\langle f',g',h'\rangle,\qquad \mathbf T=\frac{\mathbf r'}{|\mathbf r'|}$$ $$\text{tangent line:}\ \mathbf L(s)=\mathbf r(t_0)+s\,\mathbf r'(t_0)$$ $$\int\mathbf r\,dt=\Big\langle\int f,\int g,\int h\Big\rangle$$`,
+ types:['Parametric equations of the tangent line at a point','Angle at the intersection of two curves (dot product of the two tangent vectors)','Given r′(t) and initial values, find r(t)'],
+ trap:'The problem gives a point; first solve for the t₀ that corresponds to it.'},
+
+{id:'arc',ch:13,x:850,y:300,t:'Arc Length',s:'13.3',star:1,f:String.raw`\(L=\int_a^b|\mathbf r'(t)|\,dt\)`,
+ what:'How long the curve is.',
+ use:'The definition of curvature needs “differentiating with respect to arc length”.',
+ derive:'A small piece of path ≈ speed × time = |r′(t)|dt. Add up all the little pieces → an integral.',
+ intu:'A car\'s odometer: integrate the speedometer reading over time.',
+ F:String.raw`$$L=\int_a^b\sqrt{f'(t)^2+g'(t)^2+h'(t)^2}\,dt,\qquad s(t)=\int_a^t|\mathbf r'(u)|\,du$$`,
+ types:['Find arc length (the expression under the root often works out to a perfect square)','Reparametrize by arc length'],
+ trap:'Simplify under the root first; don\'t rush to expand it.'},
+
+{id:'curv',ch:13,x:680,y:430,t:'Curvature κ',s:'13.3',star:2,f:String.raw`\(\kappa=\frac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^3}\)`,
+ what:'How sharply the curve bends.',
+ use:'Find where it bends most; the normal component of acceleration a<sub>N</sub> = κ|v|².',
+ derive:String.raw`Definition: how much the unit tangent vector T turns per unit of path traveled, \(\kappa=|d\mathbf T/ds|\).<br>Chain rule: \(\frac{d\mathbf T}{dt}=\frac{d\mathbf T}{ds}\cdot\frac{ds}{dt}\), so \(\kappa=\frac{|\mathbf T'|}{|\mathbf r'|}\). Simplify further to get the <b>cross-product</b> formula.`,
+ intu:'A line has κ = 0; a circle of radius R has κ = 1/R. The sharper the bend, the larger κ.',
+ F:String.raw`$$\kappa=\left|\frac{d\mathbf T}{ds}\right|=\frac{|\mathbf T'(t)|}{|\mathbf r'(t)|}=\frac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^3}$$ $$y=f(x):\quad \kappa=\frac{|f''(x)|}{\big(1+f'(x)^2\big)^{3/2}}$$`,
+ types:['Curvature at a point','Where curvature is largest','T, N, B and the osculating circle (check whether your instructor covers it)'],
+ trap:'The denominator is |r′| cubed; for a plane curve, pad with z=0 when taking the cross product.'},
+
+{id:'motion',ch:13,x:1180,y:300,t:'Velocity & Acceleration',s:'13.4',star:2,f:String.raw`\(\mathbf v=\mathbf r',\ \mathbf a=\mathbf r''\)`,
+ what:'A particle\'s velocity, speed, and acceleration.',
+ use:'Projectile motion, orbit problems.',
+ derive:'Forward: differentiate position once for velocity, twice for acceleration. Backward: integrate acceleration twice, using initial conditions to pin down each constant.',
+ intu:'a<sub>T</sub> makes you speed up or slow down (the gas pedal); a<sub>N</sub> makes you turn (the steering wheel).',
+ F:String.raw`$$\mathbf v=\mathbf r',\quad \text{speed}=|\mathbf v|,\quad \mathbf a=\mathbf r''$$ $$a_T=\frac{\mathbf r'\cdot\mathbf r''}{|\mathbf r'|},\qquad a_N=\frac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|}=\kappa|\mathbf v|^2$$`,
+ types:['Given a(t), initial velocity, and initial position, find r(t)','Projectile: highest point (vertical velocity = 0), time to land, range, landing speed','When speed is largest/smallest','Tangential and normal components of acceleration'],
+ trap:'Units of g: 9.8 m/s² or 32 ft/s²; don\'t forget the initial height.'},
+
+{id:'mvf',ch:14,x:480,y:580,t:'Multivariable Functions & Level Curves',s:'14.1',star:1,f:String.raw`\(z=f(x,y),\ \ f(x,y)=k\)`,
+ what:'A function with two inputs and one output; its graph is a surface.',
+ use:'Terrain, temperature distribution. All later multivariable calculus is done on top of it.',
+ derive:'A level curve f(x,y)=k is a "horizontal slice" of the surface (the traces from 12.6) flattened onto the xy-plane.',
+ intu:'A topographic map: the closer the lines, the steeper the hill.',
+ F:String.raw`$$\text{Level curve: }f(x,y)=k\qquad \text{Level surface: }F(x,y,z)=k$$`,
+ types:['Find and sketch the domain','Draw a few level curves','Match a surface plot to its level-curve plot'],
+ trap:'Three rules for the domain: inside a square root ≥ 0, denominator ≠ 0, inside ln > 0.'},
+
+{id:'partial',ch:14,x:300,y:710,t:'Partial Derivatives',s:'14.3',star:2,f:String.raw`\(f_x=\frac{\partial f}{\partial x}\)`,
+ what:'How fast the function changes when only one variable moves.',
+ use:'Tangent planes, the gradient, the chain rule, finding extrema — all rely on it.',
+ derive:'Hold y fixed at a constant b, and f(x,b) becomes a single-variable function you differentiate normally. Geometrically: slice the surface with the plane y=b to get a curve; f<sub>x</sub> is the slope of its tangent line.',
+ intu:'Walk only east — how steep is the slope (f<sub>x</sub>); walk only north — how steep is the slope (f<sub>y</sub>).',
+ F:String.raw`$$f_x(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}{h}$$ $$f_{xy}=f_{yx}\ \ (\text{Clairaut}),\qquad F(x,y,z)=0\Rightarrow\frac{\partial z}{\partial x}=-\frac{F_x}{F_z}$$`,
+ types:['Compute first- and second-order partials','Read the signs of f<sub>x</sub>, f<sub>y</sub> from a level-curve plot','Implicit differentiation for ∂z/∂x','Verify a function satisfies a given equation'],
+ trap:'When differentiating with respect to x, treat everything with y as a constant, including e<sup>y</sup> and sin y.'},
+
+{id:'tplane',ch:14,x:40,y:840,t:'Tangent Planes & Linearization',s:'14.4',star:3,f:String.raw`\(L=f+f_x\Delta x+f_y\Delta y\)`,
+ what:'Near a point, replace the curved surface with a flat plane.',
+ use:'Approximate values, estimate error. It is the two-variable version of the "first-order Taylor".',
+ derive:String.raw`The tangent-line slope in the x direction is f<sub>x</sub>, in the y direction is f<sub>y</sub>, and both tangent lines lie in the tangent plane → the plane equation (12.5) is \(z-z_0=f_x(x-x_0)+f_y(y-y_0)\).<br>Another route: write the surface as F=f(x,y)−z=0, and the normal vector is ∇F (14.6).`,
+ intu:'The single-variable "tangent-line approximation" upgraded to a "tangent-plane approximation". Zoom in close enough and any smooth surface looks like a plane.',
+ F:String.raw`$$z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)=L(x,y)$$ $$dz=f_x\,dx+f_y\,dy$$ $$F(x,y,z)=k:\ \ F_x(x-x_0)+F_y(y-y_0)+F_z(z-z_0)=0$$`,
+ types:['Tangent plane at a point on a surface','Use L(x,y) to approximate a value (e.g. √(3.02²+3.97²))','Use dz to estimate a change or error','Where is the tangent plane horizontal / parallel to a given plane'],
+ trap:'Plug in the partial-derivative values at the "base point", not at the target point.'},
+
+{id:'chain',ch:14,x:700,y:710,t:'Chain Rule',s:'14.5',star:1,f:String.raw`\(\frac{dz}{dt}=f_x\frac{dx}{dt}+f_y\frac{dy}{dt}\)`,
+ what:'How to differentiate when variables are nested inside variables.',
+ use:'Related-rate word problems; it gives the formula for the directional derivative.',
+ derive:String.raw`Start from linearization: \(\Delta z\approx f_x\Delta x+f_y\Delta y\). Divide both sides by Δt and let Δt→0 to get the formula.`,
+ intu:'Draw a tree diagram: along each path from z to t, multiply the derivatives on the path; add the results from different paths.',
+ F:String.raw`$$\frac{dz}{dt}=\frac{\partial z}{\partial x}\frac{dx}{dt}+\frac{\partial z}{\partial y}\frac{dy}{dt}$$ $$\frac{\partial z}{\partial s}=\frac{\partial z}{\partial x}\frac{\partial x}{\partial s}+\frac{\partial z}{\partial y}\frac{\partial y}{\partial s}$$`,
+ types:['z=f(x,y), with x, y functions of t → dz/dt','x, y functions of s, t → ∂z/∂s','Find a derivative at a point from a table of values','Word problem: rate of change of volume/temperature'],
+ trap:'At the end, convert all x, y back to t (or plug in the numbers).'},
+
+{id:'grad',ch:14,x:420,y:840,t:'Gradient & Directional Derivatives',s:'14.6',star:3,f:String.raw`\(D_{\mathbf u}f=\nabla f\cdot\mathbf u\)`,
+ what:'How fast f changes in any direction; which direction is steepest.',
+ use:'Direction of fastest increase, tangent plane of a level surface, the heart of Lagrange multipliers.',
+ derive:String.raw`Walk along the unit direction u: \(g(t)=f(a+tu_1,\,b+tu_2)\). Use the <b>chain rule</b>: \(g'(0)=f_xu_1+f_yu_2=\nabla f\cdot\mathbf u\).<br>Then use the <b>dot product</b>: \(=|\nabla f|\cos\theta\) → largest when θ=0, with maximum |∇f|.<br>Walking along a level curve keeps f constant → D<sub>u</sub> f=0 → ∇f is perpendicular to the level curve.`,
+ intu:'∇f is the arrow pointing in the "steepest uphill" direction, and its length is the slope.',
+ F:String.raw`$$\nabla f=\langle f_x,f_y,f_z\rangle,\qquad D_{\mathbf u}f=\nabla f\cdot\mathbf u=|\nabla f|\cos\theta$$ $$\max D_{\mathbf u}f=|\nabla f|\ (\text{direction }\nabla f),\qquad \nabla f\perp\text{level curve}$$`,
+ types:['Directional derivative at a point in a given direction','Direction of fastest increase and the maximum rate of change','Which directions give rate of change 0','Tangent plane and normal line of a level surface F=k (n = ∇F)'],
+ trap:'When the direction vector is not a unit vector, divide by its length first.'},
+
+{id:'crit',ch:14,x:800,y:840,t:'Local Extrema',s:'14.7',star:3,f:String.raw`\(D=f_{xx}f_{yy}-f_{xy}^2\)`,
+ what:'The peaks, valleys, and saddle points on a surface.',
+ use:'The first step of an optimization problem.',
+ derive:String.raw`At a smooth peak or valley the tangent plane must be horizontal → \(f_x=f_y=0\) (that is, ∇f=0).<br>Then look at how it curves: use the second-order partials to build D and decide.`,
+ intu:'D<0: it curves up in one direction and down in another → a saddle (the hyperbolic paraboloid from 12.6).',
+ F:String.raw`$$f_x=0,\ f_y=0,\qquad D=f_{xx}f_{yy}-(f_{xy})^2$$ <table><tr><th>Case</th><th>Conclusion</th></tr><tr><td>D>0, f<sub>xx</sub>>0</td><td>local minimum</td></tr><tr><td>D>0, f<sub>xx</sub>&lt;0</td><td>local maximum</td></tr><tr><td>D&lt;0</td><td>saddle point</td></tr><tr><td>D=0</td><td>no conclusion</td></tr></table>`,
+ types:['Find all critical points and classify them','Word problem: maximum volume of an open-top box, shortest distance from a point to a surface'],
+ trap:'Do not lose solutions when solving the system: factor, do not casually divide both sides by x.'},
+
+{id:'abs',ch:14,x:850,y:970,t:'Absolute Extrema on Closed Regions',s:'14.7',star:2,f:String.raw`\(\text{interior}+\text{boundary}+\text{corners}\)`,
+ what:'The maximum and minimum of f over a closed, bounded region.',
+ use:'On such a region the extrema are guaranteed to exist, so you only need to collect all the candidate points.',
+ derive:'The extrema are either in the interior (then they are critical points) or on the boundary. Write each boundary piece as a single-variable function and find its extrema with single-variable methods; also check the points where pieces meet (the corners).',
+ intu:'Finding the highest point on a plot of land: it may be at a peak in the middle, or along the fence.',
+ F:String.raw`$$\text{candidates}=\{\text{interior points with }\nabla f=0\}\cup\{\text{extrema on the boundary}\}\cup\{\text{corners}\}$$`,
+ types:['Absolute max and min on a triangle / rectangle / disk'],
+ trap:'Do not use the D test here; just compare the f values at all candidate points.'},
+
+{id:'lagr',ch:14,x:560,y:1100,t:'Lagrange Multipliers',s:'14.8',star:3,f:String.raw`\(\nabla f=\lambda\nabla g\)`,
+ what:'Find the extrema of f subject to the constraint g(x,y)=k.',
+ use:'"subject to" optimization problems; it also handles extrema on a circular boundary.',
+ derive:String.raw`Walk along the constraint curve; at an extremum the level curve of f is exactly <b>tangent</b> to the constraint curve.<br>Tangent → the two curves have parallel normal vectors. And the normal vector is the gradient (14.6: ∇ ⟂ level curve) → \(\nabla f=\lambda\nabla g\).`,
+ intu:'Finding the highest point along a mountain trail (the constraint): at the highest spot the trail just grazes one of the level curves.',
+ F:String.raw`$$\nabla f=\lambda\nabla g,\qquad g(x,y,z)=k$$ $$\text{Two constraints: }\ \nabla f=\lambda\nabla g+\mu\nabla h\ \ (\text{if your instructor covers it})$$`,
+ types:['Max and min on a curve / surface','Combine with 14.7: use Lagrange on a region boundary','Word problem: maximum volume at a fixed cost'],
+ trap:'Solving trick: solve for λ from each equation and set them equal; do not miss cases like x=0; compare the f values at the end.'},
+
+{id:'seq',ch:11,x:1220,y:580,t:'Sequences',s:'11.1',star:1,f:String.raw`\(\lim_{n\to\infty}a_n\)`,
+ what:'A string of infinitely many numbers and where they finally settle.',
+ use:'Whether a series converges is just whether "the sequence of partial sums" converges.',
+ derive:'Think of a<sub>n</sub> as a function f(n), so you can use every method for limits of functions.',
+ intu:'Keep going forever — where do you end up.',
+ F:String.raw`$$|r|<1\Rightarrow r^n\to0,\qquad \lim\frac{\ln n}{n}=0,\qquad \Big(1+\frac1n\Big)^n\to e$$`,
+ types:['Decide if a sequence converges and find the limit (L’Hôpital, squeeze)','Monotonic and bounded → converges'],
+ trap:'L’Hôpital applies to a function f(x); you cannot differentiate with respect to n directly.'},
+
+{id:'series',ch:11,x:1220,y:710,t:'Series & Geometric Series',s:'11.2',star:2,f:String.raw`\(\sum ar^n=\frac{a}{1-r}\)`,
+ what:'Adding up infinitely many numbers.',
+ use:'The geometric series is the "seed" of every power series that follows.',
+ derive:String.raw`Definition: the sum = the limit of the partial sums \(s_n\). Geometric series: \(s_n-rs_n=a-ar^n\), so \(s_n=\frac{a(1-r^n)}{1-r}\); when |r|<1, \(r^n\to0\), giving \(\frac{a}{1-r}\).`,
+ intu:'Each time add r times the previous term. When |r|<1 the terms shrink, so the total is finite.',
+ F:String.raw`$$\sum_{n=0}^{\infty}ar^n=\frac{a}{1-r}\ \ (|r|<1)$$ $$\lim a_n\neq0\Rightarrow\text{diverges (the converse does not hold)}$$`,
+ types:['Sum a geometric series','Sum by telescoping','Turn a repeating decimal into a fraction','Use the Test for Divergence to show divergence'],
+ trap:'a is the "first term", so watch where n starts; a<sub>n</sub>→0 does not mean convergence (e.g. Σ1/n).'},
+
+{id:'alt',ch:11,x:1000,y:710,t:'Alternating Series & Error',s:'11.5',star:2,f:String.raw`\(|R_n|\le b_{n+1}\)`,
+ what:'When a series with alternating signs converges, and how big the error is after truncating.',
+ use:'Many Taylor series (sin, cos, ln, arctan) alternate, so this is the fastest way to estimate their error.',
+ derive:'The partial sums land above, then below, with the jumps getting smaller, squeezing the true sum in between → the error is no bigger than the size of the next jump b<sub>n+1</sub>.',
+ intu:'Like a pendulum swinging less and less, settling in the middle.',
+ F:String.raw`$$b_{n+1}\le b_n,\ \ b_n\to0\ \Rightarrow\ \sum(-1)^{n}b_n\ \text{converges},\qquad |S-s_n|\le b_{n+1}$$`,
+ types:['Use the AST to test convergence','How many terms to get error < 0.001','Approximate a value with an alternating Taylor series and give the error'],
+ trap:'b<sub>n</sub> must both "decrease" and "go to 0".'},
+
+{id:'power',ch:11,x:1220,y:840,t:'Power Series & Radius of Convergence',s:'11.9',star:3,f:String.raw`\(\frac1{1-x}=\sum x^n\)`,
+ what:'Write a function as an "infinite-degree polynomial" Σcₙ(x−a)ⁿ.',
+ use:'It turns a hard function into a polynomial, making integration, limits, and approximation easy.',
+ derive:String.raw`Start from the geometric series \(\frac1{1-x}=\sum x^n\) and do four manipulations: <b>substitute</b> (x→−x²), <b>multiply</b> by x, <b>differentiate</b>, <b>integrate</b>.<br>Example: \(\frac1{1+x^2}=\sum(-1)^nx^{2n}\), integrate → \(\arctan x=\sum\frac{(-1)^nx^{2n+1}}{2n+1}\).`,
+ intu:'The geometric series is an all-purpose building block; swap a part and you can assemble other functions.',
+ F:String.raw`$$\frac{1}{1-x}=\sum_{n=0}^\infty x^n,\ |x|<1$$ $$R:\ \text{read directly from }|\square|<1\text{, or use the Ratio Test }\lim\Big|\frac{a_{n+1}}{a_n}\Big|<1$$`,
+ types:['Write x/(1+4x²), 1/(1−x)², ln(1−x) as power series and give R','Write ∫f(x)dx using a power series'],
+ trap:'After integrating, add a constant C (find it by plugging in x=0); differentiating and integrating do not change R.'},
+
+{id:'taylor',ch:11,x:1220,y:970,t:'Taylor / Maclaurin Series',s:'11.10',star:3,f:String.raw`\(c_n=\frac{f^{(n)}(a)}{n!}\)`,
+ what:'The power series of any "nice" function, and exactly what its coefficients are.',
+ use:'Finding limits, summing series, finding high-order derivatives, functions you cannot integrate in closed form.',
+ derive:String.raw`Suppose \(f(x)=\sum c_n(x-a)^n\). Plug in x=a: \(c_0=f(a)\). Differentiate once then plug in: \(c_1=f'(a)\). Differentiate n times then plug in: \(n!\,c_n=f^{(n)}(a)\).`,
+ intu:'Build a polynomial that matches f at point a in "value, slope, curvature, ..." all the way up.',
+ F:String.raw`$$f(x)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$$ <table><tr><th>Function</th><th>Maclaurin</th><th>R</th></tr>
+ <tr><td>\(e^x\)</td><td>\(\sum\frac{x^n}{n!}\)</td><td>∞</td></tr>
+ <tr><td>\(\sin x\)</td><td>\(\sum\frac{(-1)^nx^{2n+1}}{(2n+1)!}\)</td><td>∞</td></tr>
+ <tr><td>\(\cos x\)</td><td>\(\sum\frac{(-1)^nx^{2n}}{(2n)!}\)</td><td>∞</td></tr>
+ <tr><td>\(\ln(1+x)\)</td><td>\(\sum\frac{(-1)^{n-1}x^n}{n}\)</td><td>1</td></tr>
+ <tr><td>\(\arctan x\)</td><td>\(\sum\frac{(-1)^nx^{2n+1}}{2n+1}\)</td><td>1</td></tr>
+ <tr><td>\((1+x)^k\)</td><td>\(\sum\binom{k}{n}x^n\) (if your instructor covers it)</td><td>1</td></tr></table>`,
+ types:['Use the definition to find the Taylor series at x=a (take a few derivatives and spot the pattern)','Use known series by substitution/multiplication: x²e<sup>−x</sup>, sin(x²)','Recover f⁽ⁿ⁾(0) = n!·cₙ from the series','Use a series to find a limit: lim (sin x − x)/x³','Recognize the sum of a series: Σ(−1)ⁿπ²ⁿ/(2n)! = cos π'],
+ trap:'sin uses odd powers, cos uses even powers; make the factorial and the power match up.'},
+
+{id:'tpoly',ch:11,x:1000,y:1100,t:'Taylor Polynomials & Error',s:'11.11',star:3,f:String.raw`\(|R_n|\le\frac{M|x-a|^{n+1}}{(n+1)!}\)`,
+ what:'How big the error is when you keep only the first n terms as an approximation.',
+ use:'Approximations a calculator cannot do; a focus of the last week before the final.',
+ derive:String.raw`\(T_n\) = the Taylor series truncated at degree n. \(T_1\) is the tangent line, exactly the single-variable version of the linearization in 14.4.<br>Two routes for the error: if the series alternates → use the <b>alternating-series estimate</b> (the next term); otherwise use <b>Taylor's Inequality</b>.`,
+ intu:'The larger n is, the wider and more accurate the range over which the polynomial hugs f.',
+ F:String.raw`$$T_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k$$ $$|R_n(x)|\le\frac{M}{(n+1)!}|x-a|^{n+1},\qquad M\ge|f^{(n+1)}|\ \text{on the interval}$$`,
+ types:['Write T₂, T₃ and approximate √4.1, e<sup>0.1</sup>, sin 0.2','Give an upper bound on the error','The smallest n needed to get error < a given value'],
+ trap:'Take M as the maximum of |f⁽ⁿ⁺¹⁾| on the interval; when the series alternates, using the next term is faster.'}
+];
+
+/* ---------- Detailed lessons: in plain words + derivation steps + worked examples + approaches ---------- */
+const L={
+vec:{plain:String.raw`<p><b>3D coordinates</b>: on a flat plane you have an x-axis (east-west) and a y-axis (north-south); now stand up a z-axis (up-down). The point \((2,3,5)\) means: go east 2, north 3, up 5.</p>
+<p>A <b>vector</b> is “a way of moving,” not a place. \(\langle 3,4,0\rangle\) means “east 3, north 4, up 0.” You can start anywhere, so a vector can be slid around freely.</p>
+<p><b>The vector from P to Q</b> = endpoint minus start: \(\overrightarrow{PQ}=Q-P\).</p>
+<p><b>Length</b>: first use the Pythagorean theorem on the ground to get \(\sqrt{a_1^2+a_2^2}\), then combine that with the height \(a_3\) using the Pythagorean theorem again, giving \(\sqrt{a_1^2+a_2^2+a_3^2}\).</p>
+<p><b>Unit vector</b>: divide a vector by its own length so the length becomes 1 and only the direction is left. For a vector “same direction, length c,” use \(c\cdot\mathbf u\).</p>
+<p><b>Sphere</b>: the points all at distance r from the center. Square the distance formula and you get the equation of the sphere.</p>`,
+ steps:['Distance between two points = the length of the vector between them','Distance = r ⇒ square both sides ⇒ \\((x-h)^2+(y-k)^2+(z-l)^2=r^2\\)'],
+ ex:[{q:String.raw`Find the center and radius of the sphere \(x^2+y^2+z^2-4x+6z=3\).`,s:[String.raw`Complete the square in x: \(x^2-4x=(x-2)^2-4\)`,String.raw`Complete the square in z: \(z^2+6z=(z+3)^2-9\)`,String.raw`Substitute back: \((x-2)^2-4+y^2+(z+3)^2-9=3\)`,String.raw`Move constants to the right: \((x-2)^2+y^2+(z+3)^2=16\)`],a:String.raw`Center \((2,0,-3)\), radius \(4\). Note the z term is +3, so the z-coordinate of the center is −3.`},
+ {q:String.raw`\(P(1,2,3)\), \(Q(4,6,3)\). Find \(\overrightarrow{PQ}\), its length, and the vector of length 10 in the same direction.`,s:[String.raw`\(\overrightarrow{PQ}=\langle4-1,6-2,3-3\rangle=\langle3,4,0\rangle\)`,String.raw`Length \(=\sqrt{9+16+0}=5\)`,String.raw`Unit vector \(=\langle3/5,4/5,0\rangle\)`,String.raw`Times 10: \(\langle6,8,0\rangle\)`],a:String.raw`\(\langle3,4,0\rangle\), length 5, requested vector \(\langle6,8,0\rangle\).`}],
+ how:[['Find center and radius','Complete the square → move constants right → read off'],['Vector with given direction and length','Make it a unit vector first, then scale by the length'],['Force balance','Add all force vectors = 0, set up equations component by component']]},
+
+dot:{plain:String.raw`<p><b>How to compute it</b>: multiply matching entries, then add them all up. \(\langle1,2,3\rangle\cdot\langle4,5,6\rangle=4+10+18=32\). The result is a <b>number</b>, not a vector.</p>
+<p><b>What it measures</b>: how much two arrows “point the same way.” You can prove it equals \(|\mathbf a||\mathbf b|\cos\theta\), where θ is the angle between the two arrows.</p>
+<ul><li>θ less than 90°: cos is positive, so the dot product is positive (roughly same direction).</li><li>θ = 90°: cos is 0, so the dot product is 0 (<b>perpendicular</b>).</li><li>θ greater than 90°: the dot product is negative (roughly opposite directions).</li></ul>
+<p>So to “check perpendicularity” you only need to see whether the dot product is 0. This is the most-used trick in the whole course.</p>
+<p><b>Work</b>: only the part of the force “along the direction of motion” does work, so \(W=|\mathbf F||\mathbf D|\cos\theta=\mathbf F\cdot\mathbf D\).</p>`,
+ steps:[String.raw`Draw a triangle whose two sides are a, b and whose third side is \(\mathbf a-\mathbf b\)`,String.raw`Law of cosines: \(|\mathbf a-\mathbf b|^2=|\mathbf a|^2+|\mathbf b|^2-2|\mathbf a||\mathbf b|\cos\theta\)`,String.raw`Expand the other side with the dot product: \(|\mathbf a-\mathbf b|^2=(\mathbf a-\mathbf b)\cdot(\mathbf a-\mathbf b)=|\mathbf a|^2-2\,\mathbf a\cdot\mathbf b+|\mathbf b|^2\)`,String.raw`Compare the two and cancel the matching terms: \(\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta\)`],
+ ex:[{q:String.raw`Find the angle between \(\mathbf a=\langle1,2,2\rangle\) and \(\mathbf b=\langle3,0,4\rangle\).`,s:[String.raw`Dot product: \(1\cdot3+2\cdot0+2\cdot4=11\)`,String.raw`Lengths: \(|\mathbf a|=\sqrt{1+4+4}=3\), \(|\mathbf b|=\sqrt{9+0+16}=5\)`,String.raw`\(\cos\theta=\dfrac{11}{3\cdot5}=\dfrac{11}{15}\)`,String.raw`\(\theta=\cos^{-1}(11/15)\approx42.8^\circ\)`],a:String.raw`About \(42.8^\circ\) (your calculator must be in DEG mode).`},
+ {q:String.raw`For what value of c are \(\langle2,c,1\rangle\) and \(\langle1,3,-5\rangle\) perpendicular?`,s:[String.raw`Perpendicular ⇔ dot product = 0`,String.raw`\(2+3c-5=0\)`],a:String.raw`\(c=1\)`}],
+ how:[['Find the angle','Dot product ÷ the two lengths → cos⁻¹'],['Check perpendicularity / find a parameter making them perpendicular','Set the dot product = 0 and solve'],['Work','W = F · D (D = endpoint − start)']]},
+
+proj:{plain:String.raw`<p>Picture sunlight shining straight down onto the line that a lies on; b casts a “shadow” on that line.</p>
+<ul><li><b>Scalar projection comp</b>: how long the shadow is (a number, can be positive or negative).</li><li><b>Vector projection proj</b>: the shadow itself (an arrow along the direction of a).</li></ul>
+<p>Once you have the projection, any vector b splits into two pieces: <b>the piece along a</b> (proj) + <b>the piece perpendicular to a</b> (b − proj). This comes up in force analysis and in finding distances.</p>`,
+ steps:[String.raw`Shadow length = hypotenuse × cos: \(|\mathbf b|\cos\theta\)`,String.raw`From the dot product: \(\cos\theta=\frac{\mathbf a\cdot\mathbf b}{|\mathbf a||\mathbf b|}\), which gives \(\frac{\mathbf a\cdot\mathbf b}{|\mathbf a|}\)`,String.raw`Shadow arrow = length × the unit vector in the direction of a, \(\frac{\mathbf a}{|\mathbf a|}\), so the denominator becomes \(|\mathbf a|^2\)`],
+ ex:[{q:String.raw`\(\mathbf a=\langle1,1,0\rangle\), \(\mathbf b=\langle2,3,4\rangle\). Find comp, proj, and split b into parts parallel and perpendicular to a.`,s:[String.raw`\(\mathbf a\cdot\mathbf b=2+3+0=5\), \(|\mathbf a|=\sqrt2\)`,String.raw`\(\mathrm{comp}_{\mathbf a}\mathbf b=5/\sqrt2\)`,String.raw`\(\mathrm{proj}_{\mathbf a}\mathbf b=\frac{5}{2}\langle1,1,0\rangle=\langle\tfrac52,\tfrac52,0\rangle\)`,String.raw`Perpendicular part: \(\mathbf b-\mathrm{proj}=\langle-\tfrac12,\tfrac12,4\rangle\)`,String.raw`Check: its dot product with a \(=-\tfrac12+\tfrac12+0=0\) ✓`],a:String.raw`\(\mathbf b=\langle\tfrac52,\tfrac52,0\rangle+\langle-\tfrac12,\tfrac12,4\rangle\)`}],
+ how:[['Find a projection','Compute a·b and |a| first, then use the formula'],['Split a vector','parallel = proj, perpendicular = b − proj, then check with dot product = 0']]},
+
+cross:{plain:String.raw`<p><b>Goal</b>: given two arrows a, b, build a third arrow perpendicular to both of them at once.</p>
+<p><b>How to compute it</b>: write a 3×3 determinant and expand along the first row:</p>
+<p>\(\mathbf a\times\mathbf b=\mathbf i(a_2b_3-a_3b_2)-\mathbf j(a_1b_3-a_3b_1)+\mathbf k(a_1b_2-a_2b_1)\)</p>
+<p>Shortcut: for i, cover the column i is in and cross-multiply-and-subtract the remaining 2×2; for j it is the same but with a <b>minus sign</b> in front; k is the same again.</p>
+<p><b>What the length means</b>: \(|\mathbf a\times\mathbf b|\) = the area of the parallelogram spanned by a and b (base × height = \(|\mathbf a|\cdot|\mathbf b|\sin\theta\)). For a triangle, divide by 2.</p>
+<p><b>Triple product</b> \(\mathbf a\cdot(\mathbf b\times\mathbf c)\): base area × height = the volume of the parallelepiped. Equal to 0 means the three vectors lie in the same plane (coplanar).</p>
+<p><b>Dot vs cross</b>: the dot product gives a number and measures “how parallel”; the cross product gives a vector, measures “how perpendicular,” and provides the perpendicular direction.</p>`,
+ steps:['Want n perpendicular to both a and b ⇒ n·a = 0 and n·b = 0','Solve these two equations; the solution (up to a scale) is exactly the determinant formula','After simplifying, its length is |a||b|sinθ = the parallelogram area'],
+ ex:[{q:String.raw`Find the area of the triangle \(P(1,0,0),Q(0,2,0),R(0,0,3)\).`,s:[String.raw`Two edges: \(\overrightarrow{PQ}=\langle-1,2,0\rangle\), \(\overrightarrow{PR}=\langle-1,0,3\rangle\)`,String.raw`i: \(2\cdot3-0\cdot0=6\)`,String.raw`j: \(-[(-1)\cdot3-0\cdot(-1)]=-(-3)=3\)`,String.raw`k: \((-1)\cdot0-2\cdot(-1)=2\)`,String.raw`Cross product \(=\langle6,3,2\rangle\), length \(=\sqrt{36+9+4}=7\)`],a:String.raw`Area \(=\tfrac12\cdot7=\tfrac72\). (This \(\langle6,3,2\rangle\) shows up again in the “Planes” section.)`},
+ {q:String.raw`Find the volume of the parallelepiped spanned by \(\mathbf a=\langle1,2,0\rangle,\mathbf b=\langle0,1,1\rangle,\mathbf c=\langle1,0,3\rangle\).`,s:[String.raw`\(\mathbf b\times\mathbf c=\langle1\cdot3-1\cdot0,\ -(0\cdot3-1\cdot1),\ 0\cdot0-1\cdot1\rangle=\langle3,1,-1\rangle\)`,String.raw`\(\mathbf a\cdot\langle3,1,-1\rangle=3+2+0=5\)`],a:String.raw`\(V=|5|=5\)`}],
+ how:[['Parallelogram area','Cross the two edges and take the length'],['Triangle area','Same, then ÷2'],['Volume / whether coplanar','Triple product, take the absolute value; = 0 means coplanar'],['Find a direction perpendicular to two vectors','Just take the cross product'],['Torque','τ = r × F, magnitude |r||F|sinθ']]},
+
+line:{plain:String.raw`<p>To write a line you only need two things: <b>a point</b> \(\mathbf r_0=\langle x_0,y_0,z_0\rangle\) and <b>a direction</b> \(\mathbf v=\langle a,b,c\rangle\).</p>
+<p>Start at \(\mathbf r_0\) and walk t times along v: \(\mathbf r(t)=\mathbf r_0+t\mathbf v\). Letting t run from −∞ to ∞ traces out the whole line.</p>
+<p>The three forms are really the same thing:</p>
+<ul><li>Vector form: \(\mathbf r=\mathbf r_0+t\mathbf v\)</li><li>Parametric form: write the three components separately</li><li>Symmetric form: solve each equation for t and set them equal</li></ul>
+<p><b>Relationship between two lines</b> (3D has one more case than 2D):</p>
+<ul><li><b>Parallel</b>: the direction vectors are proportional.</li><li><b>Intersecting</b>: not parallel, and you can find t, s making the two points coincide.</li><li><b>Skew</b>: not parallel and not intersecting (like two roads on an overpass).</li></ul>`,
+ steps:['Line = point + multiples of a direction','Split r(t) into components = parametric form','Solve each equation for t and set them equal = symmetric form'],
+ ex:[{q:String.raw`Find the line through \(A(1,2,3)\) and \(B(3,1,7)\).`,s:[String.raw`Direction \(\mathbf v=B-A=\langle2,-1,4\rangle\)`,String.raw`Parametric: \(x=1+2t,\ y=2-t,\ z=3+4t\)`,String.raw`Symmetric: \(\frac{x-1}{2}=\frac{y-2}{-1}=\frac{z-3}{4}\)`],a:'As above. You can use A or B as the point, so the form of the answer is not unique.'},
+ {q:String.raw`\(L_1:\ x=1+t,\ y=t,\ z=2-t\); \(L_2:\ x=2+s,\ y=1-s,\ z=1+2s\). Determine their relationship.`,s:[String.raw`Directions \(\langle1,1,-1\rangle\) and \(\langle1,-1,2\rangle\) are not proportional → not parallel`,String.raw`Use different parameters and set x, y equal: \(1+t=2+s\), \(t=1-s\)`,String.raw`Substitute: \(2-s=2+s\Rightarrow s=0,\ t=1\)`,String.raw`Check z: \(L_1\) gives \(2-1=1\), \(L_2\) gives \(1+0=1\) ✓`],a:String.raw`They intersect at \((2,1,1)\). If z had not matched, they would be skew.`}],
+ how:[['Through two points','Direction = subtract the two points'],['Parallel / intersecting / skew','① Are the directions proportional? ② If not, solve two of the equations for t, s and check with the third'],['Line-plane intersection','Plug x(t),y(t),z(t) into the plane equation and solve for t']]},
+
+plane:{plain:String.raw`<p>How is a plane pinned down? <b>One point + a “toothpick” standing perpendicular to the plane</b> (the normal vector n).</p>
+<p>Idea: for any point r on the plane, the segment joining it to the known point \(\mathbf r_0\) lies in the plane, so it must be perpendicular to n. Perpendicular means the dot product is 0:</p>
+<p>\(\mathbf n\cdot(\mathbf r-\mathbf r_0)=0\ \Longrightarrow\ a(x-x_0)+b(y-y_0)+c(z-z_0)=0\)</p>
+<p>The other way around: when you see \(ax+by+cz=d\), <b>the coefficients in front of x, y, z are the normal vector</b> \(\langle a,b,c\rangle\).</p>
+<p><b>The heart of any plane problem is finding n</b>:</p>
+<ul><li>Given three points → cross two edges</li><li>Given a point + a line it contains → (line direction) × (vector from the known point to a point on the line)</li><li>Parallel to another plane → use that plane's n</li><li>Perpendicular to a line → the line's direction is n</li></ul>
+<p><b>Two planes</b>: the angle between them = the angle between the two n's; the direction of their line of intersection = \(\mathbf n_1\times\mathbf n_2\) (perpendicular to both n's, so it lies in both planes).</p>`,
+ steps:[String.raw`Take a point \(\mathbf r_0\) on the plane and an arbitrary point \(\mathbf r\)`,String.raw`\(\mathbf r-\mathbf r_0\) lies in the plane ⇒ perpendicular to n`,String.raw`Perpendicular ⇔ dot product = 0 ⇒ expand to get the plane equation`],
+ ex:[{q:String.raw`Find the plane through \(P(1,0,0),Q(0,2,0),R(0,0,3)\).`,s:[String.raw`The cross-product section already found \(\overrightarrow{PQ}\times\overrightarrow{PR}=\langle6,3,2\rangle\), which is n`,String.raw`Using point P: \(6(x-1)+3(y-0)+2(z-0)=0\)`,String.raw`Simplify: \(6x+3y+2z=6\)`,String.raw`Check Q: \(0+6+0=6\) ✓; R: \(0+0+6=6\) ✓`],a:String.raw`\(6x+3y+2z=6\)`},
+ {q:String.raw`Find the angle and line of intersection of the planes \(x+y+z=1\) and \(x-2y+3z=1\).`,s:[String.raw`\(\mathbf n_1=\langle1,1,1\rangle,\ \mathbf n_2=\langle1,-2,3\rangle\)`,String.raw`\(\cos\theta=\frac{1-2+3}{\sqrt3\sqrt{14}}=\frac{2}{\sqrt{42}}\Rightarrow\theta\approx72^\circ\)`,String.raw`Direction of the line \(\mathbf n_1\times\mathbf n_2=\langle5,-2,-3\rangle\)`,String.raw`Find a point on the line: set \(z=0\), solve \(x+y=1,\ x-2y=1\) to get \((1,0,0)\)`],a:String.raw`Angle about \(72^\circ\); line \(x=1+5t,\ y=-2t,\ z=-3t\).`}],
+ how:[['Through three points','Cross two edges for n → plug in one point'],['Through a point + containing a line','Take a point on the line, form a vector to it, cross with the line direction to get n'],['Angle between two planes','Angle between the two normals (take the acute one)'],['Line where two planes meet','Direction n₁×n₂; set one variable = 0 to find a common point']]},
+
+dist:{plain:String.raw`<p>“Distance from a point to a plane” means the <b>shortest</b> distance, i.e. going straight across perpendicularly. The perpendicular direction is the normal vector n.</p>
+<p>Method: pick any point \(P_0\) on the plane and join it to the target point \(P_1\). This segment is not necessarily perpendicular to the plane, but its <b>projection length</b> onto n is the distance. Simplify and you get the formula.</p>
+<p><b>Distance between two parallel planes</b>: take a point on one plane and find its distance to the other plane.</p>
+<p><b>Point to a line</b>: \(\overrightarrow{P_0P}\) and the direction v span a parallelogram; area ÷ base |v| = height = the distance.</p>`,
+ steps:[String.raw`Take \(P_0\) on the plane and form \(\mathbf b=\overrightarrow{P_0P_1}\)`,String.raw`Distance = \(|\mathrm{comp}_{\mathbf n}\mathbf b|=\frac{|\mathbf n\cdot\mathbf b|}{|\mathbf n|}\)`,'After expanding, the coordinates of P₀ combine into d, giving the formula'],
+ ex:[{q:String.raw`Distance from the point \((1,2,3)\) to the plane \(6x+3y+2z=6\).`,s:[String.raw`Write it as \(6x+3y+2z-6=0\); the constant term is \(-6\) (the number you add inside the absolute value)`,String.raw`Numerator: \(|6+6+6-6|=12\)`,String.raw`Denominator: \(\sqrt{36+9+4}=7\)`],a:String.raw`\(12/7\)`},
+ {q:String.raw`Distance between the parallel planes \(2x+y-2z=1\) and \(2x+y-2z=7\).`,s:[String.raw`Take the point \((0,1,0)\) on the first plane`,String.raw`To the second: \(\frac{|0+1-0-7|}{\sqrt{4+1+4}}=\frac63\)`],a:'2'}],
+ how:[['Point to plane','Write the plane as …= 0, then use the formula'],['Parallel planes','Take a point on one plane → point-to-plane'],['Point to line','|P₀P × v| ÷ |v|']]},
+
+quad:{plain:String.raw`<p>A quadric surface is the surface drawn by an equation that contains \(x^2,y^2,z^2\). There is one way to recognize them: <b>traces</b>.</p>
+<p>Set \(z=k\) (a horizontal slice) and see what curve the remaining x, y equation is; then set \(x=k\), \(y=k\) for vertical slices. Put them together and you know the overall shape.</p>
+<p><b>Three steps to identify a surface</b>:</p>
+<ol><li>Complete the square to put the equation in standard form.</li><li>Check whether some variable appears only to the <b>first power</b>: if so → a paraboloid (bowl or saddle).</li><li>All squared: when the right side = 1, count the minus signs (0 → ellipsoid, 1 → one sheet, 2 → two sheets); right side = 0 is a cone.</li></ol>
+<p><b>Axis of symmetry</b>: for a paraboloid, look at the first-power variable; for a hyperboloid or cone, look at the variable whose sign is different from the others.</p>`,
+ steps:['Traces: set one variable = a constant','Each slice is an ellipse/hyperbola/parabola (seen back in Math 125)','Stack the slices = the surface'],
+ ex:[{q:String.raw`Identify \(x^2+2z^2-6x-y+10=0\).`,s:[String.raw`Complete the square: \((x-3)^2-9+2z^2-y+10=0\)`,String.raw`Solve for the first-power y: \(y=(x-3)^2+2z^2+1\)`,'y is first power, x and z are both squared with the same sign → elliptic paraboloid'],a:String.raw`Elliptic paraboloid, opening along the y-axis, vertex \((3,1,0)\).`},
+ {q:String.raw`Identify \(z^2-x^2-y^2=1\) and describe the \(z=k\) traces.`,s:['Right side = 1 with two minus signs → hyperboloid of two sheets, axis is z',String.raw`Set \(z=k\): \(x^2+y^2=k^2-1\)`,String.raw`No solution when \(|k|<1\) (empty in the middle); a circle when \(|k|>1\)`],a:'Hyperboloid of two sheets: two bowls above and below, with no points in the middle for −1 &lt; z &lt; 1.'}],
+ how:[['Match equation ↔ picture','First look at the first-power variable, then count minus signs'],['Ones needing completing the square','Complete the square first, then identify'],['Find a trace','Plug in k and say what curve it is']]},
+
+vfun:{plain:String.raw`<p>The earlier line \(\mathbf r_0+t\mathbf v\) had each component a linear function of t. Now loosen that: each component can be any function.</p>
+<p>\(\mathbf r(t)=\langle f(t),g(t),h(t)\rangle\): think of t as <b>time</b>, so r(t) is the particle's position at that instant, and all the positions strung together form a space curve.</p>
+<p>Classic example: \(\langle\cos t,\sin t,t\rangle\) is a helix (like a spring): it keeps circling around on the ground while the height keeps rising.</p>
+<p><b>Parametrizing a curve of intersection</b>: for the intersection of two surfaces, usually let the “circle” part use cos t, sin t, then solve the other equation for the remaining variable.</p>
+<p><b>Intersecting vs colliding</b>: two paths crossing at a point is called intersecting (they can arrive at different times); only being at the same place at the same instant counts as colliding.</p>`,
+ steps:['Line: each component is a linear function of t','Generalize: each component is any function of t → a curve'],
+ ex:[{q:String.raw`Parametrize the intersection of the cylinder \(x^2+y^2=1\) and the plane \(y+z=2\).`,s:[String.raw`Cylinder part: \(x=\cos t,\ y=\sin t\)`,String.raw`Plug into the plane: \(z=2-y=2-\sin t\)`],a:String.raw`\(\mathbf r(t)=\langle\cos t,\sin t,2-\sin t\rangle,\ 0\le t\le2\pi\) (a tilted ellipse).`},
+ {q:String.raw`\(\mathbf r_1=\langle t^2,7t-12,t^2\rangle\), \(\mathbf r_2=\langle4t-3,t^2,5t-6\rangle\). Do the two particles collide?`,s:[String.raw`Collision must use the <b>same t</b>. Set x equal: \(t^2=4t-3\Rightarrow t=1\) or \(3\)`,String.raw`t=1: y is −5 vs 1, not equal ✗`,String.raw`t=3: y is 9 for both ✓; z is 9 vs 9 ✓`],a:String.raw`They collide at \(t=3\) at the point \((9,9,9)\).`}],
+ how:[['Parametrize an intersection','Use cos/sin for the circular part, solve for the rest'],['Collision','Same t, all three components equal'],['Intersection','Use t and s, all three components equal'],['Which surface a curve lies on','Plug x(t),y(t),z(t) into the surface equation and see if it always holds']]},
+
+deriv:{plain:String.raw`<p>Differentiation works just like the single-variable case: <b>differentiate each component separately</b>.</p>
+<p>\(\mathbf r'(t)\) is an arrow: starting from the particle's current position, it points <b>along the curve</b> in the direction of motion. It is the velocity.</p>
+<p><b>Unit tangent vector</b> T: divide r′ by its length, keeping only the direction.</p>
+<p><b>Tangent line</b>: point = that point on the curve, direction = r′(t₀). Exactly the same approach as the “Lines” section.</p>
+<p><b>Integration</b>: integrate each component separately; each component has its own constant C, found from the initial conditions.</p>`,
+ steps:[String.raw`\(\mathbf r'(t)=\lim_{h\to0}\frac{\mathbf r(t+h)-\mathbf r(t)}{h}\)`,'The numerator is the difference of the three components; after dividing by h each component becomes its own single-variable derivative','So r′ = the derivatives of the components'],
+ ex:[{q:String.raw`\(\mathbf r(t)=\langle t^2,t^3,t\rangle\). Find the tangent line and unit tangent vector at the point \((1,1,1)\).`,s:[String.raw`First find t: \(t=1\)`,String.raw`\(\mathbf r'(t)=\langle2t,3t^2,1\rangle\Rightarrow\mathbf r'(1)=\langle2,3,1\rangle\)`,String.raw`Tangent line: \(x=1+2s,\ y=1+3s,\ z=1+s\)`,String.raw`\(\mathbf T(1)=\langle2,3,1\rangle/\sqrt{14}\)`],a:'As above.'},
+ {q:String.raw`\(\mathbf r'(t)=\langle2t,\cos t,e^t\rangle\), \(\mathbf r(0)=\langle1,0,2\rangle\). Find r(t).`,s:[String.raw`Integrate: \(\mathbf r=\langle t^2+C_1,\ \sin t+C_2,\ e^t+C_3\rangle\)`,String.raw`Set t=0: \(C_1=1,\ C_2=0,\ 1+C_3=2\Rightarrow C_3=1\)`],a:String.raw`\(\mathbf r(t)=\langle t^2+1,\ \sin t,\ e^t+1\rangle\)`}],
+ how:[['Tangent line','Find t₀ → r(t₀) is the point, r′(t₀) is the direction'],['Angle at an intersection point','Take the dot product of the two curves\' tangent vectors'],['Given r′ find r','Integrate component by component, use initial values to fix the three C\'s']]},
+
+arc:{plain:String.raw`<p>The speed \(|\mathbf r'(t)|\) is “how far you travel per second.” Over a tiny moment dt, the distance ≈ \(|\mathbf r'(t)|dt\). Add up all the little pieces and you get an integral.</p>
+<p>In exam arc-length problems, the thing under the root can almost always be made into a <b>perfect square</b>, which is easy to integrate once opened up. If it won't factor, check whether you made a mistake.</p>
+<p><b>Arc length function</b> s(t): how far you have traveled from the start up to time t. The definition of curvature uses “differentiating with respect to s.”</p>`,
+ steps:['Tiny distance ≈ speed × time','Sum → integral'],
+ ex:[{q:String.raw`\(\mathbf r=\langle2t,t^2,\tfrac13t^3\rangle\), \(0\le t\le1\). Find the arc length.`,s:[String.raw`\(\mathbf r'=\langle2,2t,t^2\rangle\)`,String.raw`\(|\mathbf r'|=\sqrt{4+4t^2+t^4}=\sqrt{(t^2+2)^2}=t^2+2\)`,String.raw`\(L=\int_0^1(t^2+2)\,dt=\tfrac13+2\)`],a:String.raw`\(L=\tfrac73\)`},
+ {q:String.raw`The helix \(\langle\cos t,\sin t,t\rangle\), \(0\le t\le2\pi\).`,s:[String.raw`\(|\mathbf r'|=\sqrt{\sin^2t+\cos^2t+1}=\sqrt2\)`],a:String.raw`\(L=2\sqrt2\,\pi\)`}],
+ how:[['Find arc length','r′ → |r′| → make a perfect square → integrate'],['Reparametrize','Find s(t), invert to get t = t(s), substitute back']]},
+
+curv:{plain:String.raw`<p>Curvature κ answers: <b>how sharply does the curve bend</b>.</p>
+<p>Idea: as you walk along the curve, the unit tangent vector T keeps turning. On a straight road T doesn't turn; on a sharp bend T turns very fast. So define κ = “how much T turns per unit of distance traveled.”</p>
+<p>Computing straight from the definition is tedious (you first find T, then differentiate), so on exams use the <b>cross-product formula</b> \(\kappa=\frac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^3}\).</p>
+<p>A plane curve \(y=f(x)\) has its own dedicated formula, with no cross product.</p>
+<p>Intuition check: a circle of radius R has κ = 1/R. The smaller the circle, the sharper the bend.</p>`,
+ steps:[String.raw`Definition \(\kappa=|d\mathbf T/ds|\)`,String.raw`Chain rule: \(\frac{d\mathbf T}{dt}=\frac{d\mathbf T}{ds}\frac{ds}{dt}\), and \(\frac{ds}{dt}=|\mathbf r'|\)`,String.raw`So \(\kappa=|\mathbf T'(t)|/|\mathbf r'(t)|\)`,String.raw`Then write r′ as \(|\mathbf r'|\mathbf T\), differentiate, take the cross product, and simplify to \(|\mathbf r'\times\mathbf r''|/|\mathbf r'|^3\)`],
+ ex:[{q:String.raw`Find the curvature of the helix \(\langle\cos t,\sin t,t\rangle\).`,s:[String.raw`\(\mathbf r'=\langle-\sin t,\cos t,1\rangle\), \(\mathbf r''=\langle-\cos t,-\sin t,0\rangle\)`,String.raw`\(\mathbf r'\times\mathbf r''=\langle\sin t,-\cos t,1\rangle\), length \(\sqrt2\)`,String.raw`\(|\mathbf r'|=\sqrt2\), so \(|\mathbf r'|^3=2\sqrt2\)`],a:String.raw`\(\kappa=\frac{\sqrt2}{2\sqrt2}=\frac12\), equally curved everywhere.`},
+ {q:String.raw`Where is \(y=x^2\) most curved?`,s:[String.raw`\(f'=2x,\ f''=2\)`,String.raw`\(\kappa=\frac{2}{(1+4x^2)^{3/2}}\)`,'The denominator is smallest at x=0 → κ is largest'],a:String.raw`At the origin, \(\kappa=2\).`}],
+ how:[['Space-curve curvature','r′, r″ → cross-product length ÷ |r′|³'],['y=f(x) curvature','Use the formula with f″'],['Most-curved point','Write κ as a function and maximize it (often just look at the denominator)']]},
+
+motion:{plain:String.raw`<p>Position r(t) → differentiate → velocity v(t) → differentiate → acceleration a(t). <b>Speed</b> is the length of the velocity |v|, a single number.</p>
+<p>Exams more often go the other way: given the acceleration, <b>integrate twice</b> to get the position. Each integration produces a constant vector, fixed using the “initial velocity” and “initial position.”</p>
+<p><b>Projectile</b>: with gravity only, \(\mathbf a=\langle0,-g\rangle\). Horizontal motion is constant speed; vertical motion is constant acceleration.</p>
+<ul><li>Highest point: vertical velocity = 0.</li><li>Landing: vertical position = 0 (or equal to the ground height).</li><li>Range: plug the landing time into the horizontal position.</li></ul>
+<p><b>Tangential / normal acceleration</b>: split a into a part along the velocity (a<sub>T</sub>, which changes the speed) and a part perpendicular to the velocity (a<sub>N</sub>, which changes the direction). a<sub>T</sub> is a projection; a<sub>N</sub> uses the cross product.</p>`,
+ steps:['v = r′, a = r″','Reverse: v = ∫a + v₀, r = ∫v + r₀',String.raw`\(a_T\) = the projection of a onto the direction of v \(=\frac{\mathbf r'\cdot\mathbf r''}{|\mathbf r'|}\)`],
+ ex:[{q:String.raw`Thrown from the ground at 20 m/s and an elevation angle of 30° (g = 9.8). Find the maximum height and the range.`,s:[String.raw`\(\mathbf v_0=\langle20\cos30^\circ,20\sin30^\circ\rangle=\langle10\sqrt3,10\rangle\)`,String.raw`\(\mathbf v(t)=\langle10\sqrt3,\ 10-9.8t\rangle\)`,String.raw`\(\mathbf r(t)=\langle10\sqrt3\,t,\ 10t-4.9t^2\rangle\)`,String.raw`Highest point: \(10-9.8t=0\Rightarrow t\approx1.02\), height \(\approx5.10\) m`,String.raw`Landing: \(10t-4.9t^2=0\Rightarrow t=10/4.9\approx2.04\), range \(10\sqrt3\cdot2.04\approx35.3\) m`],a:'Maximum height about 5.10 m, range about 35.3 m.'},
+ {q:String.raw`\(\mathbf r=\langle t,t^2,0\rangle\). Find \(a_T,a_N\) at t=1.`,s:[String.raw`\(\mathbf r'(1)=\langle1,2,0\rangle,\ \mathbf r''=\langle0,2,0\rangle\)`,String.raw`\(a_T=\frac{0+4+0}{\sqrt5}=\frac4{\sqrt5}\)`,String.raw`\(\mathbf r'\times\mathbf r''=\langle0,0,2\rangle\Rightarrow a_N=\frac2{\sqrt5}\)`,String.raw`Check: \(a_T^2+a_N^2=\frac{16+4}5=4=|\mathbf a|^2\) ✓`],a:String.raw`\(a_T=4/\sqrt5,\ a_N=2/\sqrt5\)`}],
+ how:[['Given a, find r','Integrate twice, apply initial values both times'],['Highest point','Vertical velocity = 0'],['Landing / range','Vertical position = ground height, solve for t'],['Minimum speed','Write |v|² (to avoid the root) and minimize'],['a<sub>T</sub>, a<sub>N</sub>','Dot-product / cross-product formulas; check with a<sub>T</sub>²+a<sub>N</sub>²=|a|²']]},
+
+mvf:{plain:String.raw`<p>From here on we enter the world of "more than one input." \(z=f(x,y)\): give a ground position (x,y), get back a height z. All the points together form a <b>surface</b>, like a piece of terrain.</p>
+<p><b>Domain</b>: which (x,y) you are allowed to plug in. Drawn out, it's a region in the plane.</p>
+<p><b>Level curves</b>: set \(f(x,y)=k\) and draw the curve where "the height equals k" on the ground. Pick several values of k and you get a topographic map.</p>
+<ul><li>Lines close together → steep slope; lines spread out → gentle slope.</li><li>A three-variable \(F(x,y,z)\) can't be graphed, so we look at "level surfaces" \(F=k\) instead.</li></ul>`,
+ steps:['Slice the surface z=f(x,y) with horizontal planes z=k (the traces from 12.6)','Project each sliced curve down onto the xy-plane = a level curve'],
+ ex:[{q:String.raw`Find and describe the domain of \(f(x,y)=\frac{\sqrt{x+y+1}}{x-1}\).`,s:[String.raw`Inside the square root ≥ 0: \(y\ge-x-1\) (on or above the line)`,String.raw`Denominator ≠ 0: \(x\ne1\)`],a:String.raw`On and above the line \(y=-x-1\), with the vertical line \(x=1\) removed.`},
+ {q:String.raw`Draw the level curves of \(f=x^2+y^2\) and \(g=y-x^2\).`,s:[String.raw`\(x^2+y^2=k\): circles of radius \(\sqrt k\) (for evenly increasing k the circles get closer together → the bowl gets steeper)`,String.raw`\(y-x^2=k\): parabolas \(y=x^2+k\), shifted up and down`],a:'Nested circles; stacked parabolas.'}],
+ how:[['Domain','Write out all three: square roots, denominators, ln'],['Level curves','Set f = k, pick 3–4 values of k and draw'],['Matching problems','Look at the shape and spacing of the level curves, match to the surface']]},
+
+partial:{plain:String.raw`<p>With two inputs, the "derivative" has to ask: <b>which direction are we moving?</b></p>
+<p><b>\(f_x\)</b>: let only x change while y stays fixed, and measure how fast f changes. Just treat y as an ordinary number and differentiate with respect to x as usual.</p>
+<p><b>\(f_y\)</b>: the other way around — treat x as a number and differentiate with respect to y.</p>
+<p>Geometrically: slice the surface with the vertical plane \(y=b\) to get a curve; \(f_x\) is the slope of the tangent line to that curve.</p>
+<p><b>Second-order partials</b>: differentiate once more. \(f_{xy}\) means first with respect to x, then with respect to y. Clairaut's theorem says (when the function is nice) the order doesn't matter: \(f_{xy}=f_{yx}\), which you can use as a check.</p>
+<p><b>Reading signs off a level-curve map</b>: at a point, if moving right (x increasing) raises the height, then \(f_x>0\).</p>
+<p><b>Implicit functions</b>: when z isn't solved for on its own, use \(\frac{\partial z}{\partial x}=-\frac{F_x}{F_z}\).</p>`,
+ steps:['Fix y = b to get a one-variable function g(x) = f(x,b)','f<sub>x</sub>(a,b) = g′(a), which is just the single-variable derivative'],
+ ex:[{q:String.raw`\(f=x^3+x^2y^3-2y^2\). Find \(f_x(2,1)\) and \(f_y(2,1)\), and verify \(f_{xy}=f_{yx}\).`,s:[String.raw`\(f_x=3x^2+2xy^3\Rightarrow f_x(2,1)=12+4=16\)`,String.raw`\(f_y=3x^2y^2-4y\Rightarrow f_y(2,1)=12-4=8\)`,String.raw`\(f_{xy}=\partial_y(3x^2+2xy^3)=6xy^2\)`,String.raw`\(f_{yx}=\partial_x(3x^2y^2-4y)=6xy^2\) ✓`],a:String.raw`\(f_x=16,\ f_y=8\)`},
+ {q:String.raw`\(x^3+y^3+z^3+6xyz=1\). Find \(\partial z/\partial x\).`,s:[String.raw`Let \(F=x^3+y^3+z^3+6xyz-1\)`,String.raw`\(F_x=3x^2+6yz,\ F_z=3z^2+6xy\)`],a:String.raw`\(\frac{\partial z}{\partial x}=-\frac{x^2+2yz}{z^2+2xy}\)`}],
+ how:[['Compute a partial','Treat the other variable as a constant'],['Read a sign off a level-curve map','Walk in the positive x or y direction, see if height rises or falls'],['Implicit function','−F<sub>x</sub>/F<sub>z</sub>'],['Check an equation','Compute the partials and plug them back in']]},
+
+tplane:{plain:String.raw`<p>Stand on a point of the surface and zoom in, in again — under your feet it looks more and more like a flat board. That board is the <b>tangent plane</b>.</p>
+<p>What does a tangent plane need? A point + a normal vector (the recipe from 12.5). The point is \((a,b,f(a,b))\). The direction comes from the partials:</p>
+<ul><li>In the x-direction the slope is \(f_x\); in the y-direction the slope is \(f_y\).</li><li>The plane has slope \(f_x\) in x and slope \(f_y\) in y, and writing that out gives the formula.</li></ul>
+<p><b>Linearization</b> L(x,y): just the tangent-plane expression. Near (a,b), use L in place of f to <b>approximate values</b>.</p>
+<p><b>Differential</b> dz: if x changes by a tiny dx and y by a tiny dy, then z changes by about \(f_xdx+f_ydy\). Use it to estimate error or change.</p>
+<p>Compare the one-variable case: there it's \(f(a)+f'(a)(x-a)\) (the tangent line); the two-variable version just adds a y term.</p>`,
+ steps:[String.raw`In x the tangent slope is \(f_x\), in y the tangent slope is \(f_y\)`,String.raw`The plane through \((a,b,f(a,b))\) with those two slopes: \(z-z_0=f_x(x-a)+f_y(y-b)\)`,String.raw`Equivalent form: normal vector \(\langle f_x,f_y,-1\rangle\)`],
+ ex:[{q:String.raw`Find the tangent plane to \(z=2x^2+y^2\) at \((1,1,3)\).`,s:[String.raw`\(f_x=4x=4,\ f_y=2y=2\)`,String.raw`\(z-3=4(x-1)+2(y-1)\)`],a:String.raw`\(z=4x+2y-3\)`},
+ {q:String.raw`Use linearization to approximate \(\sqrt{3.02^2+3.97^2}\).`,s:[String.raw`Take \(f=\sqrt{x^2+y^2}\), base point \((3,4)\) (an easy point), \(f=5\)`,String.raw`\(f_x=x/f=3/5,\ f_y=y/f=4/5\)`,String.raw`\(dx=0.02,\ dy=-0.03\)`,String.raw`\(L=5+0.6(0.02)+0.8(-0.03)=4.988\)`],a:String.raw`\(\approx4.988\) (true value 4.98812)`}],
+ how:[['Tangent plane to z=f(x,y)','Values of f<sub>x</sub>, f<sub>y</sub> at the point → plug into the formula'],['Approximate a number','Pick a nearby "easy" base point → L(x,y)'],['Estimate error/change','dz = f<sub>x</sub>dx + f<sub>y</sub>dy'],['Horizontal tangent plane','f<sub>x</sub> = f<sub>y</sub> = 0']]},
+
+chain:{plain:String.raw`<p>Setting: z depends on x and y, and x and y in turn vary with time t. Question: how fast does z change with t?</p>
+<p>t moves a little → x moves (which moves z), and y moves too (which also moves z). The two effects <b>add up</b>.</p>
+<p><b>Tree-diagram method</b> (the least error-prone):</p>
+<ol><li>Write z at the top, connect x and y below it, then connect t (or s, t) below those.</li><li>On each line write the matching derivative.</li><li>For each path from z down to t, <b>multiply</b> the derivatives along the line.</li><li><b>Add</b> all the paths.</li></ol>`,
+ steps:[String.raw`Linearization: \(\Delta z\approx f_x\Delta x+f_y\Delta y\)`,String.raw`Divide both sides by \(\Delta t\)`,String.raw`Let \(\Delta t\to0\): \(\frac{dz}{dt}=f_x\frac{dx}{dt}+f_y\frac{dy}{dt}\)`],
+ ex:[{q:String.raw`\(z=x^2y+3xy^4\), \(x=\sin2t,\ y=\cos t\). Find dz/dt at t=0.`,s:[String.raw`At t=0, \(x=0,\ y=1\)`,String.raw`\(f_x=2xy+3y^4=3,\ f_y=x^2+12xy^3=0\)`,String.raw`\(dx/dt=2\cos2t=2,\ dy/dt=-\sin t=0\)`,String.raw`\(dz/dt=3\cdot2+0\cdot0\)`],a:'6'},
+ {q:String.raw`Cylinder \(V=\pi r^2h\). When r=2, h=5, r increases at 0.1 cm/s and h decreases at 0.2 cm/s. Rate of change of volume?`,s:[String.raw`\(\frac{dV}{dt}=V_r\frac{dr}{dt}+V_h\frac{dh}{dt}=2\pi rh\cdot0.1+\pi r^2\cdot(-0.2)\)`,String.raw`\(=2\pi+(-0.8\pi)\)`],a:String.raw`\(1.2\pi\approx3.77\ \text{cm}^3/\text{s}\)`}],
+ how:[['dz/dt','Tree diagram, add the two paths'],['∂z/∂s (two layers of variables)','Follow only the paths leading to s'],['Values given in a table','First find the point you need, then read the derivatives from the table'],['Related-rates word problem','Write the formula → chain rule → plug in numbers, making a decreasing quantity negative']]},
+
+grad:{plain:String.raw`<p>Partials only answer how steep it is "due east" and "due north." What if you walk <b>northeast</b>, or in any direction? That's the <b>directional derivative</b> \(D_{\mathbf u}f\).</p>
+<p>Pack the two partials into one vector, called the <b>gradient</b>: \(\nabla f=\langle f_x,f_y\rangle\). The neat part: the rate of change in any direction = the <b>dot product</b> of the gradient with that direction.</p>
+<p>From the dot product \(=|\nabla f|\cos\theta\) you get three conclusions right away:</p>
+<ul><li>θ = 0 (walking along ∇f): the rate of change is largest, equal to \(|\nabla f|\). <b>The gradient points in the steepest uphill direction.</b></li><li>θ = 180° (along −∇f): fastest descent.</li><li>θ = 90°: the rate of change is 0, the height doesn't change, i.e. you are <b>walking along a level curve</b>. So ∇f is perpendicular to the level curves.</li></ul>
+<p>That last point matters a lot: <b>∇F is a normal vector to the level surface F=k</b>. So when a surface is written as F(x,y,z)=k, the normal n of its tangent plane is just ∇F.</p>`,
+ steps:[String.raw`Walk along the unit direction u: \(x=a+tu_1,\ y=b+tu_2\)`,String.raw`\(g(t)=f(x(t),y(t))\), chain rule: \(g'(0)=f_xu_1+f_yu_2\)`,String.raw`This is exactly \(\nabla f\cdot\mathbf u=|\nabla f|\cos\theta\)`,'cosθ is largest at 1 ⇒ the fastest direction is ∇f; cosθ = 0 ⇒ the level-curve direction'],
+ ex:[{q:String.raw`\(f=x^2y^3-4y\). At \((2,-1)\), what is the directional derivative along \(\mathbf v=\langle2,5\rangle\)? The maximum rate of change?`,s:[String.raw`\(\nabla f=\langle2xy^3,\ 3x^2y^2-4\rangle=\langle-4,8\rangle\)`,String.raw`v is not a unit vector: \(\mathbf u=\langle2,5\rangle/\sqrt{29}\)`,String.raw`\(D_{\mathbf u}f=\frac{-8+40}{\sqrt{29}}=\frac{32}{\sqrt{29}}\)`,String.raw`Max rate of change \(|\nabla f|=\sqrt{16+64}=4\sqrt5\), in the direction \(\langle-4,8\rangle\)`],a:String.raw`\(32/\sqrt{29}\); max \(4\sqrt5\).`},
+ {q:String.raw`Find the tangent plane to the ellipsoid \(\frac{x^2}4+y^2+\frac{z^2}9=3\) at \((-2,1,-3)\).`,s:[String.raw`\(\nabla F=\langle x/2,\ 2y,\ 2z/9\rangle=\langle-1,2,-\tfrac23\rangle\), which is n`,String.raw`\(-(x+2)+2(y-1)-\tfrac23(z+3)=0\)`,String.raw`Multiply by −3 and simplify: \(3x-6y+2z+18=0\)`],a:String.raw`\(3x-6y+2z+18=0\)`}],
+ how:[['Directional derivative','Value of ∇f at the point · unit direction'],['Fastest increase','Direction ∇f, magnitude |∇f|'],['Direction with zero rate of change','Solve ∇f · u = 0'],['Tangent plane to F(x,y,z)=k','n = ∇F, plug into the plane formula; the normal line direction is also ∇F']]},
+
+crit:{plain:String.raw`<p>A peak and a valley bottom have one thing in common: standing there, <b>every direction is flat</b> and the tangent plane is horizontal. So first solve \(f_x=0,\ f_y=0\) to get the <b>critical points</b>.</p>
+<p>But a flat spot isn't always a peak or a valley bottom — it could also be a <b>saddle</b>: a valley front-to-back, a peak left-to-right.</p>
+<p>Use the second-order partials to form the discriminant D and tell them apart:</p>
+<ul><li>D>0: the surface bends the same way in both directions (both up or both down). Then look at \(f_{xx}\): positive → a bowl (minimum); negative → an upside-down bowl (maximum).</li><li>D<0: the two directions bend oppositely → a saddle.</li><li>D=0: this test can't decide.</li></ul>
+<p><b>The hardest part is usually solving the system of equations.</b> Trick: solve y=… from one equation and substitute into the other; when you hit something like \(x^3=x\), <b>move everything to one side and factor</b> — don't divide both sides by x (you'd lose the x=0 solution).</p>`,
+ steps:['At a smooth extremum the tangent plane is horizontal','Horizontal tangent plane ⇔ f<sub>x</sub> = f<sub>y</sub> = 0','Second order: see whether the surface near the point is a bowl, an upside-down bowl, or a saddle → D'],
+ ex:[{q:String.raw`Find the local extrema and saddle points of \(f=x^4+y^4-4xy+1\).`,s:[String.raw`\(f_x=4x^3-4y=0\Rightarrow y=x^3\)`,String.raw`\(f_y=4y^3-4x=0\Rightarrow x=y^3=x^9\)`,String.raw`\(x^9-x=x(x^8-1)=0\Rightarrow x=0,1,-1\); points \((0,0),(1,1),(-1,-1)\)`,String.raw`\(f_{xx}=12x^2,\ f_{yy}=12y^2,\ f_{xy}=-4\Rightarrow D=144x^2y^2-16\)`,String.raw`\((0,0)\): \(D=-16<0\) → saddle`,String.raw`\((\pm1,\pm1)\): \(D=128>0,\ f_{xx}=12>0\) → local minimum, value \(-1\)`],a:String.raw`Saddle at \((0,0)\); local minimum \(f(1,1)=f(-1,-1)=-1\).`}],
+ how:[['Find and classify critical points','f<sub>x</sub>=f<sub>y</sub>=0 → list every point → compute D for each'],['Shortest distance','Minimize the square of the distance (drop the square root), and use the surface equation to eliminate z'],['Box volume','Use the constraint to eliminate one variable, then find the extremum of the two remaining']]},
+
+abs:{plain:String.raw`<p>The last section found "local" extrema (highest nearby). Here we want the <b>absolute</b> maximum and minimum over the whole region.</p>
+<p>Good news: the region is <b>closed and bounded</b> (it includes its boundary and doesn't run off to infinity), so the extreme values are guaranteed to exist. Just collect all the candidate points and compare.</p>
+<p><b>The fixed four steps</b>:</p>
+<ol><li>Interior: solve \(f_x=f_y=0\), keeping only the points <b>inside</b> the region.</li><li>Boundary: write each edge in terms of one variable (for the edge y=0, f becomes a function of x only), and find its extrema by single-variable methods.</li><li>Corners: the points where edges meet must be checked too.</li><li>List the f values at all candidate points; the largest is the maximum and the smallest is the minimum.</li></ol>`,
+ steps:['If the extremum is in the interior ⇒ it must be a critical point','Otherwise it is on the boundary ⇒ a one-variable extremum on an edge or an endpoint (corner)'],
+ ex:[{q:String.raw`Extreme values of \(f=x^2-2xy+2y\) on the rectangle \(0\le x\le3,\ 0\le y\le2\).`,s:[String.raw`Interior: \(f_x=2x-2y=0,\ f_y=-2x+2=0\Rightarrow(1,1)\), \(f=1\)`,String.raw`Edge y=0: \(f=x^2\), \(0\le x\le3\), range 0 to 9`,String.raw`Edge x=3: \(f=9-4y\), range 1 to 9`,String.raw`Edge y=2: \(f=(x-2)^2\), minimum 0 at \((2,2)\), maximum 4 at \((0,2)\)`,String.raw`Edge x=0: \(f=2y\), range 0 to 4`],a:String.raw`Maximum 9 at \((3,0)\); minimum 0 at \((0,0)\) and \((2,2)\).`}],
+ how:[['Rectangular / triangular region','Substitute along each edge to get a one-variable function'],['Disk region','Parametrize the boundary with x=cos t, y=sin t, or use Lagrange'],['Compare in a list','Put all candidate points and their f values in a table']]},
+
+lagr:{plain:String.raw`<p>Problem: you can only walk along one path (the constraint g=k), and you want the maximum and minimum of f.</p>
+<p>Picture walking along a mountain trail on a map, with f's level curves drawn beside it. Where the trail crosses the level curves you are still going uphill or downhill; where the trail just <b>grazes</b> a level curve (is tangent to it), you reach the highest or lowest point on the trail.</p>
+<p>Tangent ⇒ the two curves have the same perpendicular direction at that point ⇒ their gradients are <b>parallel</b>: \(\nabla f=\lambda\nabla g\). λ is just a proportionality factor.</p>
+<p><b>Solution steps</b>:</p>
+<ol><li>Write out \(f_x=\lambda g_x,\ f_y=\lambda g_y,\ (f_z=\lambda g_z)\) and the constraint \(g=k\).</li><li>Solve the system (not many more variables than equations, so it is solvable).</li><li>Plug every solution into f; the largest is the maximum and the smallest is the minimum.</li></ol>
+<p><b>Trick for solving the system</b>: solve each equation for λ and set them equal; or multiply the equations by x, y, z to make the left sides match. Always watch for the case where "some variable = 0."</p>`,
+ steps:['On the constraint curve, at an extremum of f its level curve is tangent to the constraint curve','14.6: the gradient is perpendicular to the level curves ⇒ ∇f ⟂ f\'s level curve, ∇g ⟂ the constraint curve','Tangent ⇒ the two normal vectors are parallel ⇒ ∇f = λ∇g'],
+ ex:[{q:String.raw`Extreme values of \(f=x^2+2y^2\) on the circle \(x^2+y^2=1\).`,s:[String.raw`\(\langle2x,4y\rangle=\lambda\langle2x,2y\rangle\): \(2x=2\lambda x\), \(4y=2\lambda y\)`,String.raw`First equation: \(x=0\) or \(\lambda=1\)`,String.raw`\(x=0\): \(y=\pm1\), \(f=2\)`,String.raw`\(\lambda=1\): second equation \(4y=2y\Rightarrow y=0\), \(x=\pm1\), \(f=1\)`],a:String.raw`Maximum 2 at \((0,\pm1)\); minimum 1 at \((\pm1,0)\).`},
+ {q:String.raw`Make an open-top rectangular box from 12 m² of cardboard. Maximum volume?`,s:[String.raw`\(f=xyz\), constraint \(g=xy+2xz+2yz=12\)`,String.raw`\(yz=\lambda(y+2z),\ xz=\lambda(x+2z),\ xy=\lambda(2x+2y)\)`,String.raw`Multiply by x, y, z respectively so each left side becomes xyz: \(\lambda(xy+2xz)=\lambda(xy+2yz)=\lambda(2xz+2yz)\)`,String.raw`First two ⇒ \(x=y\); last two ⇒ \(xy=2xz\Rightarrow y=2z\)`,String.raw`Substitute back into the constraint: \(4z^2+4z^2+4z^2=12\Rightarrow z=1,\ x=y=2\)`],a:String.raw`Maximum volume \(V=4\ \text{m}^3\)`}],
+ how:[['Extremum under a constraint','∇f = λ∇g + constraint, solve for all points, plug into f and compare'],['Closed region (disk, etc.)','Interior by 14.7, boundary by Lagrange, then compare together'],['Word problem','First state clearly "what to maximize" and "what the constraint is"']]},
+
+seq:{plain:String.raw`<p>A sequence is a line of numbers in order: \(a_1,a_2,a_3,\dots\). We care about one thing: <b>as we keep going, does it approach some number?</b></p>
+<p>If yes → it converges, and that number is the limit; if no (growing without bound, or bouncing back and forth) → it diverges.</p>
+<p>The tools are all from Math 124: replace n with x and use limits of functions, L’Hôpital, the squeeze theorem.</p>
+<p><b>Why learn this</b>: later, a series's "what does it add up to" is defined as the limit of the sequence of "partial sums of the first n terms."</p>`,
+ steps:['Think of aₙ as f(n)','If lim<sub>x→∞</sub> f(x) = L, then aₙ → L'],
+ ex:[{q:String.raw`\(a_n=\frac{\ln n}{n}\)`,s:[String.raw`Replace with \(\frac{\ln x}{x}\), an ∞/∞ form`,String.raw`L’Hôpital: \(\frac{1/x}{1}\to0\)`],a:'Converges to 0'},
+ {q:String.raw`\(a_n=\frac{(-1)^n}{n}\)`,s:[String.raw`\(-\frac1n\le a_n\le\frac1n\), both sides → 0`,'Squeeze'],a:'Converges to 0'},
+ {q:String.raw`\(a_n=\left(1+\frac3n\right)^n\)`,s:[String.raw`Formula \(\left(1+\frac{c}{n}\right)^n\to e^c\)`],a:String.raw`\(e^3\)`}],
+ how:[['Fraction','Look at the highest-degree term, or use L’Hôpital'],['Has (−1)ⁿ','Take absolute value + squeeze'],['1^∞ form','Take ln, or use the e<sup>c</sup> formula']]},
+
+series:{plain:String.raw`<p>A series = <b>adding up all</b> the terms of a sequence: \(a_1+a_2+a_3+\cdots\).</p>
+<p>How do you add infinitely many numbers? First add the first n to get \(s_n\) (the partial sum), then see what number \(s_n\) approaches as n→∞. If it approaches S, the series sums to S.</p>
+<p><b>Geometric series</b> (the most important kind in this chapter): each term is r times the previous one, \(a+ar+ar^2+\cdots\).</p>
+<ul><li>\(|r|<1\): converges, sum = \(\frac{\text{first term}}{1-r}\).</li><li>\(|r|\ge1\): diverges.</li></ul>
+<p><b>Test for Divergence</b>: if the terms themselves don't go to 0, the sum must blow up → diverges. But terms going to 0 doesn't guarantee convergence (\(\sum\frac1n\) diverges).</p>
+<p><b>Telescoping</b>: split each term into a difference of two pieces, so neighboring pieces cancel.</p>`,
+ steps:[String.raw`\(s_n=a+ar+\cdots+ar^{n-1}\)`,String.raw`\(rs_n=ar+\cdots+ar^n\)`,String.raw`Subtract: \(s_n-rs_n=a-ar^n\Rightarrow s_n=\frac{a(1-r^n)}{1-r}\)`,String.raw`When \(|r|<1\), \(r^n\to0\), so \(S=\frac{a}{1-r}\)`],
+ ex:[{q:String.raw`\(\sum_{n=1}^\infty3\left(-\tfrac12\right)^n\)`,s:[String.raw`First term (n=1): \(3\cdot(-\tfrac12)=-\tfrac32\), \(r=-\tfrac12\)`,String.raw`\(S=\frac{-3/2}{1-(-1/2)}=\frac{-3/2}{3/2}\)`],a:'−1'},
+ {q:String.raw`\(\sum_{n=1}^\infty\frac{1}{n(n+1)}\)`,s:[String.raw`Split: \(\frac1n-\frac1{n+1}\)`,String.raw`\(s_n=(1-\tfrac12)+(\tfrac12-\tfrac13)+\cdots=1-\frac1{n+1}\)`],a:'1'},
+ {q:String.raw`Write \(0.\overline{27}\) as a fraction.`,s:[String.raw`\(\frac{27}{100}+\frac{27}{100^2}+\cdots\), \(a=\frac{27}{100},\ r=\frac1{100}\)`,String.raw`\(\frac{27/100}{99/100}=\frac{27}{99}\)`],a:String.raw`\(\frac3{11}\)`},
+ {q:String.raw`\(\sum\frac{n}{2n+1}\)`,s:[String.raw`Terms → \(\frac12\ne0\)`],a:'Diverges (Test for Divergence)'}],
+ how:[['Geometric series','Find the first term and r; the formula needs |r|<1'],['Telescoping','Split with partial fractions, write out sₙ'],['Check for divergence','First see whether the terms → 0']]},
+
+alt:{plain:String.raw`<p>An alternating series has signs that flip back and forth, \(b_1-b_2+b_3-b_4+\cdots\) (\(b_n>0\)).</p>
+<p><b>Convergence condition</b> (AST): \(b_n\) keeps decreasing and goes to 0. If so, it converges.</p>
+<p><b>Why</b>: plot the partial sums: adding \(b_1\) jumps up, subtracting \(b_2\) jumps down, adding \(b_3\) jumps up again… each jump shorter than the last. The partial sums are like a pendulum swinging ever smaller, finally settling at the true value S in the middle.</p>
+<p><b>Error estimate</b>: stopping at the nth term, the true value is inside the "next jump," so the error ≤ \(b_{n+1}\). This is one of the most-used error tools in the course.</p>`,
+ steps:['The even-indexed partial sums increase, the odd-indexed ones decrease','The two are trapped together, and the gap bₙ → 0 ⇒ they converge to the same S','S is always between two adjacent partial sums ⇒ |S − sₙ| ≤ bₙ₊₁'],
+ ex:[{q:String.raw`Does \(\sum\frac{(-1)^{n-1}}{n}\) converge?`,s:[String.raw`\(b_n=\frac1n\), decreasing and → 0`],a:'Converges (even though Σ1/n itself diverges)'},
+ {q:String.raw`How many terms of \(\sum_{n=0}^\infty\frac{(-1)^n}{n!}\) are needed for error < 0.001?`,s:[String.raw`Need \(b_{n+1}=\frac1{(n+1)!}<0.001\), i.e. \((n+1)!>1000\)`,String.raw`\(6!=720\) isn't enough, \(7!=5040\) is ⇒ \(n+1=7\)`,String.raw`Take n=0 through 6, 7 terms: \(s_6\approx0.36806\)`],a:String.raw`7 terms (n=0…6); \(s_6\approx0.36806\), true value \(1/e\approx0.36788\).`}],
+ how:[['Check convergence','Check that bₙ decreases and → 0'],['How many terms','Solve bₙ₊₁ < error'],['Give an error bound','Just write down the next term']]},
+
+power:{plain:String.raw`<p>A power series is an "infinitely long polynomial": \(c_0+c_1x+c_2x^2+\cdots\). Plug in an x and it may or may not converge.</p>
+<p><b>Radius of convergence R</b>: converges when \(|x|\lt R\), diverges when \(|x|>R\).</p>
+<p><b>This section has only one key formula</b>: \(\frac1{1-x}=1+x+x^2+\cdots\), \(|x|<1\). It's just the geometric series (a=1, r=x).</p>
+<p>Use it to build other functions, with four moves:</p>
+<ul><li><b>Substitute</b>: replace x with −x, 2x, x², etc.</li><li><b>Multiply</b>: multiply the whole thing by x or a constant.</li><li><b>Differentiate</b>: differentiate each term.</li><li><b>Integrate</b>: integrate each term (remember + C).</li></ul>
+<p>How to read off R: after substituting, the condition becomes \(|\square|<1\); solve for the range of x. Differentiating and integrating don't change R.</p>`,
+ steps:[String.raw`Geometric series: \(\frac1{1-x}=\sum x^n\)`,String.raw`Replace x with \(-x^2\): \(\frac1{1+x^2}=\sum(-1)^nx^{2n}\)`,String.raw`Integrate both sides: \(\arctan x=\sum\frac{(-1)^nx^{2n+1}}{2n+1}+C\); plug in x=0 to get C=0`],
+ ex:[{q:String.raw`Write \(\frac{x}{1+4x^2}\) as a power series and find R.`,s:[String.raw`\(\frac1{1+4x^2}=\frac1{1-(-4x^2)}=\sum(-4x^2)^n\)`,String.raw`Multiply by x: \(\sum(-4)^nx^{2n+1}\)`,String.raw`Condition \(|4x^2|<1\Rightarrow|x|\lt\tfrac12\)`],a:String.raw`\(\sum_{n=0}^\infty(-4)^nx^{2n+1}\), \(R=\tfrac12\)`},
+ {q:String.raw`Power series of \(\frac1{(1-x)^2}\).`,s:[String.raw`Note \(\frac{d}{dx}\frac1{1-x}=\frac1{(1-x)^2}\)`,String.raw`Differentiate \(\sum x^n\) term by term: \(\sum nx^{n-1}\)`],a:String.raw`\(\sum_{n=1}^\infty nx^{n-1}\), R=1`},
+ {q:String.raw`Power series of \(\ln(1-x)\).`,s:[String.raw`\(\ln(1-x)=-\int\frac{1}{1-x}dx=-\sum\frac{x^{n+1}}{n+1}+C\)`,String.raw`Plug in x=0: \(0=0+C\Rightarrow C=0\)`],a:String.raw`\(-\sum_{n=1}^\infty\frac{x^n}{n}\), R=1`},
+ {q:String.raw`Find the radius of convergence of \(\sum\frac{x^n}{n\,3^n}\).`,s:[String.raw`Ratio: \(\left|\frac{a_{n+1}}{a_n}\right|=\frac{|x|}{3}\cdot\frac{n}{n+1}\to\frac{|x|}3\)`,String.raw`\(<1\Rightarrow|x|<3\)`],a:'R = 3'}],
+ how:[['Match a geometric series','Rewrite the function as constant/(1 − □)'],['Squared denominator','Think of differentiating'],['ln, arctan','Think of integrating (don\'t forget C)'],['Find R','|□|<1 or the Ratio Test']]},
+
+taylor:{plain:String.raw`<p>The last section could only "remodel" the geometric series. This section gives a <b>general recipe</b>: any nice function f can be written as a power series, with coefficients \(c_n=\frac{f^{(n)}(a)}{n!}\).</p>
+<p>When a = 0 it's called the <b>Maclaurin series</b>.</p>
+<p><b>Why the coefficients look like this</b>: we require the polynomial to "match f exactly" at the point a: same value, same first derivative, same second derivative… each extra order of matching fixes one coefficient.</p>
+<p><b>What exams actually want you to do</b>: memorize the table on the right (eˣ, sin, cos, ln, arctan, 1/(1−x)), then <b>substitute, multiply, differentiate, integrate</b> — you almost never differentiate from scratch.</p>
+<p>A few common moves:</p>
+<ul><li><b>Find a high-order derivative</b>: write the series; the coefficient in front of \(x^n\) times n! is \(f^{(n)}(0)\).</li><li><b>Find a limit</b>: replace sin, e, etc. with the first few terms of their series and cancel.</li><li><b>Recognize a sum</b>: see that some series is just eˣ, cos x, etc. with a number plugged in.</li><li><b>Integrate</b>: for things you can't integrate directly (like \(e^{-x^2}\)), expand first and integrate term by term.</li></ul>`,
+ steps:[String.raw`Set \(f(x)=c_0+c_1(x-a)+c_2(x-a)^2+\cdots\)`,String.raw`Plug in x=a: \(f(a)=c_0\)`,String.raw`Differentiate then plug in: \(f'(a)=c_1\); differentiate again: \(f''(a)=2c_2\)`,String.raw`Pattern: \(f^{(n)}(a)=n!\,c_n\Rightarrow c_n=\frac{f^{(n)}(a)}{n!}\)`],
+ ex:[{q:String.raw`Find the Taylor series of \(\ln x\) at a=1.`,s:[String.raw`\(f'=\frac1x,\ f''=-\frac1{x^2},\ f'''=\frac2{x^3},\ f^{(4)}=-\frac{6}{x^4}\)`,String.raw`Pattern: \(f^{(n)}(1)=(-1)^{n-1}(n-1)!\), \(f(1)=0\)`,String.raw`\(c_n=\frac{(-1)^{n-1}(n-1)!}{n!}=\frac{(-1)^{n-1}}{n}\)`],a:String.raw`\(\ln x=\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n}(x-1)^n\)`},
+ {q:String.raw`\(f=x^2e^x\). Find \(f^{(10)}(0)\).`,s:[String.raw`\(x^2e^x=\sum\frac{x^{n+2}}{n!}\)`,String.raw`The \(x^{10}\) term: \(n=8\), coefficient \(\frac1{8!}\)`,String.raw`\(f^{(10)}(0)=10!\cdot\frac1{8!}=10\cdot9\)`],a:'90'},
+ {q:String.raw`\(\lim_{x\to0}\frac{\sin x-x}{x^3}\)`,s:[String.raw`\(\sin x=x-\frac{x^3}{6}+\frac{x^5}{120}-\cdots\)`,String.raw`Numerator \(=-\frac{x^3}6+\frac{x^5}{120}-\cdots\), divide by \(x^3\)`],a:String.raw`\(-\tfrac16\)`},
+ {q:String.raw`What does \(\sum_{n=0}^\infty\frac{3^n}{n!}\) equal?`,s:[String.raw`Compare with \(e^x=\sum\frac{x^n}{n!}\), here x=3`],a:String.raw`\(e^3\)`},
+ {q:String.raw`Write \(\int_0^1e^{-x^2}dx\) as a series.`,s:[String.raw`\(e^{-x^2}=\sum\frac{(-1)^nx^{2n}}{n!}\)`,String.raw`Integrate term by term from 0 to 1: \(\sum\frac{(-1)^n}{n!(2n+1)}\)`],a:String.raw`\(1-\frac13+\frac1{10}-\frac1{42}+\cdots\) (alternating, so you can estimate the error next)`}],
+ how:[['Find a series from the definition','Take 4–5 derivatives, find the pattern, plug into cₙ'],['Remodel from the table','Substitute / multiply / differentiate / integrate'],['f⁽ⁿ⁾(0)','Find the coefficient of xⁿ × n!'],['Find a limit','Expand to as many terms as you need'],['Recognize a sum','Compare with the table, see which x was plugged in']]},
+
+tpoly:{plain:String.raw`<p>You can't actually sum an infinite series all the way. In practice you take only the first few terms, called the <b>Taylor polynomial</b> \(T_n\).</p>
+<ul><li>\(T_1\): the tangent line (first-order approximation). Same idea as the linearization in 14.4.</li><li>\(T_2\): add the curvature too (second-order approximation), more accurate.</li><li>Larger n is more accurate, and the closer to a the more accurate.</li></ul>
+<p><b>Error</b> \(R_n=f-T_n\): exams want you to give an "error no larger than" bound. Two tools:</p>
+<ol><li><b>Alternating series estimate</b>: if after plugging in the series alternates in sign with decreasing terms, the error ≤ the next term. Fastest.</li><li><b>Taylor's Inequality</b>: \(|R_n|\le\frac{M}{(n+1)!}|x-a|^{n+1}\). M is the maximum of the next derivative \(|f^{(n+1)}|\) between a and x.</li></ol>
+<p>The intuition for Taylor's Inequality: the error looks a lot like the "next term," except the next derivative is replaced by its largest possible value M.</p>`,
+ steps:[String.raw`\(T_n\) = the Taylor series truncated at \((x-a)^n\)`,String.raw`The size of the remainder \(R_n\) looks like the next term \(\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}\), c between a and x`,String.raw`We don't know c ⇒ replace it with the maximum M ⇒ Taylor's Inequality`],
+ ex:[{q:String.raw`Use \(T_2\) (a=4) to approximate \(\sqrt{4.1}\), and estimate the error.`,s:[String.raw`\(f=\sqrt x\): \(f(4)=2,\ f'(4)=\frac1{2\sqrt4}=\frac14,\ f''(4)=-\frac1{4\cdot4^{3/2}}=-\frac1{32}\)`,String.raw`\(T_2=2+\frac14(0.1)-\frac{1}{64}(0.1)^2=2.02484375\)`,String.raw`\(f'''=\frac{3}{8x^{5/2}}\), largest on [4, 4.1] at x=4: \(M=\frac{3}{256}\)`,String.raw`\(|R_2|\le\frac{3/256}{3!}(0.1)^3\approx1.95\times10^{-6}\)`],a:String.raw`\(\approx2.024844\), error \(<2\times10^{-6}\) (true value 2.0248457)`},
+ {q:String.raw`Use \(T_2\) (a=0) to approximate \(e^{0.1}\), and give an error bound.`,s:[String.raw`\(T_2=1+0.1+\frac{0.01}{2}=1.105\)`,String.raw`\(f'''=e^x\le e^{0.1}<1.2\) ⇒ \(M=1.2\)`,String.raw`\(|R_2|\le\frac{1.2}{6}(0.1)^3=0.0002\)`],a:'1.105, error ≤ 0.0002 (the true error is about 0.00017)'},
+ {q:String.raw`Use \(x-\frac{x^3}{6}\) to approximate \(\sin0.2\). How large is the error?`,s:[String.raw`Approximate value \(0.2-\frac{0.008}6\approx0.198667\)`,String.raw`At x=0.2 the sin series is alternating and decreasing ⇒ error ≤ the next term \(\frac{0.2^5}{120}\approx2.7\times10^{-6}\)`],a:String.raw`0.198667, error \(<2.7\times10^{-6}\)`}],
+ how:[['Write Tₙ and approximate','Pick an a close to the target with an easy function value'],['Error bound (alternating)','The next term'],['Error bound (non-alternating)','Taylor\'s Inequality, take M as the maximum on the interval'],['Smallest n','Try n one at a time until the error bound is small enough']]}
+};
+
+/* ---------- The three parts ---------- */
+CH[12]=CH[13]='var(--p1)'; CH[14]='var(--p2)'; CH[11]='var(--p3)';
+const PART={
+ 1:{name:'Analytic Geometry & Vector Algebra',chs:'Ch12 + Ch13',c:'var(--p1)',
+    intro:'First learn the language of "vectors"; then use it to write lines, planes, and surfaces in space; finally let a point move, turning it into curves and motion.'},
+ 2:{name:'Multivariable Functions',chs:'Ch14 (14.1, 14.3–14.8)',c:'var(--p2)',
+    intro:'Now a function has two inputs. First learn how to differentiate (partial derivatives), then use derivatives to approximate (tangent planes), find directions (gradient), and find extrema (local extrema, Lagrange).'},
+ 3:{name:'Series',chs:'Ch11 (11.1, 11.2, 11.5, 11.9–11.11)',c:'var(--p3)',
+    intro:'How do you add infinitely many numbers? Start from geometric series, write a function as an "infinitely long polynomial," then keep the first few terms as an approximation and estimate the error.'}
+};
+/* [part, column, row] —— each part is a tree that grows from the top down */
+const POS={vec:[1,1,0],dot:[1,0,1],cross:[1,1,1],line:[1,2,1],proj:[1,0,2],plane:[1,1,2],vfun:[1,2,2],
+ dist:[1,0,3],quad:[1,1,3],deriv:[1,2,3],arc:[1,1,4],motion:[1,2,4],curv:[1,1,5],
+ mvf:[2,1,0],partial:[2,1,1],tplane:[2,0,2],chain:[2,1,2],crit:[2,2,2],grad:[2,1,3],abs:[2,2,3],lagr:[2,1.5,4],
+ seq:[3,1,0],series:[3,1,1],alt:[3,0,2],power:[3,2,2],taylor:[3,2,3],tpoly:[3,1,4]};
+N.forEach(n=>{const q=POS[n.id];n.p=q[0];n.c=q[1];n.r=q[2];});
+
+/* ---------- Derivation links (h = no line drawn, only listed on the lesson page) ---------- */
+const E=[
+['vec','dot','angle → cos'],['vec','cross','find a perpendicular direction'],['vec','line','point + direction'],
+['dot','proj','length of the shadow'],['dot','plane','n·(r−r₀)=0'],['cross','plane','edge×edge = n'],
+['proj','dist','project onto n'],['plane','dist','pick a point on the plane'],['plane','quad','traces (slices)'],
+['line','vfun','generalize r₀+tv'],['vfun','deriv','differentiate component by component'],['deriv','arc','∫speed = distance'],
+['deriv','motion','v=r′, a=r″'],['arc','curv','how fast T turns per arc length'],['cross','curv','|r′×r″|','h'],
+['mvf','partial','hold one variable fixed'],['partial','tplane','two tangent lines fix a plane'],['partial','chain','multiply along paths, then add'],
+['tplane','chain','Δz≈f<sub>x</sub>Δx+f<sub>y</sub>Δy'],['chain','grad','differentiate along u'],['partial','grad','pack into a vector','h'],
+['grad','tplane','∇F = normal vector'],['partial','crit','∇f = 0'],['crit','abs','+ boundary + corners'],
+['grad','lagr','tangent ⇒ ∇f∥∇g'],['abs','lagr','boundary with a constraint'],
+['seq','series','limit of partial sums'],['series','alt','signs alternate'],['series','power','1/(1−x)=Σxⁿ'],
+['power','taylor','cₙ=f⁽ⁿ⁾(a)/n!'],['taylor','tpoly','truncate to the first n terms'],['alt','tpoly','error ≤ next term'],
+/* bridges between parts */
+['dot','grad','D<sub>u</sub> f = ∇f·u'],['plane','tplane','same plane formula'],['quad','mvf','surface z=f(x,y)'],
+['deriv','chain','single-variable → multivariable differentiation'],['tplane','tpoly','T₁ = linearization']
+];
+const BRIDGE=[
+ ['dot','grad','The directional derivative is just the dot product of the gradient and a direction: \\(D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u\\). The "steepest direction" comes from the cosθ in the dot product.'],
+ ['plane','tplane','A tangent plane uses the plane formula from ①; only the normal vector changes, to \\(\\langle f_x,f_y,-1\\rangle\\) or \\(\\nabla F\\).'],
+ ['quad','mvf','The graph of z=f(x,y) is a surface; level curves are horizontal slices; a saddle point is a saddle surface.'],
+ ['deriv','chain','r′(t) is single-variable differentiation done component by component; the chain rule extends it to many variables.'],
+ ['tplane','tpoly','The first-order Taylor polynomial T₁ is just the tangent line; the linearization L(x,y) in ② is its two-variable version.']
+];
+const PATHS={
+ 1:[{n:'Dot-product line',d:'vectors → dot product → projection → distance',e:[['vec','dot'],['dot','proj'],['proj','dist']]},
+    {n:'Normal-vector line',d:'dot / cross product → plane → distance, surfaces',e:[['dot','plane'],['cross','plane'],['plane','dist'],['plane','quad']]},
+    {n:'Motion line',d:'line → r(t) → derivative → arc length → curvature; derivative → velocity & acceleration',e:[['line','vfun'],['vfun','deriv'],['deriv','arc'],['arc','curv'],['deriv','motion']]}],
+ 2:[{n:'Approximation line',d:'partial derivatives → tangent plane → chain rule',e:[['mvf','partial'],['partial','tplane'],['tplane','chain']]},
+    {n:'Gradient line',d:'chain rule → gradient → tangent plane of a level surface',e:[['partial','chain'],['chain','grad'],['grad','tplane']]},
+    {n:'Optimization line',d:'partial derivatives → local extrema → closed region → Lagrange',e:[['partial','crit'],['crit','abs'],['abs','lagr'],['grad','lagr']]}],
+ 3:[{n:'Main thread',d:'sequence → series → power series → Taylor → polynomial approximation',e:[['seq','series'],['series','power'],['power','taylor'],['taylor','tpoly']]},
+    {n:'Error line',d:'series → alternating series → error estimate',e:[['series','alt'],['alt','tpoly']]}]
+};
+const QUICK={
+ 1:[['perpendicular / angle / projection / work','dot product'],['area / volume / vector perpendicular to two vectors','cross product'],['equation of a plane','a point + normal vector n'],['equation of a line','a point + direction v'],['identify a surface','complete the square → check signs → traces'],['tangent line to a curve','find t₀ → r′(t₀)'],['arc length / curvature','|r′| or |r′×r″|/|r′|³'],['find position from acceleration','integrate twice + initial values']],
+ 2:[['tangent plane z=f(x,y)','plug the base point into f<sub>x</sub>, f<sub>y</sub>'],['tangent plane F(x,y,z)=k','n = ∇F'],['approximate a value','linearization L(x,y)'],['rate of change (nested variables)','chain-rule tree diagram'],['steepest / directional derivative','∇f, then dot with u'],['classify extrema','∇f=0 → D test'],['extrema on a closed region','interior + boundary + corners'],['"subject to" extrema','∇f = λ∇g']],
+ 3:[['limit of a sequence','treat as a function, L’Hôpital / squeeze'],['sum a series','geometric? telescoping? recognize a Maclaurin?'],['alternating series error','≤ next term'],['power series + R','match 1/(1−□), |□|<1'],['find f⁽ⁿ⁾(0)','write the series → n!·cₙ'],['limit via a series','expand the first few terms'],['approximate value + error','Tₙ → alternating estimate or Taylor’s Inequality']]
+};
+
+/* ================= Interactive figure engine (pure Canvas, redraws on demand) ================= */
+const COL={b:'#2563eb',o:'#ea580c',p:'#9333ea',r:'#d1342f',g:'#059669',k:'#222',m:'#9a978f'};
+const deg=Math.PI/180, TAU=2*Math.PI;
+const f2=x=>{const v=Math.round(x*100)/100;const s=(Object.is(v,-0)?0:v).toFixed(2);return s[0]==='-'?'−'+s.slice(1):s;};
+const term=(c,v,a)=>`${c<0?' − ':' + '}${f2(Math.abs(c))}(${v} ${a<0?'+':'−'} ${f2(Math.abs(a))})`;
+const add3=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], sc3=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm=a=>Math.hypot(...a), unit=a=>sc3(a,1/(norm(a)||1));
+const hcol=(z0,z1)=>z=>{const t=Math.max(0,Math.min(1,(z-z0)/(z1-z0)));return `hsla(${215-185*t},68%,${70-20*t}%,.86)`;};
+function txt(ctx,t,x,y,col){ctx.font='600 13px system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif';ctx.lineJoin='round';ctx.strokeStyle='rgba(255,255,255,.92)';ctx.lineWidth=3.5;ctx.strokeText(t,x,y);ctx.fillStyle=col||'#333';ctx.fillText(t,x,y);}
+function arrow2(ctx,x1,y1,x2,y2,col,w){
+  const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1),h=Math.min(12,L*.45);
+  ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w||2.6;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*h*.7,y2-Math.sin(a)*h*.7);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-h*Math.cos(a-.42),y2-h*Math.sin(a-.42));ctx.lineTo(x2-h*Math.cos(a+.42),y2-h*Math.sin(a+.42));ctx.closePath();ctx.fill();
+}
+function mk3(ctx,W,H,S,f){
+  const cy=Math.cos(S.yaw),sy=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch);
+  const s=Math.min(W,H)/2/(f.R||2.6)*(S.zoom||1),ox=W/2,oy=H/2,c=f.center?f.center(S):[0,0,0];
+  const P=(x,y,z)=>{x-=c[0];y-=c[1];z-=c[2];const x1=x*cy-y*sy,y1=x*sy+y*cy;return [ox+s*x1,oy-s*(z*cp+y1*sp),y1*cp-z*sp];};
+  const G={ctx,W,H,P};
+  G.line=(a,b,col,w,dash)=>{const p=P(...a),q=P(...b);ctx.setLineDash(dash||[]);ctx.strokeStyle=col||'#888';ctx.lineWidth=w||1.5;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();ctx.setLineDash([]);};
+  G.path=(pts,col,w,dash)=>{ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=w||2;ctx.lineJoin='round';ctx.beginPath();let f1=true;for(const p of pts){if(!p){f1=true;continue;}const q=P(...p);f1?ctx.moveTo(q[0],q[1]):ctx.lineTo(q[0],q[1]);f1=false;}ctx.stroke();ctx.setLineDash([]);};
+  G.poly=(pts,fill,stroke)=>{ctx.beginPath();pts.forEach((p,i)=>{const q=P(...p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}};
+  G.arrow=(o,v,col,label,w)=>{const e=add3(o,v),p=P(...o),q=P(...e);arrow2(ctx,p[0],p[1],q[0],q[1],col,w);if(label)G.label(e,label,col);};
+  G.dot=(p,col,r)=>{const q=P(...p);ctx.beginPath();ctx.arc(q[0],q[1],r||5,0,TAU);ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();};
+  G.label=(p,t,col)=>{const q=P(...p);txt(ctx,t,q[0]+7,q[1]-7,col);};
+  G.axes=(L)=>{L=L||2.2;[[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(a=>{G.line(sc3(a,-L),sc3(a,L),'#cfccc3',1);const q=P(L*a[0],L*a[1],L*a[2]);txt(ctx,a[3],q[0]+4,q[1]+4,'#8d8a82');});};
+  G.psurf=(F,u0,u1,v0,v1,nu,nv,col)=>{
+    const Q=[];
+    for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+      const u=u0+(u1-u0)*i/nu,U=u0+(u1-u0)*(i+1)/nu,v=v0+(v1-v0)*j/nv,V=v0+(v1-v0)*(j+1)/nv;
+      const pts=[F(u,v),F(U,v),F(U,V),F(u,V)]; if(pts.some(p=>!p||!isFinite(p[2])))continue;
+      const pr=pts.map(p=>P(...p)); Q.push([(pr[0][2]+pr[1][2]+pr[2][2]+pr[3][2])/4,pr,(pts[0][2]+pts[2][2])/2]);
+    }
+    Q.sort((a,b)=>b[0]-a[0]); ctx.lineWidth=.6; ctx.strokeStyle='rgba(255,255,255,.5)';
+    for(const q of Q){const p=q[1];ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);ctx.lineTo(p[1][0],p[1][1]);ctx.lineTo(p[2][0],p[2][1]);ctx.lineTo(p[3][0],p[3][1]);ctx.closePath();ctx.fillStyle=col(q[2]);ctx.fill();ctx.stroke();}
+  };
+  G.surf=(fn,x0,x1,y0,y1,n,col,zc)=>G.psurf((x,y)=>{const z=fn(x,y);return (zc&&(z<zc[0]||z>zc[1]))?null:[x,y,z];},x0,x1,y0,y1,n,n,col);
+  return G;
+}
+function nice(v){const p=Math.pow(10,Math.floor(Math.log10(v))),m=v/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p;}
+function mk2(ctx,W,H,view,eq){
+  let [x0,x1,y0,y1]=view;
+  if(eq){const sx=W/(x1-x0),sy=H/(y1-y0);if(sx>sy){const m=(x0+x1)/2,h=(x1-x0)*sx/sy/2;x0=m-h;x1=m+h;}else{const m=(y0+y1)/2,h=(y1-y0)*sy/sx/2;y0=m-h;y1=m+h;}}
+  const X=x=>(x-x0)/(x1-x0)*W, Y=y=>H-(y-y0)/(y1-y0)*H, kx=W/(x1-x0);
+  const G={ctx,W,H,X,Y,x0,x1,y0,y1};
+  G.grid=()=>{const sx=nice((x1-x0)/9),sy=nice((y1-y0)/7);ctx.lineWidth=1;ctx.font='12px sans-serif';
+    for(let x=Math.ceil(x0/sx)*sx;x<=x1;x+=sx){ctx.strokeStyle='#efede7';ctx.beginPath();ctx.moveTo(X(x),0);ctx.lineTo(X(x),H);ctx.stroke();if(Math.abs(x)>1e-9){ctx.fillStyle='#a8a59c';ctx.fillText(+x.toFixed(4),X(x)+3,Math.min(H-4,Math.max(12,Y(0)+14)));}}
+    for(let y=Math.ceil(y0/sy)*sy;y<=y1;y+=sy){ctx.strokeStyle='#efede7';ctx.beginPath();ctx.moveTo(0,Y(y));ctx.lineTo(W,Y(y));ctx.stroke();if(Math.abs(y)>1e-9){ctx.fillStyle='#a8a59c';ctx.fillText(+y.toFixed(4),Math.min(W-30,Math.max(3,X(0)+4)),Y(y)-3);}}
+    ctx.strokeStyle='#bdbab1';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(W,Y(0));ctx.moveTo(X(0),0);ctx.lineTo(X(0),H);ctx.stroke();};
+  G.fn=(f,col,w,a,b,dash)=>{a=a??x0;b=b??x1;ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=w||2.5;ctx.lineJoin='round';ctx.beginPath();let up=true;const lim=(y1-y0)*3;
+    for(let i=0;i<=500;i++){const x=a+(b-a)*i/500,y=f(x);if(!isFinite(y)||y>y1+lim||y<y0-lim){up=true;continue;}up?ctx.moveTo(X(x),Y(y)):ctx.lineTo(X(x),Y(y));up=false;}ctx.stroke();ctx.setLineDash([]);};
+  G.seg=(a,b,c,d,col,w,dash)=>{ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=w||2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(X(a),Y(b));ctx.lineTo(X(c),Y(d));ctx.stroke();ctx.setLineDash([]);};
+  G.pl=(pts,col,w,dash)=>{ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=w||2;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.stroke();ctx.setLineDash([]);};
+  G.arrow=(a,b,c,d,col,label,w)=>{arrow2(ctx,X(a),Y(b),X(c),Y(d),col,w);if(label)txt(ctx,label,X(c)+6,Y(d)-6,col);};
+  G.dot=(x,y,col,r)=>{ctx.beginPath();ctx.arc(X(x),Y(y),r||5,0,TAU);ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();};
+  G.text=(x,y,t,col)=>txt(ctx,t,X(x)+7,Y(y)-7,col);
+  G.circle=(cx,cy,r,col,w,fill)=>{ctx.beginPath();ctx.arc(X(cx),Y(cy),r*kx,0,TAU);if(fill){ctx.fillStyle=fill;ctx.fill();}if(col){ctx.strokeStyle=col;ctx.lineWidth=w||2;ctx.stroke();}};
+  G.ell=(rx,ry,col,w)=>{ctx.beginPath();ctx.ellipse(X(0),Y(0),rx*kx,ry*kx,0,0,TAU);ctx.strokeStyle=col;ctx.lineWidth=w||1.2;ctx.stroke();};
+  G.arc=(cx,cy,r,a0,a1,col)=>{ctx.beginPath();ctx.arc(X(cx),Y(cy),r*kx,-a0,-a1,true);ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.stroke();};
+  G.rect=(x,y,w,h,fill)=>{ctx.fillStyle=fill;ctx.fillRect(X(x),Y(y+h),w*kx||(X(x+w)-X(x)),Y(y)-Y(y+h));};
+  return G;
+}
+function contour(f,x0,x1,y0,y1,n,lv){
+  const segs=[],dx=(x1-x0)/n,dy=(y1-y0)/n,V=[];
+  for(let i=0;i<=n;i++){V[i]=[];for(let j=0;j<=n;j++)V[i][j]=f(x0+i*dx,y0+j*dy)-lv;}
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+    const A=[x0+i*dx,y0+j*dy],B=[A[0]+dx,A[1]],C=[A[0]+dx,A[1]+dy],D=[A[0],A[1]+dy],pts=[];
+    const ed=(p,q,P1,P2)=>{if((p>0)!==(q>0)){const t=p/(p-q);pts.push([P1[0]+(P2[0]-P1[0])*t,P1[1]+(P2[1]-P1[1])*t]);}};
+    ed(V[i][j],V[i+1][j],A,B);ed(V[i+1][j],V[i+1][j+1],B,C);ed(V[i+1][j+1],V[i][j+1],C,D);ed(V[i][j+1],V[i][j],D,A);
+    if(pts.length===2)segs.push(pts);else if(pts.length===4){segs.push([pts[0],pts[1]]);segs.push([pts[2],pts[3]]);}
+  }
+  return segs;
+}
+const _cc={}; const contourC=(key,f,lv,d)=>_cc[key+lv]||(_cc[key+lv]=contour(f,-d,d,-d,d,44,lv));
+const ring=(rx,ry,z)=>{const a=[];for(let i=0;i<=64;i++){const t=i/64*TAU;a.push([rx*Math.cos(t),ry*Math.sin(t),z]);}return a;};
+function figHTML(id){
+  const f=FIG[id]; if(!f) return '';
+  return `<div class="fig" data-fig="${id}"><div class="fig-h"><b>${f.title}</b>${f.d3?'<span class="sec">Drag to rotate <button class="fig-reset" type="button">↺ Reset view</button></span>':''}</div><canvas></canvas><div class="fig-c"></div><div class="fig-r"></div><div class="fig-tip"><b>How to use it / what to notice:</b> ${f.tip}</div></div>`;
+}
+function initFig(host){
+  const f=FIG[host.dataset.fig], cv=host.querySelector('canvas'), ctl=host.querySelector('.fig-c'), rd=host.querySelector('.fig-r');
+  const S0=Object.assign({yaw:-.75,pitch:.42,zoom:1},f.init||{}), S=Object.assign({},S0);
+  (f.ctrl||[]).forEach(c=>{
+    S[c.k]=c.v; const lab=document.createElement('label');
+    if(c.opt){ lab.innerHTML=`<span>${c.l}</span><select>${c.opt.map(o=>`<option value="${o[0]}"${o[0]===c.v?' selected':''}>${o[1]}</option>`).join('')}</select>`;
+      lab.querySelector('select').addEventListener('change',e=>{S[c.k]=e.target.value;req();}); }
+    else { lab.innerHTML=`<span>${c.l}</span><input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.v}"><output>${c.v}</output>`;
+      const inp=lab.querySelector('input'),out=lab.querySelector('output');
+      inp.addEventListener('input',()=>{S[c.k]=+inp.value;out.textContent=inp.value;req();}); }
+    ctl.appendChild(lab);
+  });
+  if(!ctl.children.length) ctl.remove();
+  const ctx=cv.getContext('2d'); let W=0,H=f.h||360,dpr=1,pend=false,lastR='';
+  function size(){ dpr=Math.min(2,window.devicePixelRatio||1); W=Math.max(300,host.clientWidth-3); cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); cv.style.width=W+'px'; cv.style.height=H+'px'; }
+  function render(){
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    const G=f.d3?mk3(ctx,W,H,S,f):mk2(ctx,W,H,typeof f.view==='function'?f.view(S):f.view,f.eq);
+    const r=f.draw(G,S)||''; if(r!==lastR){rd.innerHTML=r;lastR=r;}
+  }
+  function req(){ if(pend) return; pend=true; requestAnimationFrame(()=>{pend=false;render();}); }
+  if(f.d3){
+    let drag=null; cv.classList.add('d3');
+    cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.classList.add('grab');});
+    cv.addEventListener('pointermove',e=>{ if(!drag) return; S.yaw+=(e.clientX-drag[0])*.008; S.pitch=Math.max(-.35,Math.min(1.5,S.pitch+(e.clientY-drag[1])*.008)); drag=[e.clientX,e.clientY]; req(); });
+    const up=()=>{drag=null;cv.classList.remove('grab');}; cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+    const rb=host.querySelector('.fig-reset'); rb&&rb.addEventListener('click',()=>{S.yaw=S0.yaw;S.pitch=S0.pitch;req();});
+  }
+  host._size=()=>{size();req();};
+  size(); render();
+}
+function figsIn(el){ el.querySelectorAll('.fig').forEach(h=>{ if(!h._size) initFig(h); else h._size(); }); }
+/* ================= interactive figure for each topic ================= */
+const FIG={
+vec:{title:'3D coordinates: a point = go east x, north y, up z',d3:1,ctrl:[{k:'x',l:'x',min:-2,max:2,step:.1,v:1.5},{k:'y',l:'y',min:-2,max:2,step:.1,v:1},{k:'z',l:'z',min:-2,max:2,step:.1,v:1.2}],
+ tip:'Drag the three sliders and watch how the point “walks” there: first go along x (orange), then along y (green), then up by z (blue dashed). The blue arrow is the vector ⟨x, y, z⟩. The gray dashed line is the hypotenuse on the ground; the length formula is “find that first, then do the Pythagorean theorem once more with the height.”',
+ draw(G,S){G.axes();const {x,y,z}=S;G.poly([[0,0,0],[x,0,0],[x,y,0]],'rgba(5,150,105,.08)');
+  G.line([0,0,0],[x,0,0],COL.o,3,[6,4]);G.line([x,0,0],[x,y,0],COL.g,3,[6,4]);G.line([x,y,0],[x,y,z],COL.b,2,[3,3]);G.line([0,0,0],[x,y,0],COL.m,1.5,[2,3]);
+  G.arrow([0,0,0],[x,y,z],COL.b,'P');G.dot([x,y,z],COL.b);
+  const g=Math.hypot(x,y),L=Math.hypot(x,y,z);
+  return `P = (${f2(x)}, ${f2(y)}, ${f2(z)})<br>① ground hypotenuse √(x² + y²) = <b>${f2(g)}</b>　② then Pythagorean with the height: |OP| = √(${f2(g)}² + ${f2(z)}²) = <b>${f2(L)}</b>`;}},
+dot:{title:'Dot product = how much two arrows point the same way',view:[-3,3,-1.4,3],eq:1,ctrl:[{k:'t',l:'angle θ (deg)',min:0,max:180,step:1,v:60},{k:'m',l:'|b|',min:.5,max:2.5,step:.1,v:2}],
+ tip:'Rotate b. When θ < 90° the “shadow” of b on a (thick line) points the same way, is green, and the dot product is positive. At θ = 90° the shadow shrinks to a point, the dot product = 0, which is “perpendicular.” When θ > 90° the shadow flips to the opposite direction, turns red, and the dot product is negative. Dot product = |a| × shadow length (with sign).',
+ draw(G,S){G.grid();const t=S.t*deg,b=[S.m*Math.cos(t),S.m*Math.sin(t)];
+  G.seg(0,0,b[0],0,b[0]>=0?COL.g:COL.r,8);G.seg(b[0],b[1],b[0],0,COL.m,1.2,[4,4]);G.arc(0,0,.45,0,t,'#999');
+  G.arrow(0,0,2,0,COL.b,'a');G.arrow(0,0,b[0],b[1],COL.o,'b');
+  const d=2*S.m*Math.cos(t);
+  return `a·b = |a||b|cosθ = 2 × ${f2(S.m)} × cos ${S.t}° = <b>${f2(d)}</b>　${Math.abs(d)<.03?'→ <b>perpendicular</b>':d>0?'→ roughly same direction':'→ roughly opposite direction'}<br>shadow length = |b|cosθ = ${f2(b[0])}; dot product = |a| × shadow = 2 × ${f2(b[0])}`;}},
+proj:{title:'Projection = the shadow b casts along the direction of a',view:[-1.4,3.6,-1.4,3],eq:1,ctrl:[{k:'t',l:'direction of b (deg)',min:0,max:180,step:1,v:70},{k:'m',l:'|b|',min:.5,max:3,step:.1,v:2.4}],
+ tip:'The green arrow is proj (the shadow itself); the gray dashed line is b − proj (the perpendicular piece). No matter how you rotate, these two pieces are perpendicular and add up to exactly b. Once b rotates past the direction perpendicular to a, the shadow flips to the opposite side of a and comp becomes negative.',
+ draw(G,S){G.grid();const A=[3,1],al=Math.hypot(...A),u=[A[0]/al,A[1]/al],t=S.t*deg,b=[S.m*Math.cos(t),S.m*Math.sin(t)];
+  const c=b[0]*u[0]+b[1]*u[1],p=[c*u[0],c*u[1]],n=[-u[1],u[0]];
+  G.seg(-1.3*u[0],-1.3*u[1],3.6*u[0],3.6*u[1],'#cfcbc1',1,[6,5]);
+  const s=.16,sg=Math.sign((b[0]-p[0])*n[0]+(b[1]-p[1])*n[1])||1,dir=c>=0?-1:1;
+  G.pl([[p[0]+dir*u[0]*s,p[1]+dir*u[1]*s],[p[0]+dir*u[0]*s+sg*n[0]*s,p[1]+dir*u[1]*s+sg*n[1]*s],[p[0]+sg*n[0]*s,p[1]+sg*n[1]*s]],'#888',1.2);
+  G.arrow(0,0,A[0],A[1],COL.b,'a');G.arrow(0,0,b[0],b[1],COL.o,'b');G.seg(p[0],p[1],b[0],b[1],COL.m,1.6,[4,4]);G.arrow(0,0,p[0],p[1],COL.g,'proj',3.6);
+  const per=[b[0]-p[0],b[1]-p[1]];
+  return `a = ⟨3, 1⟩, b = ⟨${f2(b[0])}, ${f2(b[1])}⟩<br>comp = a·b / |a| = <b>${f2(c)}</b>　proj = ⟨${f2(p[0])}, ${f2(p[1])}⟩　check: (b − proj)·a = ${f2(per[0]*3+per[1])}`;}},
+cross:{title:'Cross product: perpendicular to both a and b, length = area of the parallelogram',d3:1,R:2.4,ctrl:[{k:'t',l:'angle θ (deg)',min:0,max:180,step:1,v:70},{k:'m',l:'|b|',min:.5,max:2,step:.1,v:1.6},{k:'o',l:'order',opt:[['ab','a × b'],['ba','b × a']],v:'ab'}],
+ tip:'The purple area is |a × b|. It is largest at θ = 90°; as θ nears 0° or 180° (the two vectors parallel), both the area and the cross product go to 0. Switch to b × a and the red arrow flips to the other side: reverse the order and the direction reverses. Rotate the view to confirm the red arrow is perpendicular to both a and b.',
+ draw(G,S){G.axes(2);const t=S.t*deg,a=[1.6,0,0],b=[S.m*Math.cos(t),S.m*Math.sin(t),0],area=1.6*S.m*Math.sin(t),sg=S.o==='ab'?1:-1;
+  G.poly([[0,0,0],a,add3(a,b),b],'rgba(147,51,234,.2)',COL.p);
+  G.arrow([0,0,0],a,COL.b,'a');G.arrow([0,0,0],b,COL.o,'b');if(area>.02)G.arrow([0,0,0],[0,0,sg*area*.6],COL.r,S.o==='ab'?'a × b':'b × a',3);
+  return `|a × b| = |a||b|sinθ = 1.6 × ${f2(S.m)} × sin ${S.t}° = <b>${f2(area)}</b> (= purple area)<br>the red arrow is drawn at 0.6× length; direction ${sg>0?'points up (right hand: fingers sweep from a to b)':'points down (order reversed)'}`;}},
+line:{title:'Line = start point r₀ + t times the direction v',d3:1,ctrl:[{k:'t',l:'parameter t',min:-2,max:2,step:.05,v:.8}],
+ tip:'Drag t and the blue point slides along the line. At t = 0 it sits at the start r₀; at t = 1 it has gone exactly one v; negative t goes the opposite way. The green segment is t·v. Let t run over all real numbers and you trace the whole line.',
+ draw(G,S){G.axes();const r0=[-.8,-.6,.4],v=[1,.9,.5],at=t=>add3(r0,sc3(v,t));
+  G.line(at(-2.4),at(2.4),'#bdb9af',2);G.arrow([0,0,0],r0,COL.m,'r₀',1.6);G.line(r0,at(S.t),COL.g,4);G.arrow(r0,v,COL.o,'v');
+  const p=at(S.t);G.dot(r0,'#555',4);G.dot(p,COL.b,6);G.label(p,'r(t)',COL.b);
+  return `r(t) = ⟨−0.8, −0.6, 0.4⟩ + ${f2(S.t)} · ⟨1, 0.9, 0.5⟩ = <b>⟨${p.map(f2).join(', ')}⟩</b>`;}},
+plane:{title:'Plane: all directions perpendicular to n, spread out into a “tabletop”',d3:1,R:2.4,ctrl:[{k:'al',l:'tilt of n (deg)',min:0,max:70,step:1,v:25},{k:'be',l:'heading of n (deg)',min:0,max:360,step:1,v:40},{k:'s',l:'point r: direction 1',min:-1,max:1,step:.02,v:.7},{k:'w',l:'point r: direction 2',min:-1,max:1,step:.02,v:.4}],
+ tip:'The red n is the normal vector (a toothpick standing on the tabletop). Use the last two sliders to move the point r on the plane: the blue arrow r − r₀ always lies in the plane, so its dot product with n is always 0. Write that sentence as an equation and you get the plane equation n·(r − r₀) = 0. The first two sliders change n, and the plane turns with it.',
+ draw(G,S){const al=S.al*deg,be=S.be*deg,n=[Math.sin(al)*Math.cos(be),Math.sin(al)*Math.sin(be),Math.cos(al)];
+  let u=cross3(n,[0,0,1]);u=norm(u)<1e-3?[1,0,0]:unit(u);const w=unit(cross3(n,u)),Pt=(a,b)=>add3(sc3(u,a),sc3(w,b));
+  G.axes(2);G.poly([Pt(-1.5,-1.5),Pt(1.5,-1.5),Pt(1.5,1.5),Pt(-1.5,1.5)],'rgba(37,99,235,.12)','rgba(37,99,235,.5)');
+  for(let k=-1;k<=1.01;k+=.5){G.line(Pt(k,-1.5),Pt(k,1.5),'rgba(37,99,235,.16)',1);G.line(Pt(-1.5,k),Pt(1.5,k),'rgba(37,99,235,.16)',1);}
+  const r=Pt(S.s*1.4,S.w*1.4);G.arrow([0,0,0],r,COL.b,'r − r₀');G.arrow([0,0,0],sc3(n,1.4),COL.r,'n',3);G.dot([0,0,0],'#333',4);G.label([0,0,0],'r₀','#333');G.dot(r,COL.b,5);
+  const d=dot3(n,r);
+  return `n = ⟨${n.map(f2).join(', ')}⟩　　n · (r − r₀) = <b>${f2(Math.abs(d)<.005?0:d)}</b> (always 0)`;}},
+dist:{title:'Distance from a point to a plane = project P₀P₁ onto n',d3:1,R:2.4,ctrl:[{k:'h',l:'height of P₁ above the plane',min:.3,max:1.8,step:.05,v:1.2},{k:'s',l:'position of P₀ on the plane',min:-1.3,max:1.3,step:.02,v:-1}],
+ tip:'Move P₀: the orange P₀P₁ changes, but its projection onto the n direction (green) keeps the same length, exactly equal to the red dashed line (the perpendicular distance). So the formula lets you pick any point on the plane.',
+ draw(G,S){const n=unit([.3,.2,1]),u=unit(cross3(n,[0,0,1])),w=unit(cross3(n,u)),Pt=(a,b)=>add3(sc3(u,a),sc3(w,b));
+  G.poly([Pt(-1.6,-1.6),Pt(1.6,-1.6),Pt(1.6,1.6),Pt(-1.6,1.6)],'rgba(37,99,235,.12)','rgba(37,99,235,.5)');
+  const F=Pt(.5,.4),P1=add3(F,sc3(n,S.h)),P0=Pt(S.s,-.9),v=sub3(P1,P0),c=dot3(v,n);
+  G.line(P1,F,COL.r,3,[5,4]);G.arrow(P0,v,COL.o,'P₀P₁');G.line(add3(P0,sc3(n,c)),P1,'#aaa',1,[3,3]);G.arrow(P0,sc3(n,c),COL.g,'projection',3.6);
+  G.dot(P1,COL.k,5);G.label(P1,'P₁');G.dot(P0,COL.o,5);G.label(P0,'P₀',COL.o);G.dot(F,COL.r,4);
+  return `|P₀P₁ · n| / |n| = <b>${f2(c)}</b>　　red perpendicular distance = <b>${f2(S.h)}</b>　(the same)`;}},
+quad:{title:'Quadric surface + horizontal trace z = k',d3:1,R:2.6,ctrl:[{k:'ty',l:'surface',opt:[['el','ellipsoid'],['h1','hyperboloid of one sheet'],['h2','hyperboloid of two sheets'],['co','cone'],['pa','elliptic paraboloid (bowl)'],['sa','hyperbolic paraboloid (saddle)'],['cy','cylinder']],v:'h1'},{k:'k',l:'trace height k',min:-2,max:2,step:.05,v:.6}],
+ tip:'Pick a surface, then drag k up and down. The red line is the cross-section cut by the horizontal plane z = k: watch whether it is an ellipse, a circle, a hyperbola, or nothing at all (empty). For example, a hyperboloid of two sheets has no trace for −1 < k < 1, so it is broken in the middle and comes in two pieces. Recognizing surfaces comes down to these traces.',
+ draw(G,S){G.axes(2.3);const T=QS[S.ty],hc=hcol(-2,2);T.surf.forEach(a=>G.psurf(a[0],a[1],a[2],a[3],a[4],a[5],a[6],hc));
+  G.poly([[-2,-2,S.k],[2,-2,S.k],[2,2,S.k],[-2,2,S.k]],'rgba(209,52,47,.07)','rgba(209,52,47,.35)');
+  T.trace(S.k).forEach(pl=>G.path(pl,COL.r,3.2));
+  return `<b>${T.eq}</b>　　trace z = ${f2(S.k)}: ${T.say(S.k)}`;}},
+vfun:{title:'Vector function: t is the clock, r(t) is where the particle is right now',d3:1,ctrl:[{k:'c',l:'curve',opt:[['he','helix ⟨cos t, sin t, t/4⟩'],['ex','Example 1 intersection ⟨cos t, sin t, 2 − sin t⟩']],v:'he'},{k:'t',l:'time t',min:0,max:12.56,step:.02,v:3}],
+ tip:'Drag t to watch the particle travel along the curve; the path it has covered is the solid blue line. Choose “Example 1 intersection”: the curve lies at once on the gray cylinder x² + y² = 1 and the orange slanted plane y + z = 2, which is what a “parametrized intersection curve” looks like. (For clarity the whole figure is shifted down a bit; the readout shows the true coordinates.)',
+ draw(G,S){G.axes(2.2);const he=S.c==='he',sh=he?1.5:1,R=he?(t=>[Math.cos(t),Math.sin(t),t/4-sh]):(t=>[Math.cos(t),Math.sin(t),2-Math.sin(t)-sh]);
+  if(!he){for(let i=0;i<24;i++){const a=i/24*TAU;G.line([Math.cos(a),Math.sin(a),-1.4],[Math.cos(a),Math.sin(a),2],'rgba(120,120,120,.2)',1);}
+    G.poly([[-1.6,-1.6,2.6],[1.6,-1.6,2.6],[1.6,1.6,-.6],[-1.6,1.6,-.6]],'rgba(234,88,12,.08)','rgba(234,88,12,.35)');}
+  const Tm=he?12.56:TAU,t=Math.min(S.t,Tm),all=[],done=[];for(let i=0;i<=220;i++){const s=i/220*Tm;all.push(R(s));if(s<=t)done.push(R(s));}
+  G.path(all,'#c8c5bc',1.5,[4,4]);G.path(done,COL.b,3.2);const p=R(t);G.arrow([0,0,0],p,'rgba(209,52,47,.55)','',1.5);G.dot(p,COL.r,6);
+  return `t = ${f2(t)}${t<S.t?' (one loop of this curve is 2π)':''}　→　r(t) = <b>⟨${[p[0],p[1],p[2]+sh].map(f2).join(', ')}⟩</b>`;}},
+deriv:{title:'r′(t): the velocity arrow hugging the curve, pointing the way it moves',d3:1,R:2.4,ctrl:[{k:'t',l:'t₀',min:0,max:12.56,step:.02,v:2}],
+ tip:'The red arrow is r′(t₀); it always hugs the curve (tangent). The gray dashed line is the tangent line: r(t₀) + s·r′(t₀), that is, “point + direction.” On this helix |r′| is the same everywhere, so the speed is constant and only the direction keeps turning.',
+ draw(G,S){G.axes(2);const R=t=>[Math.cos(t),Math.sin(t),t/4-1.5],D=t=>[-Math.sin(t),Math.cos(t),.25],a=[];for(let i=0;i<=220;i++)a.push(R(i/220*12.56));
+  G.path(a,COL.b,2.2);const p=R(S.t),d=D(S.t);G.line(add3(p,sc3(d,-1.6)),add3(p,sc3(d,1.6)),'#999',1.5,[5,4]);G.arrow(p,d,COL.r,'r′(t₀)',3.2);G.dot(p,COL.b,6);
+  return `r(t₀) = ⟨${[p[0],p[1],p[2]+1.5].map(f2).join(', ')}⟩　r′(t₀) = ⟨−sin t, cos t, 1/4⟩ = <b>⟨${d.map(f2).join(', ')}⟩</b>　|r′| = ${f2(norm(d))}`;}},
+arc:{title:'Arc length = an odometer: integrate the speed over time',d3:1,R:2.2,ctrl:[{k:'T',l:'travel up to t =',min:0,max:1.5,step:.01,v:1}],
+ tip:'This is the Example 1 curve ⟨2t, t², t³/3⟩ (scaled to 0.6× in the figure). Drag t: the blue is the path already covered, and the readout is the matching arc length L(t) = t³/3 + 2t. Drag to t = 1 and you get exactly the Example 1 answer 7/3 ≈ 2.33.',
+ draw(G,S){G.axes(2);const R=t=>[1.2*t-1,.6*t*t-.6,.2*t*t*t-.4],all=[],done=[];for(let i=0;i<=150;i++){const t=1.5*i/150;all.push(R(t));if(t<=S.T)done.push(R(t));}
+  G.path(all,'#c8c5bc',1.5,[4,4]);G.path(done,COL.b,3.6);G.dot(R(0),'#333',4);G.label(R(0),'start t=0');G.dot(R(S.T),COL.r,6);
+  return `|r′(t)| = √(4 + 4t² + t⁴) = t² + 2　　L(${f2(S.T)}) = ∫₀ᵗ (u² + 2) du = t³/3 + 2t = <b>${f2(S.T**3/3+2*S.T)}</b>`;}},
+curv:{title:'Curvature κ = 1 / radius of the best-fitting circle',view:[-2.6,2.6,-.6,3.6],eq:1,ctrl:[{k:'x',l:'position x of the point',min:-1.6,max:1.6,step:.01,v:.6}],
+ tip:'The orange circle is the “osculating circle”: the circle that hugs the curve most tightly at this point. The more the curve bends, the smaller this circle and the larger κ = 1/R. Drag to x = 0: that is the sharpest bend, κ = 2, and the circle’s radius is only 0.5. Drag either way and the curve straightens out, so the circle grows.',
+ draw(G,S){G.grid();G.fn(x=>x*x,COL.b,3);const x=S.x,y=x*x,fp=2*x,k=2/Math.pow(1+fp*fp,1.5),cx=x-fp*(1+fp*fp)/2,cy=y+(1+fp*fp)/2;
+  G.circle(cx,cy,1/k,COL.o,2.2);G.seg(cx,cy,x,y,COL.o,1.5,[4,4]);G.fn(X=>y+fp*(X-x),'#999',1.5,x-1.3,x+1.3,[5,4]);G.dot(x,y,COL.r,6);G.dot(cx,cy,COL.o,4);
+  return `y = x²: κ = |f″| / (1 + f′²)<sup>3/2</sup> = 2 / (1 + ${f2(fp*fp)})<sup>1.5</sup> = <b>${f2(k)}</b>　　radius R = 1/κ = ${f2(1/k)}`;}},
+motion:{title:'Projectile motion: velocity arrow, highest point, range',eq:1,h:340,ctrl:[{k:'v',l:'initial speed (m/s)',min:5,max:30,step:.5,v:20},{k:'a',l:'launch angle (deg)',min:10,max:80,step:1,v:30},{k:'f',l:'time progress',min:0,max:1,step:.005,v:.35}],
+ view:S=>{const a=S.a*deg,vx=S.v*Math.cos(a),vy=S.v*Math.sin(a),T=2*vy/9.8,R=vx*T,H=vy*vy/19.6,m=Math.max(R,H*1.4);return [-.06*m,1.1*m,-.12*m,Math.max(H*1.35,.35*m)];},
+ tip:'The defaults are Example 1 (20 m/s, 30°). The blue arrow is the velocity v, and the dashed lines are its horizontal and vertical components; the red arrow is the acceleration, always pointing down. Drag “time progress”: the horizontal component never changes, while the vertical component shrinks, hits 0 at the top, then goes negative. Set the angle to 45° for the maximum range.',
+ draw(G,S){G.grid();const g=9.8,a=S.a*deg,vx=S.v*Math.cos(a),vy=S.v*Math.sin(a),T=2*vy/g,R=vx*T,H=vy*vy/2/g;
+  G.fn(x=>{const t=x/vx;return vy*t-.5*g*t*t;},'#c8c5bc',2,0,R,[5,4]);
+  const t=S.f*T,x=vx*t,y=vy*t-.5*g*t*t,vyy=vy-g*t,k=(G.x1-G.x0)*.012;
+  G.dot(vx*T/2,H,COL.o,4);G.text(vx*T/2,H,`highest point ${f2(H)} m`,COL.o);G.dot(R,0,COL.g,4);G.text(R*.8,0,`range ${f2(R)} m`,COL.g);
+  G.seg(x,y,x+vx*k,y,COL.b,1.5,[4,3]);G.seg(x+vx*k,y,x+vx*k,y+vyy*k,COL.b,1.5,[4,3]);G.arrow(x,y,x+vx*k,y+vyy*k,COL.b,'v');G.arrow(x,y,x,y-g*k*1.3,COL.r,'a = ⟨0, −g⟩');G.dot(x,y,'#333',6);
+  return `t = ${f2(t)} s　position (${f2(x)}, ${f2(y)})　velocity ⟨${f2(vx)}, ${f2(vyy)}⟩, speed ${f2(Math.hypot(vx,vyy))}<br>time of flight ${f2(T)} s · max height <b>${f2(H)} m</b> · range <b>${f2(R)} m</b>`;}},
+mvf:{title:'Surface z = f(x, y) and the contour map beneath it',d3:1,R:2.7,init:{pitch:.5},ctrl:[{k:'fn',l:'function',opt:[['peak','peak'],['bowl','bowl'],['sad','saddle'],['wave','wave']],v:'peak'},{k:'k',l:'height k',min:-1.5,max:2,step:.05,v:.8}],
+ tip:'The red horizontal plane z = k cuts the surface, and that cut dropped straight down onto the “map” at the bottom is one contour line (red). The gray lines are contours at other heights, all equally spaced in height. Where the contours are denser, the surface is steeper. Switch to “saddle” to see it: the contours are hyperbolas.',
+ draw(G,S){const F=MV[S.fn],fl=-1.9,d=F.d;
+  F.lv.forEach(l=>contourC(S.fn,F.f,l,d).forEach(s=>G.line([s[0][0],s[0][1],fl],[s[1][0],s[1][1],fl],'rgba(110,110,110,.55)',1)));
+  G.poly([[-d,-d,fl],[d,-d,fl],[d,d,fl],[-d,d,fl]],'rgba(0,0,0,.025)','rgba(0,0,0,.18)');
+  G.surf(F.f,-d,d,-d,d,24,hcol(F.z0,F.z1),[-1.85,2.3]);
+  G.poly([[-d,-d,S.k],[d,-d,S.k],[d,d,S.k],[-d,d,S.k]],'rgba(209,52,47,.08)','rgba(209,52,47,.35)');
+  const segs=contour(F.f,-d,d,-d,d,44,S.k);segs.forEach(s=>{G.line([s[0][0],s[0][1],fl],[s[1][0],s[1][1],fl],COL.r,2.4);G.line([s[0][0],s[0][1],S.k],[s[1][0],s[1][1],S.k],COL.r,2.4);});
+  return `${F.name}　contour f(x, y) = ${f2(S.k)}: ${segs.length?'red line':'does not exist (no trace at this height)'}`;}},
+partial:{title:'Partial derivative f<sub>x</sub>: slice the surface with the vertical plane y = b, read the tangent slope',d3:1,R:2.5,center:()=>[0,0,.9],ctrl:[{k:'a',l:'x of the point (a)',min:-1.5,max:1.5,step:.02,v:.9},{k:'b',l:'y of the point (b)',min:-1.5,max:1.5,step:.02,v:.6},{k:'dir',l:'which variable moves',opt:[['x','move x only (see fx)'],['y','move y only (see fy)']],v:'x'}],
+ tip:'The surface is f = 2 − x²/2 − y²/4 (a hill). The orange vertical plane slices a curve out of the hill (orange), and the red line is the tangent to that curve at the point; its slope is the partial derivative. When the point is right of the summit, f<sub>x</sub> < 0 (going right is downhill); to the left, f<sub>x</sub> > 0.',
+ draw(G,S){const f=(x,y)=>2-x*x/2-y*y/4,a=S.a,b=S.b,z=f(a,b),fx=-a,fy=-b/2,X=S.dir==='x';
+  G.axes(2);G.surf(f,-1.8,1.8,-1.8,1.8,20,z=>`hsla(${215-185*Math.max(0,Math.min(1,(z+.5)/2.5))},60%,72%,.55)`);
+  if(X){G.poly([[-1.9,b,-.6],[1.9,b,-.6],[1.9,b,2.3],[-1.9,b,2.3]],'rgba(234,88,12,.1)','rgba(234,88,12,.4)');const c=[];for(let i=0;i<=60;i++){const x=-1.8+3.6*i/60;c.push([x,b,f(x,b)]);}G.path(c,COL.o,3.2);G.line([a-.9,b,z-.9*fx],[a+.9,b,z+.9*fx],COL.r,3.2);}
+  else{G.poly([[a,-1.9,-.6],[a,1.9,-.6],[a,1.9,2.3],[a,-1.9,2.3]],'rgba(234,88,12,.1)','rgba(234,88,12,.4)');const c=[];for(let i=0;i<=60;i++){const y=-1.8+3.6*i/60;c.push([a,y,f(a,y)]);}G.path(c,COL.o,3.2);G.line([a,b-.9,z-.9*fy],[a,b+.9,z+.9*fy],COL.r,3.2);}
+  G.dot([a,b,z],COL.k,6);
+  return `point (${f2(a)}, ${f2(b)}), height f = ${f2(z)}<br>f<sub>x</sub> = −x = <b>${f2(fx)}</b>　　f<sub>y</sub> = −y/2 = <b>${f2(fy)}</b>　(now drawing the tangent for ${X?'f<sub>x</sub>':'f<sub>y</sub>'})`;}},
+tplane:{title:'Tangent plane: zoom in close enough and the surface looks like a flat sheet',d3:1,R:2.4,center:S=>[S.a,S.b,(S.a*S.a/2+S.b*S.b/4)],ctrl:[{k:'a',l:'x of the point (a)',min:-1.2,max:1.2,step:.02,v:.8},{k:'b',l:'y of the point (b)',min:-1.2,max:1.2,step:.02,v:-.6},{k:'zoom',l:'zoom factor',min:1,max:6,step:.1,v:1}],
+ tip:'The surface is f = x²/2 + y²/4 (a bowl), the blue is the tangent plane at the point, and the red arrow is the opposite of the normal vector ⟨f<sub>x</sub>, f<sub>y</sub>, −1⟩. Drag “zoom factor”: the more you zoom in, the harder it is to tell the colored surface from the blue plane. That is why you can “replace the surface with a plane near one point.”',
+ draw(G,S){const f=(x,y)=>x*x/2+y*y/4,a=S.a,b=S.b,z=f(a,b),fx=a,fy=b/2,r=2/S.zoom,L=(x,y)=>z+fx*(x-a)+fy*(y-b);
+  G.surf(f,a-r,a+r,b-r,b+r,20,hcol(z-r,z+r));
+  const q=r*.6;G.poly([[a-q,b-q,L(a-q,b-q)],[a+q,b-q,L(a+q,b-q)],[a+q,b+q,L(a+q,b+q)],[a-q,b+q,L(a-q,b+q)]],'rgba(37,99,235,.3)','rgba(37,99,235,.8)');
+  G.arrow([a,b,z],sc3(unit([-fx,-fy,1]),r*.5),COL.r,'normal vector',2.6);G.dot([a,b,z],COL.k,6);
+  const dx=.1,X=a+dx,Y=b+dx;
+  return `L(x, y) = ${f2(z)}${term(fx,'x',a)}${term(fy,'y',b)}<br>step 0.1 to the side: f = ${f2(f(X,Y))}, L = ${f2(L(X,Y))}, off by only ${(f(X,Y)-L(X,Y)).toFixed(4)}`;}},
+chain:{title:'The chain-rule tree diagram: multiply along a path, add across paths',view:[0,10,0,6.2],h:320,ctrl:[{k:'m',l:'case',opt:[['t','x, y are functions of t → dz/dt'],['s','x, y are functions of s, t → ∂z/∂s']],v:'t'}],
+ tip:'Red is every path from z down to the target variable. Each path multiplies the derivatives along it, then you add all the paths together to get the answer. In the second case the lines leading to t are gray, because finding ∂z/∂s does not use them.',
+ draw(G,S){const N0={z:[5,5.4],x:[2.6,3.2],y:[7.4,3.2]},T=S.m==='t';const bot=T?{t:[5,.9]}:{s:[3.4,.9],t:[6.6,.9]};
+  const E2=[['z','x','∂z/∂x',1],['z','y','∂z/∂y',1]];
+  if(T){E2.push(['x','t','dx/dt',1],['y','t','dy/dt',1]);}else{E2.push(['x','s','∂x/∂s',1],['y','s','∂y/∂s',1],['x','t','∂x/∂t',0],['y','t','∂y/∂t',0]);}
+  const P=Object.assign({},N0,bot);
+  E2.forEach(e=>{const a=P[e[0]],b=P[e[1]];G.seg(a[0],a[1],b[0],b[1],e[3]?COL.r:'#cfcbc1',e[3]?3:2);G.text((a[0]+b[0])/2-.35,(a[1]+b[1])/2,e[2],e[3]?COL.r:'#aaa');});
+  Object.entries(P).forEach(([k,p])=>{G.circle(p[0],p[1],.42,'#333',2,'#fff');txt(G.ctx,k,G.X(p[0])-4,G.Y(p[1])+5,'#111');});
+  return T?'dz/dt = <b>(∂z/∂x)(dx/dt)</b> + <b>(∂z/∂y)(dy/dt)</b>　(two paths)':'∂z/∂s = <b>(∂z/∂x)(∂x/∂s)</b> + <b>(∂z/∂y)(∂y/∂s)</b>　(the two paths leading to s)';}},
+grad:{title:'Gradient ∇f: points up the steepest slope, and is perpendicular to the contour',view:[-2.4,2.4,-1.7,1.7],eq:1,ctrl:[{k:'a',l:'x of the point',min:-1.6,max:1.6,step:.02,v:1},{k:'b',l:'y of the point',min:-1.1,max:1.1,step:.02,v:.5},{k:'p',l:'angle of direction u (deg)',min:0,max:360,step:1,v:20}],
+ tip:'The background is the contours of f = x² + 2y² (ellipses). The red arrow is ∇f, the blue arrow is your chosen unit direction u. Rotate u: pointing the same way as ∇f gives the largest directional derivative, equal to |∇f|; rotating it to be tangent to the contour (perpendicular to ∇f) makes the directional derivative 0; the opposite way is smallest. Note that ∇f is always perpendicular to the red contour through this point.',
+ draw(G,S){G.grid();[.25,.5,1,1.5,2,3,4].forEach(c=>G.ell(Math.sqrt(c),Math.sqrt(c/2),'#d6d2c8',1.2));
+  const a=S.a,b=S.b,c=a*a+2*b*b,g=[2*a,4*b],gl=Math.hypot(...g),p=S.p*deg,u=[Math.cos(p),Math.sin(p)],D=g[0]*u[0]+g[1]*u[1];
+  if(c>1e-4)G.ell(Math.sqrt(c),Math.sqrt(c/2),COL.r,2.2);
+  const k=.28;G.arrow(a,b,a+g[0]*k,b+g[1]*k,COL.r,'∇f',3.2);G.arrow(a,b,a+u[0]*.8,b+u[1]*.8,COL.b,'u',2.8);G.dot(a,b,COL.k,5);
+  const th=Math.acos(Math.max(-1,Math.min(1,D/(gl||1))))/deg;
+  return `∇f = ⟨2x, 4y⟩ = ⟨${f2(g[0])}, ${f2(g[1])}⟩, |∇f| = ${f2(gl)}<br>D<sub>u</sub> f = ∇f · u = |∇f| cosθ = ${f2(gl)} × cos ${th.toFixed(0)}° = <b>${f2(D)}</b>　${Math.abs(D)<.05?'(along the contour: no change)':D>gl-.02?'(maximum!)':''}`;}},
+crit:{title:'Critical points: summit, valley bottom, saddle',d3:1,R:2.5,ctrl:[{k:'fn',l:'function',opt:[['min','bowl: x² + y²'],['max','upside-down bowl: −x² − y²'],['sad','saddle: x² − y²'],['ex','Example 1: x⁴ + y⁴ − 4xy + 1']],v:'ex'}],
+ tip:'The black dots are critical points, and the little blue squares are the tangent planes there: all horizontal (f<sub>x</sub> = f<sub>y</sub> = 0). But the shapes differ: the bottom of a bowl is a minimum, the top of an upside-down bowl is a maximum, and a saddle goes up one way and down the other. Rotate “Example 1” and you can see two valley bottoms and one saddle in between, matching the worked-example answer.',
+ draw(G,S){const F=CR[S.fn];G.axes(2);G.surf(F.f,-F.d,F.d,-F.d,F.d,26,hcol(F.z0,F.z1),[F.z0-.01,F.z1]);
+  F.pts.forEach(p=>{const z=F.f(p[0],p[1]),q=.32;G.poly([[p[0]-q,p[1]-q,z],[p[0]+q,p[1]-q,z],[p[0]+q,p[1]+q,z],[p[0]-q,p[1]+q,z]],'rgba(37,99,235,.45)',COL.b);G.dot([p[0],p[1],z],COL.k,6);});
+  return F.say;}},
+abs:{title:'Max/min on a closed region: interior + boundary + corners, compare them all',view:[-.5,3.5,-.5,2.5],eq:1,h:330,ctrl:[{k:'st',l:'step',opt:[['1','① interior critical point'],['2','② add boundary extrema'],['3','③ add corners'],['4','④ compare, get the answer']],v:'1'}],
+ tip:'Color shows the size of f = x² − 2xy + 2y (blue small, orange large). Step through to add the candidate points one at a time. Last step: the largest is the maximum and the smallest is the minimum. Note the interior point (value 1) is neither the max nor the min.',
+ draw(G,S){const f=(x,y)=>x*x-2*x*y+2*y,n=48,hc=hcol(0,9);G.grid();
+  for(let i=0;i<n;i++)for(let j=0;j<32;j++){const x=3*i/n,y=2*j/32;G.rect(x,y,3/n,2/32+.002,hc(f(x+1.5/n,y+1/32)).replace('.86','.75'));}
+  G.pl([[0,0],[3,0],[3,2],[0,2],[0,0]],'#333',2);
+  const st=+S.st,C=[[1,1,'interior',1],[2,2,'boundary y=2',2],[0,0,'corner',3],[3,0,'corner',3],[3,2,'corner',3],[0,2,'corner',3]];
+  C.filter(c=>c[3]<=st).forEach(c=>{const v=f(c[0],c[1]);const col=st===4?(v===9?COL.r:v===0?COL.b:'#555'):'#222';G.dot(c[0],c[1],col,st===4&&(v===9||v===0)?8:6);G.text(c[0],c[1],`f = ${v}`,col);});
+  return ['interior: f<sub>x</sub> = 2x − 2y = 0, f<sub>y</sub> = −2x + 2 = 0 → (1, 1), f = 1','boundary y = 2: f = (x − 2)², smallest at (2, 2), f = 0 (the extrema on the other edges are at the corners)','four corners: f(0,0) = 0, f(3,0) = 9, f(3,2) = 1, f(0,2) = 4','<b>max 9 at (3, 0); min 0 at (0, 0) and (2, 2)</b>'][st-1];}},
+lagr:{title:'Lagrange: walk along the constraint to where ∇f and ∇g are parallel',view:[-1.9,1.9,-1.4,1.4],eq:1,ctrl:[{k:'t',l:'position of the point on the circle (deg)',min:0,max:360,step:1,v:35}],
+ tip:'The gray ellipse is a contour of f = x² + 2y², and the blue circle is the constraint x² + y² = 1. Drag the point along the circle: at most positions the red ∇f and blue ∇g point different ways, meaning you can walk a bit farther along the circle and f still goes up or down. Only at 0°, 90°, 180°, 270° are the two arrows parallel: there the contour through the point (red) is exactly tangent to the circle. Those 4 points are the candidates.',
+ draw(G,S){G.grid();[.5,1,1.5,2,2.5,3].forEach(c=>G.ell(Math.sqrt(c),Math.sqrt(c/2),'#d6d2c8',1.2));G.circle(0,0,1,COL.b,2.5);
+  const t=S.t*deg,x=Math.cos(t),y=Math.sin(t),fv=x*x+2*y*y,gf=[2*x,4*y],gg=[2*x,2*y],cr=gf[0]*gg[1]-gf[1]*gg[0],par=Math.abs(cr)<.06;
+  G.ell(Math.sqrt(fv),Math.sqrt(fv/2),par?COL.g:COL.r,2);const k=.22;G.arrow(x,y,x+gf[0]*k,y+gf[1]*k,COL.r,'∇f',3);G.arrow(x,y,x+gg[0]*k,y+gg[1]*k,COL.b,'∇g',3);G.dot(x,y,COL.k,6);
+  return `point (${f2(x)}, ${f2(y)}), f = <b>${f2(fv)}</b>　∇f = ⟨${f2(gf[0])}, ${f2(gf[1])}⟩, ∇g = ⟨${f2(gg[0])}, ${f2(gg[1])}⟩<br>${par?'<b>✔ parallel: the contour is tangent to the circle, this is a candidate</b>':'✘ not parallel: walk farther along the circle and f still changes'}`;}},
+seq:{title:'Sequence: one dot after another, where does it finally settle',view:S=>{const q=SQ[S.s];return [0,S.N+1,q.yr[0],q.yr[1]];},h:300,ctrl:[{k:'s',l:'sequence',opt:[['ln','ln n / n'],['alt','(−1)ⁿ / n'],['fr','n / (n+1)'],['e3','(1 + 3/n)ⁿ']],v:'ln'},{k:'N',l:'draw up to term #',min:5,max:60,step:1,v:25}],
+ tip:'Each dot is (n, aₙ). The dashed line is the limit. Increase N: the dots hug the dashed line more and more, which is “converging.” (−1)ⁿ/n bounces up and down, but the bounces shrink and get squeezed to 0. (1 + 3/n)ⁿ slowly climbs toward e³ ≈ 20.09.',
+ draw(G,S){G.grid();const q=SQ[S.s];G.seg(0,q.L,S.N+1,q.L,COL.r,1.6,[6,4]);G.text(.3,q.L,'limit '+f2(q.L),COL.r);
+  for(let n=1;n<=S.N;n++)G.dot(n,q.f(n),COL.b,S.N>40?3:4);
+  const v=q.f(S.N);return `a<sub>${S.N}</sub> = ${v.toFixed(4)}　limit = ${q.L.toFixed(4)}　difference = ${Math.abs(v-q.L).toFixed(4)}`;}},
+series:{title:'Geometric series: does the partial sum sₙ settle at 1/(1 − r)',view:S=>{let lo=0,hi=1.2,s=0;for(let n=0;n<S.N;n++){s+=S.r**n;lo=Math.min(lo,s);hi=Math.max(hi,s);}hi=Math.min(hi,25);lo=Math.max(lo,-25);return [0,S.N+1,lo-.3,hi+.4];},h:300,ctrl:[{k:'r',l:'ratio r',min:-1.1,max:1.1,step:.01,v:.6},{k:'N',l:'add up to term #',min:1,max:40,step:1,v:15}],
+ tip:'The series 1 + r + r² + … (a = 1). The blue dots are the partial sums sₙ, the gray bars are each term. When |r| < 1 the blue dots settle onto the red dashed line 1/(1 − r); when r is negative the partial sums converge by swinging left and right. Pull r above 1 and the partial sums run off, diverging.',
+ draw(G,S){G.grid();let s=0;const L=Math.abs(S.r)<1?1/(1-S.r):null;if(L!==null){G.seg(0,L,S.N+1,L,COL.r,1.6,[6,4]);G.text(.3,L,'1/(1−r) = '+f2(L),COL.r);}
+  for(let n=1;n<=S.N;n++){const term=S.r**(n-1);G.rect(n-.3,Math.min(0,term),.6,Math.abs(term),'rgba(150,150,150,.3)');s+=term;G.dot(n,s,COL.b,4);}
+  return `s<sub>${S.N}</sub> = ${s.toFixed(4)}　${L!==null?`S = 1/(1 − r) = ${L.toFixed(4)}, <b>converges</b>`:'<b>|r| ≥ 1, diverges</b>'}`;}},
+alt:{title:'Alternating series: the partial sum hops side to side, error ≤ the next term',view:S=>S.s==='f'?[0,S.N+1.5,-.1,1.1]:[0,S.N+1.5,.4,1.05],h:300,ctrl:[{k:'s',l:'series',opt:[['f','Σ (−1)ⁿ / n! (sum = 1/e)'],['h','Σ (−1)ⁿ⁻¹ / n (sum = ln 2)']],v:'f'},{k:'N',l:'stop at term #',min:1,max:25,step:1,v:5}],
+ tip:'The blue dots are the partial sums, hopping up and down, and the red dashed line is the true sum S. The green vertical bar is the range of the “next term” bₙ₊₁: S must lie inside it, so the error is no bigger than bₙ₊₁. The terms of Σ1/n! shrink blazingly fast, so a few terms are very accurate; Σ1/n shrinks slowly and needs many terms.',
+ draw(G,S){G.grid();const F=S.s==='f',Sv=F?Math.exp(-1):Math.log(2);let s=0,pts=[];const fact=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r;};
+  for(let n=F?0:1,i=1;i<=S.N;n++,i++){s+=F?((-1)**n)/fact(n):((-1)**(n-1))/n;pts.push([i,s]);}
+  const nx=F?1/fact(S.N):1/(S.N+1);G.seg(0,Sv,S.N+1.5,Sv,COL.r,1.6,[6,4]);G.pl(pts,'rgba(37,99,235,.4)',1.5);pts.forEach(p=>G.dot(p[0],p[1],COL.b,4));
+  G.rect(S.N+.25,s-nx,.5,2*nx,'rgba(5,150,105,.25)');
+  return `s = ${s.toFixed(5)}, true value S = ${Sv.toFixed(5)}<br>actual error = ${Math.abs(Sv-s).toFixed(5)}　≤　next term bₙ₊₁ = <b>${nx.toFixed(5)}</b>`;}},
+power:{title:'A power series only works inside |x| < R',view:S=>S.fn==='g'?[-1.8,1.8,-1.5,6]:[-2.2,2.2,-1.5,2.5],h:320,ctrl:[{k:'fn',l:'function',opt:[['g','1/(1 − x) = Σ xⁿ'],['a','1/(1 + x²) = Σ (−1)ⁿ x²ⁿ']],v:'g'},{k:'N',l:'take up to power #',min:0,max:30,step:1,v:6}],
+ tip:'The black line is the original function, the purple line is the sum of the first few terms of the series, and the green region is |x| < 1. Add more terms: inside the green region the purple line hugs the black line better and better; outside it the purple line flies off and does not converge. The second function is smooth everywhere on the reals, yet its R is still only 1.',
+ draw(G,S){G.rect(-1,G.y0,2,G.y1-G.y0,'rgba(5,150,105,.09)');G.grid();const g=S.fn==='g';
+  G.fn(g?(x=>1/(1-x)):(x=>1/(1+x*x)),COL.k,3);
+  const SN=x=>{let s=0;for(let n=0;n<=S.N;n++)s+=g?x**n:((-1)**n)*x**(2*n);return s;};G.fn(SN,COL.p,2.6);
+  const f=g?(x=>1/(1-x)):(x=>1/(1+x*x));
+  return `x = 0.5: series ${SN(.5).toFixed(4)}, original function ${f(.5).toFixed(4)}　|　x = 1.2: series ${SN(1.2).toFixed(2)}, original function ${f(1.2).toFixed(2)}`;}},
+taylor:{title:'The Taylor polynomial Tₙ hugs the original function bit by bit',view:S=>TY[S.fn].v,h:330,ctrl:[{k:'fn',l:'function',opt:[['exp','eˣ'],['sin','sin x'],['cos','cos x'],['ln','ln(1 + x)'],['atan','arctan x']],v:'sin'},{k:'n',l:'degree n',min:0,max:15,step:1,v:3}],
+ tip:'The black line is the original function, the purple line is the Maclaurin polynomial Tₙ. Increase n: the range where the purple line sticks to it gets wider. eˣ, sin, cos have R = ∞, so a large enough n hugs it arbitrarily far; ln(1 + x) and arctan x have R = 1, so past |x| = 1 no amount of terms will make it stick.',
+ draw(G,S){G.grid();const F=TY[S.fn];G.fn(F.f,COL.k,3);const T=x=>{let s=0,p=1;for(let k=0;k<=S.n;k++){s+=F.c(k)*p;p*=x;}return s;};G.fn(T,COL.p,2.6);
+  return `T<sub>${S.n}</sub>(1) = ${T(1).toFixed(6)}　f(1) = ${F.f(1).toFixed(6)}　error ${Math.abs(T(1)-F.f(1)).toExponential(2)}`;}},
+tpoly:{title:'Example 1: approximate √x with Tₙ (a = 4); the error is the red segment',view:[0,9.5,0,3.4],h:320,ctrl:[{k:'n',l:'degree n',min:1,max:4,step:1,v:2},{k:'x',l:'x to approximate',min:1,max:9,step:.05,v:6}],
+ tip:'The black line is √x, the purple line is Tₙ. The red line is the actual error |√x − Tₙ(x)|. The closer to a = 4 and the larger n, the shorter the red line. The “Taylor’s Inequality bound” in the readout is always larger than the actual error, which is its purpose: even when you do not know the true value, it guarantees the error is no more than some amount.',
+ draw(G,S){G.grid();const n=S.n,x=S.x,d=[1];for(let k=1;k<=n+1;k++)d[k]=d[k-1]*(1.5-k);const fact=k=>{let r=1;for(let i=2;i<=k;i++)r*=i;return r;};
+  const T=X=>{let s=0;for(let k=0;k<=n;k++)s+=d[k]*Math.pow(4,.5-k)/fact(k)*Math.pow(X-4,k);return s;};
+  G.fn(Math.sqrt,COL.k,3,0,9.5);G.fn(T,COL.p,2.6);G.dot(4,2,COL.k,5);G.text(4,2,'a = 4');G.seg(x,Math.sqrt(x),x,T(x),COL.r,3.4);G.dot(x,Math.sqrt(x),COL.r,4);
+  const M=Math.abs(d[n+1])*Math.pow(Math.min(x,4),.5-n-1),B=M*Math.pow(Math.abs(x-4),n+1)/fact(n+1);
+  return `T<sub>${n}</sub>(${f2(x)}) = ${T(x).toFixed(6)}　√${f2(x)} = ${Math.sqrt(x).toFixed(6)}<br>actual error ${Math.abs(Math.sqrt(x)-T(x)).toExponential(2)}　≤　Taylor’s Inequality bound <b>${B.toExponential(2)}</b>`;}}
+};
+/* ---- surfaces / sequences / functions used in the figures ---- */
+const QS={
+ el:{eq:'x²/1.5² + y² + z²/1.2² = 1 (three plus signs)',surf:[[(u,v)=>[1.5*Math.sin(u)*Math.cos(v),Math.sin(u)*Math.sin(v),1.2*Math.cos(u)],0,Math.PI,0,TAU,16,28]],
+   trace:k=>{const q=1-k*k/1.44;return q>0?[ring(1.5*Math.sqrt(q),Math.sqrt(q),k)]:[];},say:k=>Math.abs(k)<1.2?'ellipse':'empty (no trace)'},
+ h1:{eq:'x² + y² − z² = 1 (one minus sign)',surf:[[(u,v)=>[Math.cosh(u)*Math.cos(v),Math.cosh(u)*Math.sin(v),Math.sinh(u)],-1.35,1.35,0,TAU,16,28]],
+   trace:k=>[ring(Math.sqrt(1+k*k),Math.sqrt(1+k*k),k)],say:()=>'circle, cut at any height → connected as one piece'},
+ h2:{eq:'z² − x² − y² = 1 (two minus signs)',surf:[[(u,v)=>[Math.sinh(u)*Math.cos(v),Math.sinh(u)*Math.sin(v),Math.cosh(u)],0,1.32,0,TAU,12,28],[(u,v)=>[Math.sinh(u)*Math.cos(v),Math.sinh(u)*Math.sin(v),-Math.cosh(u)],0,1.32,0,TAU,12,28]],
+   trace:k=>Math.abs(k)>=1?[ring(Math.sqrt(k*k-1),Math.sqrt(k*k-1),k)]:[],say:k=>Math.abs(k)<1?'empty → broken in the middle, so two pieces':'circle'},
+ co:{eq:'x² + y² − z² = 0 (right side is 0)',surf:[[(u,v)=>[u*Math.cos(v),u*Math.sin(v),u],-1.7,1.7,0,TAU,16,28]],
+   trace:k=>[ring(Math.abs(k),Math.abs(k),k)],say:k=>Math.abs(k)<.03?'a single point (the tip)':'circle, radius = |k|'},
+ pa:{eq:'z = x² + y² (z appears to the first power only)',surf:[[(u,v)=>[u*Math.cos(v),u*Math.sin(v),u*u],0,1.38,0,TAU,12,28]],
+   trace:k=>k>0?[ring(Math.sqrt(k),Math.sqrt(k),k)]:[],say:k=>k<=0?'empty or a single point (at or below the bottom of the bowl)':'circle, bigger the higher you go'},
+ sa:{eq:'z = y² − x² (z to the first power, squared terms with opposite signs)',surf:[[(x,y)=>[x,y,y*y-x*x],-1.4,1.4,-1.4,1.4,20,20]],
+   trace:k=>{if(Math.abs(k)<.02)return [[[-1.4,-1.4,0],[1.4,1.4,0]],[[-1.4,1.4,0],[1.4,-1.4,0]]];const A=[],B=[];
+     for(let i=0;i<=40;i++){const s=-1.4+2.8*i/40;if(k>0){const y=Math.sqrt(k+s*s);A.push(y<=1.6?[s,y,k]:null);B.push(y<=1.6?[s,-y,k]:null);}else{const x=Math.sqrt(-k+s*s);A.push(x<=1.6?[x,s,k]:null);B.push(x<=1.6?[-x,s,k]:null);}}return [A,B];},
+   say:k=>Math.abs(k)<.02?'two crossing lines':'hyperbola (k > 0 opens toward y, k < 0 opens toward x)'},
+ cy:{eq:'x² + y² = 1 (no z)',surf:[[(u,v)=>[Math.cos(v),Math.sin(v),u],-1.8,1.8,0,TAU,10,28]],trace:k=>Math.abs(k)<=1.8?[ring(1,1,k)]:[],say:()=>'always the same circle → stretched infinitely along z'}
+};
+const MV={
+ peak:{name:'peak f = 2e<sup>−x²−y²</sup>',f:(x,y)=>2*Math.exp(-x*x-y*y),d:2,lv:[.2,.5,.9,1.3,1.7],z0:0,z1:2},
+ bowl:{name:'bowl f = 0.55(x² + y²) − 1.5',f:(x,y)=>.55*(x*x+y*y)-1.5,d:2,lv:[-1.2,-.8,-.3,.3,1,1.8],z0:-1.5,z1:2.2},
+ sad:{name:'saddle f = 0.45(y² − x²)',f:(x,y)=>.45*(y*y-x*x),d:2,lv:[-1.2,-.7,-.3,.3,.7,1.2],z0:-1.8,z1:1.8},
+ wave:{name:'wave f = sin x · cos y',f:(x,y)=>Math.sin(x)*Math.cos(y),d:2.6,lv:[-.8,-.4,.4,.8],z0:-1,z1:1}
+};
+const CR={
+ min:{f:(x,y)=>.5*(x*x+y*y)-1,d:1.8,z0:-1,z1:2.3,pts:[[0,0]],say:'f<sub>xx</sub> = 2, f<sub>yy</sub> = 2, f<sub>xy</sub> = 0 → D = 4 > 0 and f<sub>xx</sub> > 0 → <b>local minimum</b>'},
+ max:{f:(x,y)=>1-.5*(x*x+y*y),d:1.8,z0:-2.3,z1:1,pts:[[0,0]],say:'f<sub>xx</sub> = −2, f<sub>yy</sub> = −2, f<sub>xy</sub> = 0 → D = 4 > 0 and f<sub>xx</sub> < 0 → <b>local maximum</b>'},
+ sad:{f:(x,y)=>.5*(x*x-y*y),d:1.8,z0:-1.7,z1:1.7,pts:[[0,0]],say:'f<sub>xx</sub> = 2, f<sub>yy</sub> = −2 → D = −4 < 0 → <b>saddle point</b> (a valley in x, a hill in y)'},
+ ex:{f:(x,y)=>.5*(x**4+y**4-4*x*y+1),d:1.65,z0:-.6,z1:2.4,pts:[[0,0],[1,1],[-1,-1]],say:'(0,0): D = −16 → <b>saddle point</b>　(1,1) and (−1,−1): D = 128 > 0, f<sub>xx</sub> = 12 > 0 → <b>local minimum</b>, f = −1 (heights halved in the figure)'}
+};
+const SQ={ln:{f:n=>Math.log(n)/n,L:0,yr:[-.05,.42]},alt:{f:n=>(-1)**n/n,L:0,yr:[-1.05,.6]},fr:{f:n=>n/(n+1),L:1,yr:[0,1.12]},e3:{f:n=>(1+3/n)**n,L:Math.exp(3),yr:[0,21.5]}};
+const _fa=k=>{let r=1;for(let i=2;i<=k;i++)r*=i;return r;};
+const TY={
+ exp:{f:Math.exp,c:k=>1/_fa(k),v:[-4,3,-1.5,8]},
+ sin:{f:Math.sin,c:k=>k%2?((-1)**((k-1)/2))/_fa(k):0,v:[-7.5,7.5,-2.5,2.5]},
+ cos:{f:Math.cos,c:k=>k%2?0:((-1)**(k/2))/_fa(k),v:[-7.5,7.5,-2.5,2.5]},
+ ln:{f:x=>x>-1?Math.log(1+x):NaN,c:k=>k?((-1)**(k-1))/k:0,v:[-1.5,3,-3,2]},
+ atan:{f:Math.atan,c:k=>k%2?((-1)**((k-1)/2))/k:0,v:[-3,3,-2,2]}
+};
+/* ================= Each example's "solution plan": Goal → What we need → Plan ================= */
+const PLAN={
+vec:[['The center and radius of the sphere.','In the standard form of a sphere (x−h)² + (y−k)² + (z−l)² = r², the center and radius can be read off directly.','Complete the square to turn the given equation into standard form, then read them off.'],
+ ['The vector PQ, its length, and the vector of length 10 in the same direction.','Vector = endpoint − start point; the length formula; a unit vector keeps only the direction.','Subtract to get the vector → find its length → divide by the length to get the direction → multiply by 10.']],
+dot:[['The angle θ between two vectors.','The dot product formula links cosθ to the components: cosθ = a·b / (|a||b|).','Use components to find a·b, then find the two lengths, substitute, and finish with cos⁻¹.'],
+ ['The value of c that makes the two vectors perpendicular.','Perpendicular ⇔ dot product = 0.','Write the dot product as an expression in c, set it equal to 0, and solve.']],
+proj:[['The scalar projection, the vector projection, and splitting b into two parts.','The comp and proj formulas only need a·b and |a|; the perpendicular part = b − proj.','First find a·b and |a| → apply the formulas → subtract to get the perpendicular part → check with dot product = 0.']],
+cross:[['The area of a triangle.','The area of a parallelogram = |cross product of two sides|, and a triangle is half of that; a side = difference of two points.','From one vertex find two edges → cross product → take the length → ÷ 2.'],
+ ['The volume of a parallelepiped.','Volume = |a·(b×c)| (base area × height).','First compute b×c, then dot it with a, and take the absolute value.']],
+line:[['The line through two points.','A line = one point + one direction; the direction can come from subtracting the two points.','Use B − A as the direction and A as the start point, write the parametric equations, then convert to symmetric form.'],
+ ['Whether two lines are parallel, intersecting, or skew.','The order to test the three cases: first check whether the directions are proportional; if not parallel, see whether a common point exists.','Compare directions → if not proportional, set up the system using different parameters t and s → solve two equations → verify with the third.']],
+plane:[['The plane through three points.','A plane = one point + a normal vector n; n is perpendicular to any two edges in the plane, so use a cross product.','Cross the two edges to get n → plug in one point → check with the other two points.'],
+ ['The angle between two planes and their line of intersection.','The angle = the angle between the two normal vectors; the line of intersection lies in both planes, so its direction is perpendicular to both n₁ and n₂ → n₁×n₂; you also need one point on the line.','Use the dot product for the angle → the cross product for the direction → set z = 0 and solve for a common point → write the line.']],
+dist:[['The distance from a point to a plane.','The point-to-plane formula requires the plane written as ax + by + cz + d = 0.','Rearrange to read off a, b, c, d, then substitute into the formula.'],
+ ['The distance between two parallel planes.','Parallel planes are equidistant everywhere, so this equals the distance from a point on one plane to the other.','Pick any point on the first plane (set two coordinates to 0), then apply the point-to-plane formula.']],
+quad:[['What surface this is.','How to recognize the standard forms: a first-power variable → paraboloid; all squared terms with the same sign → elliptic type.','Complete the square → solve for the first-power variable on its own → look at the signs of the squared terms.'],
+ ['The surface type and the z = k trace.','When it equals 1, count the minus signs: two minus signs → two sheets; the trace is what remains after setting z = k.','Count minus signs to identify the type → substitute z = k → see when the right side is negative (no trace).']],
+vfun:[['The parametric equations for the curve where two surfaces meet.','A point on the intersection must satisfy both equations at once; x² + y² = 1 naturally becomes cos t, sin t.','First parametrize the cylinder part → substitute into the plane equation to solve for z.'],
+ ['Whether two particles collide.','A collision means the same position at the same time, so all three components must be equal for the same t.','First solve the simplest component to get candidate values of t → substitute into the remaining components and check each one.']],
+deriv:[['The tangent line at a point and the unit tangent vector.','Tangent line = point + direction, where the direction is r′(t₀); but the problem gives a point, so first find which t₀ it corresponds to.','Solve backward from the point to find t₀ → differentiate and substitute → write the line → divide by the length to get T.'],
+ ['Recovering r(t) from r′(t) and an initial value.','Integrate component by component, each with its own constant; the initial value r(0) pins down these three constants.','Integrate each component → substitute t = 0 → solve for C₁, C₂, C₃.']],
+arc:[['The length of a piece of a curve.','L = ∫|r′(t)| dt.','Find r′ → find its length → turn the expression under the root into a perfect square → integrate.'],
+ ['The length of one turn of a helix.','Same formula; the speed of a helix is constant.','|r′| is constant, so just multiply it by the length of time.']],
+curv:[['The curvature of a helix.','For a space curve, use κ = |r′ × r″| / |r′|³.','Find r′ and r″ → cross product → the two lengths → substitute.'],
+ ['Where y = x² bends the most.','The plane-curve formula κ = |f″| / (1 + f′²)<sup>3/2</sup>; "bends the most" means κ is largest.','Write out κ(x) → the numerator is constant, so find where the denominator is smallest.']],
+motion:[['The maximum height and the range.','Position r(t) (from integrating the acceleration twice); at the highest point the vertical velocity = 0; at landing the vertical position = 0.','Break the initial velocity into components → integrate twice to write r(t) → use the two conditions to solve for t → substitute back.'],
+ ['The tangential and normal acceleration at t = 1.','a<sub>T</sub> is a projection (dot product), a<sub>N</sub> uses the cross product.','Find r′(1) and r″ → substitute into the two formulas → check with a<sub>T</sub>² + a<sub>N</sub>² = |a|².']],
+mvf:[['The domain of a function.','Three restrictions: inside a square root ≥ 0, denominator ≠ 0, inside a ln > 0.','Write out each inequality → draw the region in the xy-plane → combine them.'],
+ ['The level curves of two functions.','A level curve is just f(x, y) = k.','Pick a few values of k, solve for the curves, and recognize whether they are circles or parabolas.']],
+partial:[['The two partial derivatives at a point, and verifying the mixed partials are equal.','For f<sub>x</sub> treat y as a constant; for f<sub>y</sub> treat x as a constant.','Differentiate each one → substitute the point → then differentiate that result once with respect to the other variable, and compare.'],
+ ['The implicit derivative ∂z/∂x.','When z is not solved for on its own, ∂z/∂x = −F<sub>x</sub> / F<sub>z</sub>.','Rearrange to write F = 0 → find F<sub>x</sub> and F<sub>z</sub> → divide and add a minus sign.']],
+tplane:[['The tangent plane to a surface at a point.','The tangent plane formula needs three things: z₀, f<sub>x</sub>(a,b), f<sub>y</sub>(a,b).','Find the two partials → substitute the point → apply the formula → simplify.'],
+ ['The approximate value of a number that is hard to compute.','The linearization L(x,y) is very accurate near an "easy" base point; you need the values of f, f<sub>x</sub>, f<sub>y</sub> at the base point.','Recognize the function as √(x² + y²) → choose the nearby point (3, 4) → compute the three values → substitute dx, dy.']],
+chain:[['dz/dt at t = 0.','Tree diagram: multiply along each of the two paths, then add; every derivative uses the values at t = 0.','First find x and y at t = 0 → compute the four derivatives → substitute into the formula.'],
+ ['The rate of change of volume dV/dt.','The partials of V with respect to r and h, plus dr/dt and dh/dt (negative if decreasing).','Write the chain rule → substitute r, h, and the two rates.']],
+grad:[['The directional derivative in a given direction, and the maximum rate of change.','D<sub>u</sub> f = ∇f · u (u must be a unit vector); the maximum rate of change = |∇f|.','Find ∇f and substitute the point → make v a unit vector → dot product; then find |∇f|.'],
+ ['The tangent plane to an ellipsoid (a level surface).','The normal vector of a level surface F = k is just ∇F.','Find ∇F → substitute the point to get n → apply the plane formula → simplify.']],
+crit:[['All local extrema and saddle points.','Critical points come from f<sub>x</sub> = f<sub>y</sub> = 0; the type is decided by D = f<sub>xx</sub>f<sub>yy</sub> − f<sub>xy</sub>².','Solve the system (substitute + factor, do not divide both sides by x) → list all the points → compute D at each one.']],
+abs:[['The absolute maximum and minimum of f on a rectangle.','On a closed region, the extremes can only occur at: interior critical points, extrema on the boundary, or corners.','List all candidate points in four steps → find the value of f at each → compare.']],
+lagr:[['The maximum and minimum of f on a circle.','The necessary condition for a constrained extremum: ∇f = λ∇g, together with the constraint itself.','Set up the equations → split the first equation into cases (x = 0 or λ = 1) → solve for the points in each case → substitute into f and compare.'],
+ ['The maximum volume of a box with a fixed amount of material.','The objective is f = xyz, the constraint is surface area = 12; use Lagrange to find the relationships among the three variables.','Set up ∇f = λ∇g → multiply each equation by x, y, z so the left sides all become xyz → compare to get x = y and y = 2z → substitute back into the constraint.']],
+seq:[['The limit of a sequence.','For an ∞/∞ form you can replace n with x and use L’Hôpital.','Switch to a function → differentiate → take the limit.'],
+ ['The limit of a sequence with (−1)ⁿ.','When the sign keeps flipping, use the squeeze: trap it between −1/n and 1/n.','Take the absolute value → both outer limits are 0 → so the middle is 0 too.'],
+ ['A 1^∞ form limit.','The formula (1 + c/n)ⁿ → e<sup>c</sup>.','Recognize that c = 3 and write it down directly.']],
+series:[['The sum of a geometric series.','Sum = first term / (1 − r), provided |r| < 1.','Write out the first term (at n = 1) → read off r → check |r| < 1 → apply the formula.'],
+ ['The sum of a telescoping series.','After splitting with partial fractions, adjacent terms cancel each other.','Split into 1/n − 1/(n+1) → write out sₙ → take the limit.'],
+ ['Turning a repeating decimal into a fraction.','A repeating decimal can be written as a geometric series.','Write it as 27/100 + 27/100² + … → read off a and r → apply the formula.'],
+ ['Deciding whether a series converges or diverges.','Test for Divergence: if the terms do not go to 0 ⇒ divergence.','First find the limit of the terms; if it is not 0 you are done.']],
+alt:[['Whether an alternating series converges.','Alternating Series Test: bₙ decreases and goes to 0.','Check the two conditions.'],
+ ['How many terms are needed to make the error < 0.001.','For an alternating series the error ≤ the next term bₙ₊₁.','Solve bₙ₊₁ < 0.001 → test factorials one by one → get the number of terms.']],
+power:[['Writing it as a power series and finding the radius of convergence.','The template 1/(1 − □) = Σ□ⁿ, with convergence condition |□| < 1.','Rewrite the function as x · 1/(1 − (−4x²)) → expand → multiply by x → read R from |4x²| < 1.'],
+ ['The power series of 1/(1 − x)².','It is exactly the derivative of 1/(1 − x), and a power series can be differentiated term by term.','Differentiate Σxⁿ term by term.'],
+ ['The power series of ln(1 − x).','The derivative of ln(1 − x) is −1/(1 − x), and a power series can be integrated term by term.','Integrate −Σxⁿ term by term → substitute x = 0 to fix the constant C.'],
+ ['The radius of convergence.','Ratio Test: lim |aₙ₊₁ / aₙ| < 1.','Compute the limit of the ratio → solve for the range of |x|.']],
+taylor:[['The Taylor series of ln x at a = 1.','The coefficients are cₙ = f⁽ⁿ⁾(1) / n!.','Take a few derivatives to spot the pattern → substitute x = 1 → simplify the coefficients.'],
+ ['f⁽¹⁰⁾(0).','f⁽ⁿ⁾(0) = n! · cₙ; cₙ can be read straight off a known series, without actually differentiating 10 times.','Write out the series for x²eˣ → find the coefficient of the x¹⁰ term → multiply by 10!.'],
+ ['A 0/0 form limit.','The series for sin x, which after expanding lets you cancel x³.','Replace sin x with its series → simplify the numerator → divide by x³ → take the limit.'],
+ ['The sum of a series.','The Maclaurin table: Σ xⁿ/n! = eˣ.','Match the table and see which x was substituted.'],
+ ['An integral that has no elementary antiderivative.','The series for e<sup>−x²</sup> (take eˣ and replace x with −x²); the series can be integrated term by term.','Write out the series → integrate term by term → substitute the limits.']],
+tpoly:[['The approximate value and error of √4.1.','Choose a = 4 (close to 4.1, and √4 is easy); you need the values of f, f′, f″ at 4; use Taylor’s Inequality for the error, with M the maximum of |f‴| on [4, 4.1].','Compute the three derivative values → write T₂ and substitute 4.1 → find the maximum M of f‴ → substitute into the error formula.'],
+ ['The approximate value and error bound of e<sup>0.1</sup>.','a = 0; M is the maximum of |f‴| = eˣ on [0, 0.1], and you can just take a convenient upper bound.','Write T₂ → use e<sup>0.1</sup> < 1.2 as M → substitute into Taylor’s Inequality.'],
+ ['The approximation and error of sin 0.2.','The series for sin at 0.2 is alternating and decreasing, so the error ≤ the next term.','Use x − x³/6 for the approximation → the next term x⁵/120 is the error bound.']]
+};
+/* ================= You might ask ================= */
+const QA={
+vec:[['What is the difference between a vector and a point?','A point is a location; a vector is a "way of moving." ⟨3,4,0⟩ is the same vector no matter where it starts, so a vector can be shifted around but a point cannot.'],['Why do we use the Pythagorean theorem twice for the length?','First find the hypotenuse from (x, y) to the origin on the ground, then combine that hypotenuse with the height z into a new right triangle.']],
+dot:[['Why is the dot product a number, not a vector?','It measures "how aligned two directions are," which is just a size, with no direction.'],['When do I use the component formula versus the cosθ formula?','To get the value of the dot product, multiply components and add them up (fast); to find the angle or test perpendicularity, use the cosθ one.']],
+proj:[['Why can comp be negative?','When the angle between b and a is more than 90°, the shadow falls in the opposite direction of a.'],['What is proj good for?','Decomposing forces, finding distances, and finding "the part of b perpendicular to a."']],
+cross:[['Why does the cross product exist only in three dimensions?','In the plane there is no direction "perpendicular to both plane vectors" at once; you need the third dimension.'],['What does a cross product of 0 tell you?','The two vectors are parallel (or one of them is 0), so they enclose no area.']],
+line:[['Why is the answer for the same line not unique?','The start point can be any point on the line, and the direction can be multiplied by any nonzero factor; drawn out, they all give the same line.'],['What if a denominator in the symmetric form is 0?','That means the coordinate does not change; write it on its own as x = x₀ and leave the rest as usual.']],
+plane:[['Why does one normal vector determine a plane?','All the directions through one point and perpendicular to n sweep out exactly one plane, just as a single toothpick corresponds to one tabletop perpendicular to it.'],['How do I tell whether two planes are parallel?','Their normal vectors are proportional. If the whole equations are proportional too, it is the same plane.']],
+dist:[['Why does the formula need absolute value?','The point may be on the other side of the normal vector, giving a negative projection, but a distance must be positive.'],['How do I find the distance between two skew lines?','Use the cross product of the two directions as n, and project the vector connecting the two lines onto n (check whether your instructor requires this).']],
+quad:[['What is the fastest order to identify it?','First look for a first-power variable (yes → paraboloid); if none, look at whether the right side is 1 or 0, then count the minus signs.'],['How do I spot the axis of symmetry?','For a paraboloid, look at the first-power variable; for a hyperboloid or cone, look at the variable whose sign differs from the other two.']],
+vfun:[['Does t have to be time?','Not necessarily, it is just a parameter, but thinking of it as time is the most intuitive.'],['Is the parametrization of a curve unique?','No; walking the same path at a different speed also works; an exam accepts any correct form.']],
+deriv:[['What does the length of r′(t) represent?','The speed, that is, how fast you are moving.'],['If I already have r′, why do I need the unit tangent vector T?','Use T when you care only about direction; curvature and the normal vector N are both built on T.']],
+arc:[['Does arc length depend on how I choose the parameter?','No. The same piece of curve has the same length no matter how it is parametrized.'],['What if the expression under the root will not become a perfect square?','First check whether you differentiated correctly; exam problems are almost always designed to give a perfect square.']],
+curv:[['Why not just use |T′(t)|?','T′(t) is the derivative with respect to time, so it is affected by how fast you move; dividing by |r′| leaves only "how much it bends."'],['Can a plane curve use the cross product formula?','Yes, just add z = 0, but the formula for y = f(x) is faster.']],
+motion:[['What does a negative a<sub>T</sub> mean?','It is slowing down.'],['How do I find the moment of minimum speed?','Minimize |v|² to avoid the square root; the answer is the same.']],
+mvf:[['Can level curves cross?','No. A single point has only one height.'],['How do I read steepness from a contour map?','For a fixed height difference between adjacent level curves, the closer together they are, the steeper it is.']],
+partial:[['Are f<sub>xy</sub> and f<sub>yx</sub> always equal?','They are equal when the second partials are continuous (Clairaut’s theorem), and the functions on exams all satisfy this.'],['Remind me of the geometric meaning of a partial derivative?','Slice the surface with a vertical plane to get a curve; the partial derivative is the slope of the tangent line to that curve.']],
+tplane:[['When is the linearization accurate?','The closer you are to the base point the more accurate it is; farther away the error grows.'],['Why pick an "easy" base point?','You need to compute f, f<sub>x</sub>, f<sub>y</sub> exactly at the base point, or the approximation is meaningless.']],
+chain:[['How do I make sure I do not miss a term?','Draw a tree diagram; the number of paths from z to the target variable is the number of terms in the answer.'],['What if the problem gives a table?','First decide which point’s values you need, then look each one up in the table and substitute.']],
+grad:[['What is the relationship between the gradient and the directional derivative?','Directional derivative = gradient · unit direction. The gradient packs the information for all directions into one object.'],['Why is the gradient perpendicular to level curves?','Walking along a level curve, f does not change, so the directional derivative is 0; a dot product of 0 means perpendicular.']],
+crit:[['Is a critical point always an extremum?','Not necessarily; it can also be a saddle point.'],['What do I do if D = 0?','This test fails, and you need another method; exams generally will not make you dig into this.']],
+abs:[['Why not use the D test here?','You only need to compare values; whether a given point is a local extremum does not matter.'],['What if an interior critical point lies outside the region?','Throw it out; it is not a candidate.']],
+lagr:[['Does the value of λ matter?','Usually not; it is just the proportionality factor that helps you eliminate variables.'],['Can Lagrange tell the maximum from the minimum directly?','No; you have to substitute all candidate points into f and compare.']],
+seq:[['Is a sequence limit the same as a function limit?','When the function limit exists, the sequence limit matches it; the reverse is not always true.'],['Does bounded always mean convergent?','No, for example (−1)ⁿ. Only monotonic and bounded guarantees convergence.']],
+series:[['If the terms go to 0, why can it still diverge?','The terms shrink too slowly, so the sum is still infinite, for example Σ1/n.'],['What is a in the geometric series formula?','The first term. Check which n the sum starts at and plug it in.']],
+alt:[['Can I still use the error estimate if "decreasing" does not hold?','Not directly.'],['What does the error estimate give?','An upper bound: the true error is guaranteed not to exceed it.']],
+power:[['1/(1 + x²) has no problem anywhere, so why is R only 1?','In the complex numbers the power series hits ±i and stops, so R = 1. On exams you only need to compute R, not explain this.'],['Does it converge at the endpoints x = ±R?','You have to substitute each one and check separately (see whether your instructor requires this).']],
+taylor:[['Does a Taylor series always equal the original function?','For the common functions in this course, they are equal within the interval of convergence.'],['Should I use the definition or rework the table?','If you can rework the table, do it; it is faster and less error-prone; only differentiate when the problem explicitly says "use the definition."']],
+tpoly:[['How do I choose between the two error methods?','If after substituting it is alternating and decreasing → use the alternating estimate; otherwise use Taylor’s Inequality.'],['How do I choose M?','Take the maximum of |f⁽ⁿ⁺¹⁾| between a and x; you may also take a larger, more convenient number.']]
+};
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+const panel=document.getElementById('panel'), stage=document.getElementById('stage');
+const CW=270, RH=180, PADX=40, PADY=120, NUM='①②③';
+const drawn=e=>!e[3] && byId[e[0]].p===byId[e[1]].p;
+const views={}, panelCache={};
+let cur=-1, curNode=null;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function renderMath(el){ if(window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false}); }
+function chip(id){const n=byId[id];return `<span class="chip" style="--c:${CH[n.ch]}" onclick="show('${id}')">${NUM[n.p-1]} ${n.t} <small>${n.s}</small></span>`;}
+function setTabs(){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',+b.dataset.p===cur));}
+
+/* ---------- Views: each part is built once, then just shown / hidden ---------- */
+function overviewHTML(){
+  return `<div class="ov-wrap">
+   <div class="ov-intro"><b>Math 126 = three big blocks.</b> Click ①②③ above to enter each block's knowledge tree; or click any topic below to start learning. Every topic has: a plain-words explanation, step-by-step derivation, worked examples, problem-type approaches, and common mistakes.<span class="sec">(Shortcuts: Esc closes the lesson, ← → previous / next)</span></div>
+   <div class="ov-cols">${[1,2,3].map(p=>`<div class="ov-col" style="--c:${PART[p].c}">
+     <div class="ov-h" onclick="openPart(${p})"><span class="num">${NUM[p-1]}</span><div><div class="ov-name">${PART[p].name}</div><div class="sec">${PART[p].chs}</div></div></div>
+     <p class="ov-p">${PART[p].intro}</p>
+     ${N.filter(n=>n.p===p).map((n,i)=>`<div class="ov-item" onclick="show('${n.id}')"><span><b>${i+1}.</b> ${n.t}</span><span class="sec">${n.s} <span class="star">${'★'.repeat(n.star)}</span></span></div>`).join('')}
+     <button class="path-btn" onclick="openPart(${p})"><b>See the knowledge tree for ${NUM[p-1]} →</b></button></div>`).join('')}</div>
+   <h2>Bridges between the parts</h2>
+   <table class="bridge">${BRIDGE.map(b=>`<tr><td>${chip(b[0])}</td><td class="arr">→</td><td>${chip(b[1])}</td><td>${b[2]}</td></tr>`).join('')}</table>
+   <h2>See this → do this first</h2>
+   <div class="ov-cols">${[1,2,3].map(p=>`<div class="ov-col" style="--c:${PART[p].c}"><div class="ov-name" style="color:${PART[p].c}">${NUM[p-1]} ${PART[p].name}</div><table>${QUICK[p].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>`).join('')}</div>
+   <p class="sec" style="margin-top:20px">Exam: Sat 12/12/2026, 5:00–7:50 pm · TI-30X IIS only · Ch15 multiple integrals not tested (moved to Math 224) · Sources: <a href="https://sites.math.washington.edu/~m126/" target="_blank">Course Outline</a>, <a href="https://sites.math.washington.edu/~m126/finals/final.php" target="_blank">Final Exam Archive</a>. Problem types follow your instructor's homework and review materials.</p>
+  </div>`;
+}
+
+function buildView(p){
+  const root=document.createElement('div'); root.className='view off'; stage.appendChild(root);
+  const v={p,root,paths:[],labels:[],Z:1,w:0,h:0};
+  if(p===0){ root.innerHTML=overviewHTML(); renderMath(root); return v; }
+  /* Can't measure sizes while hidden: first lay it out off-screen "invisibly," draw the lines, then hide it */
+  root.classList.remove('off'); root.style.cssText='position:absolute;left:0;top:0;visibility:hidden';
+  const sizer=document.createElement('div'); sizer.className='sizer';
+  const cv=document.createElement('div'); cv.className='canvas';
+  sizer.appendChild(cv); root.appendChild(sizer);
+  cv.innerHTML=`<svg class="edges"><defs>
+    <marker id="arr${p}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b9b6ad"/></marker>
+    <marker id="arrH${p}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1342f"/></marker></defs></svg>
+    <div class="ptitle" style="--c:${PART[p].c}"><span class="num">${NUM[p-1]}</span><div><div class="ov-name">${PART[p].name}</div><div class="sec">${PART[p].chs} · learn from the top down; each arrow says "how it follows"</div></div></div>
+    ${N.filter(n=>n.p===p).map(n=>`<div class="node" id="n-${n.id}" data-id="${n.id}" style="left:${PADX+n.c*CW}px;top:${PADY+n.r*RH}px;--c:${CH[n.ch]}"><div class="t">${n.t}<span class="star">${'★'.repeat(n.star)}</span></div><div class="s">${n.s}</div><div class="f">${n.f}</div></div>`).join('')}`;
+  cv.addEventListener('click',ev=>{const nd=ev.target.closest('.node'); if(nd) show(nd.dataset.id);});
+  Object.assign(v,{sizer,cv,svg:cv.querySelector('svg')});
+  renderMath(cv); draw(v);
+  root.style.cssText=''; root.classList.add('off');
+  return v;
+}
+const getView=p=>views[p]||(views[p]=buildView(p));
+
+function draw(v){
+  const p=v.p, cv=v.cv, svg=v.svg;
+  svg.querySelectorAll('path.e').forEach(x=>x.remove()); v.labels.forEach(x=>x.remove()); v.paths=[]; v.labels=[];
+  const B={}; cv.querySelectorAll('.node').forEach(el=>B[el.dataset.id]={x:el.offsetLeft,y:el.offsetTop,w:el.offsetWidth,h:el.offsetHeight});
+  let maxX=0,maxY=0; Object.values(B).forEach(b=>{maxX=Math.max(maxX,b.x+b.w);maxY=Math.max(maxY,b.y+b.h);});
+  v.w=maxX+PADX; v.h=maxY+60; cv.style.width=v.w+'px'; cv.style.height=v.h+'px';
+  svg.setAttribute('width',v.w); svg.setAttribute('height',v.h);
+  const DE=E.filter(e=>drawn(e)&&byId[e[0]].p===p);
+  const kind=(a,b)=>Math.abs(B[a].y-B[b].y)<30?'side':(B[b].y>B[a].y?'down':'up');
+  const outP={},inP={};
+  DE.forEach((e,i)=>{const k=kind(e[0],e[1]); if(k==='side')return; const ko=k==='down'?'b':'t', ki=k==='down'?'t':'b';
+    (outP[e[0]+ko]=outP[e[0]+ko]||[]).push(i); (inP[e[1]+ki]=inP[e[1]+ki]||[]).push(i);});
+  const port=(list,i,key)=>{const arr=list.slice().sort((a,b)=>B[DE[a][key]].x-B[DE[b][key]].x);return (arr.indexOf(i)+1)/(arr.length+1);};
+  const frag=document.createDocumentFragment();
+  DE.forEach((e,i)=>{
+    const A=B[e[0]],Bb=B[e[1]],k=kind(e[0],e[1]); let x1,y1,x2,y2,d;
+    if(k==='side'){ if(Bb.x>A.x){x1=A.x+A.w;x2=Bb.x;}else{x1=A.x;x2=Bb.x+Bb.w;} y1=y2=A.y+A.h/2; d=`M${x1},${y1} L${x2},${y2}`; }
+    else{ const ko=k==='down'?'b':'t', ki=k==='down'?'t':'b';
+      x1=A.x+A.w*port(outP[e[0]+ko],i,1); x2=Bb.x+Bb.w*port(inP[e[1]+ki],i,0);
+      if(k==='down'){y1=A.y+A.h;y2=Bb.y;}else{y1=A.y;y2=Bb.y+Bb.h;}
+      const my=(y1+y2)/2; d=`M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`; }
+    const pa=document.createElementNS('http://www.w3.org/2000/svg','path');
+    pa.setAttribute('d',d); pa.setAttribute('class','e'); pa.setAttribute('marker-end',`url(#arr${p})`);
+    pa.dataset.a=e[0]; pa.dataset.b=e[1]; svg.appendChild(pa); v.paths.push(pa);
+    const lb=document.createElement('div'); lb.className='elab'; lb.innerHTML=e[2];
+    lb.style.left=((x1+x2)/2)+'px'; lb.style.top=(k==='side'?A.y-16:(y1+y2)/2)+'px';
+    frag.appendChild(lb); v.labels.push(lb);
+  });
+  cv.appendChild(frag);
+}
+
+/* ---------- Zoom: only move the transform (uses the GPU); the outer sizer holds open the scroll area ---------- */
+let _pw=0; function PW(){ if(!_pw) _pw=panel.getBoundingClientRect().width; return _pw; }
+function coverW(){return panel.classList.contains('closed')?0:PW();}
+function applyZ(v){ v.cv.style.transform=`scale(${v.Z})`; v.sizer.style.width=Math.ceil(v.w*v.Z)+'px'; v.sizer.style.height=Math.ceil(v.h*v.Z)+'px'; }
+function fit(){ const v=views[cur]; if(!v||!cur) return; v.Z=Math.min(1.3,Math.max(.55,(stage.clientWidth-coverW()-24)/v.w)); applyZ(v); }
+function zoom(dz){ const v=views[cur]; if(!v||!cur) return; v.Z=Math.min(1.6,Math.max(.4,v.Z+dz)); applyZ(v); }
+
+function activate(p){
+  if(cur===p) return;
+  cur=p; setTabs();
+  Object.values(views).forEach(v=>{v.root.classList.add('off');v.root.classList.remove('in');});
+  const v=getView(p); v.root.classList.remove('off');
+  requestAnimationFrame(()=>v.root.classList.add('in'));
+  fit(); stage.scrollTo(0,0);
+}
+
+/* ---------- Highlight ---------- */
+function clearHL(){
+  const v=views[cur]; if(!v||!cur) return;
+  v.cv.classList.remove('focus');
+  v.cv.querySelectorAll('.node.active,.node.lit').forEach(n=>n.classList.remove('active','lit'));
+  v.paths.forEach((pa,i)=>{if(pa.classList.contains('hl')){pa.classList.remove('hl');pa.setAttribute('marker-end',`url(#arr${cur})`);v.labels[i].classList.remove('hl');}});
+  panel.querySelectorAll('.path-btn.on').forEach(b=>b.classList.remove('on'));
+}
+function hlEdges(test){
+  const v=views[cur], keep=new Set();
+  v.paths.forEach((pa,i)=>{ if(test(pa.dataset.a,pa.dataset.b)){ pa.classList.add('hl'); pa.setAttribute('marker-end',`url(#arrH${cur})`); v.labels[i].classList.add('hl'); keep.add(pa.dataset.a); keep.add(pa.dataset.b);} });
+  keep.forEach(id=>{const el=document.getElementById('n-'+id); el&&el.classList.add('lit');});
+  v.cv.classList.add('focus');
+  return keep;
+}
+
+/* ---------- Lesson panel: content is rendered once, then cached ---------- */
+function nodeHTML(id){
+  const n=byId[id], l=L[id]||{};
+  const ins=E.filter(e=>e[1]===id), outs=E.filter(e=>e[0]===id);
+  const tagX=e=>byId[e[0]].p!==byId[e[1]].p?' <span class="xp">cross-part</span>':'';
+  const idx=N.findIndex(x=>x.id===id), prev=N[idx-1], next=N[idx+1];
+  return `<button class="close" onclick="closeP()">✕ Close (Esc)</button><button class="close" onclick="panel.classList.toggle('wide')">⇔ Widen</button><button class="back" onclick="partHome(${n.p})">← ${NUM[n.p-1]} ${PART[n.p].name}</button>
+   <h2 style="color:${CH[n.ch]}">${n.t}</h2><div class="sec">${NUM[n.p-1]} ${PART[n.p].name} · ${n.s} · how often tested ${'★'.repeat(n.star)}</div>
+   <h3>① What it's about</h3><p>${n.what}</p>
+   <h3>② Why it matters</h3><p>${n.use}</p>
+   <h3>③ In plain words</h3><div class="box plain">${l.plain||''}</div>
+   ${FIG[id]?`<h3>③+ Try it yourself</h3>${figHTML(id)}`:''}
+   <h3>④ Where it comes from</h3>
+   ${ins.length?`<div>${ins.map(e=>chip(e[0])+' <span class="sec">→ '+e[2]+'</span>'+tagX(e)).join('<br>')}</div>`:'<p class="sec">A starting topic; it doesn\'t depend on anything earlier.</p>'}
+   <div class="box derive">${n.derive}</div>
+   ${l.steps?`<p><b>Step by step:</b></p><ol class="steps">${l.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}
+   <h3>⑤ Intuition / how to remember</h3><div class="box intu">${n.intu}</div>
+   <h3>⑥ Formulas</h3><div class="box f">${n.F}</div>
+   ${l.ex?`<h3>⑦ Worked examples</h3>${l.ex.map((e,i)=>{const pl=(PLAN[id]||[])[i];return `<div class="ex" style="--c:${CH[n.ch]}"><div class="q"><b>Example ${i+1}</b>　${e.q}</div>${pl?`<div class="plan"><span class="pg">Goal</span><div>${pl[0]}</div><span class="pn2">What we need</span><div>${pl[1]}</div><span class="ph">Plan</span><div>${pl[2]}</div></div><div class="stp">Work it out</div>`:''}<ol>${e.s.map(s=>`<li>${s}</li>`).join('')}</ol><div class="a"><b>Answer</b>　${e.a}</div></div>`;}).join('')}`:''}
+   <h3>⑧ Problem types → approach</h3>
+   ${l.how?`<table class="how"><tr><th>When you see this</th><th>Do this</th></tr>${l.how.map(h=>`<tr><td>${h[0]}</td><td>${h[1]}</td></tr>`).join('')}</table>`:''}
+   <p class="sec">Could also be tested: ${n.types.join('; ')}</p>
+   ${QA[id]?`<h3>⑧+ You might ask</h3>${QA[id].map(q=>`<details class="qa"><summary>${q[0]}</summary><div>${q[1]}</div></details>`).join('')}`:''}
+   <h3>⑨ Common mistakes</h3><div class="box trap">${n.trap}</div>
+   ${outs.length?`<h3>⑩ Leads to</h3><div>${outs.map(e=>chip(e[1])+' <span class="sec">← '+e[2]+'</span>'+tagX(e)).join('<br>')}</div>`:''}
+   <h3>Learn in order</h3><div class="pn">${prev?`<button class="pn-b" onclick="show('${prev.id}')">← Previous: ${prev.t}</button>`:'<span></span>'}${next?`<button class="pn-b" onclick="show('${next.id}')">Next: ${next.t} →</button>`:'<span class="sec">This is the last one — you\'re done!</span>'}</div>`;
+}
+function partHTML(p){
+  const first=N.find(n=>n.p===p);
+  return `<button class="close" onclick="closeP()">✕ Close (Esc)</button><button class="back" onclick="overview()">← Overview of the three parts</button>
+   <h2 style="color:${PART[p].c}">${NUM[p-1]} ${PART[p].name}</h2><div class="sec">${PART[p].chs}</div>
+   <p>${PART[p].intro}</p>
+   <button class="path-btn" onclick="show('${first.id}')"><b>▶ Start this part from the beginning</b>: ${first.t}</button>
+   <p class="sec">Click any topic on the left for the full explanation. Each page has a "Next" at the bottom.</p>
+   <h3>Main threads (click one to highlight)</h3>
+   ${PATHS[p].map((q,i)=>`<button class="path-btn" data-i="${i}" onclick="showPath(${i})"><b>${q.n}</b>: ${q.d}</button>`).join('')}
+   <h3>See this → do this first</h3>
+   <table>${QUICK[p].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+   <h3>Bridges to the other parts</h3>
+   ${BRIDGE.filter(b=>byId[b[0]].p===p||byId[b[1]].p===p).map(b=>`<p>${chip(b[0])} → ${chip(b[1])}<br><span class="sec">${b[2]}</span></p>`).join('')}`;
+}
+/* The cache holds ready-made DOM nodes: on switch we swap them straight in, no re-parsing HTML / re-rendering formulas */
+function cached(key,make){
+  if(!panelCache[key]){ const t=document.createElement('div'); t.className='pin'; t.innerHTML=make(); renderMath(t); panelCache[key]=t; }
+  return panelCache[key];
+}
+function setPanel(key,make){
+  const wasClosed=panel.classList.contains('closed');
+  const el=cached(key,make);
+  panel.replaceChildren(el); panel.scrollTop=0;
+  requestAnimationFrame(()=>figsIn(el));
+  if(!RM) el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.2,.8,.2,1)'});
+  if(wasClosed){ panel.classList.remove('closed'); fit(); }
+}
+
+/* ---------- Public actions ---------- */
+function overview(){ curNode=null; activate(0); panel.classList.add('closed'); }
+function openPart(p,keepPanel){ activate(p); if(!keepPanel) partHome(p); }
+function partHome(p){ p=p||cur||1; if(cur!==p) activate(p); curNode=null; clearHL(); setPanel('p'+p,()=>partHTML(p)); }
+function closeP(){ panel.classList.add('closed'); curNode=null; clearHL(); fit(); }
+function show(id){
+  const n=byId[id]; if(cur!==n.p) activate(n.p);
+  curNode=id;
+  /* Read sizes first (separate reads from writes to avoid forced reflow) */
+  const el=document.getElementById('n-'+id), v=views[cur];
+  const sx=el.offsetLeft*v.Z, sy=el.offsetTop*v.Z, ew=el.offsetWidth*v.Z, eh=el.offsetHeight*v.Z;
+  const vw=stage.clientWidth-PW(), vh=stage.clientHeight;
+  let L0=stage.scrollLeft, T0=stage.scrollTop, nl=L0, nt=T0;
+  /* Then write */
+  clearHL(); hlEdges((a,b)=>a===id||b===id); el.classList.add('active','lit');
+  setPanel('n'+id,()=>nodeHTML(id));
+  /* When hidden behind the lesson panel, smoothly scroll into view */
+  if(sx<L0+10||sx+ew>L0+vw-10) nl=Math.max(0,sx-(vw-ew)/2);
+  if(sy<T0+10||sy+eh>T0+vh-10) nt=Math.max(0,sy-(vh-eh)/2);
+  if(nl!==L0||nt!==T0) stage.scrollTo({left:nl,top:nt,behavior:'smooth'});
+}
+function showPath(i){
+  clearHL(); const set=new Set(PATHS[cur][i].e.map(e=>e.join('>')));
+  hlEdges((a,b)=>set.has(a+'>'+b));
+  const b=panel.querySelector(`.path-btn[data-i="${i}"]`); b&&b.classList.add('on');
+}
+
+/* Keyboard */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeP();
+  if(curNode&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
+    const i=N.findIndex(x=>x.id===curNode)+(e.key==='ArrowRight'?1:-1); if(N[i]){e.preventDefault();show(N[i].id);}
+  }
+});
+/* Window changes: batch into one frame before re-laying out */
+let rz; window.addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{_pw=0;fit();figsIn(panel);});});
+document.addEventListener('click',e=>{ if(e.target.closest('.close')&&e.target.textContent.includes('Widen')){ _pw=0; requestAnimationFrame(()=>figsIn(panel)); } });
+
+/* While idle, pre-render the rest of the parts and lesson pages so the first click isn't laggy */
+function idle(fn){(window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),60)))(fn);}
+function prewarm(){
+  const jobs=[()=>getView(1),()=>getView(2),()=>getView(3),()=>getView(0),
+    ...[1,2,3].map(p=>()=>cached('p'+p,()=>partHTML(p))),
+    ...N.map(n=>()=>cached('n'+n.id,()=>nodeHTML(n.id)))];
+  const step=dl=>{ while(jobs.length&&dl.timeRemaining()>4) jobs.shift()(); if(jobs.length) idle(step); };
+  idle(step);
+}
+
+document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');
+window.addEventListener('load',()=>{
+  const start=()=>{
+    const h=location.hash.slice(1);
+    if(byId[h]) show(h); else if(['1','2','3'].includes(h)) openPart(+h); else overview();
+    prewarm();
+  };
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
+});
+</script>
+</body>
+</html>

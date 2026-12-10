@@ -176,6 +176,8 @@
   details.qa div{padding:7px 12px 9px}
   @media (prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}}
   @media (max-width:1000px){.ov-cols{grid-template-columns:1fr} aside,aside.wide{width:100vw}}
+  .tools a.lang{font-size:14px;font-weight:600;color:#2563eb;text-decoration:none;border:1px solid #d6d3ca;border-radius:8px;padding:3px 12px;background:#fff}
+  .tools a.lang:hover{background:#f0eee7}
 </style>
 </head>
 <body>
@@ -188,6 +190,7 @@
     <button class="tab" data-p="3" style="--c:var(--p3)" onclick="openPart(3)">③ 级数</button>
   </nav>
   <div class="tools">
+    <a class="lang" href="./en/">English</a>
     <span class="sec">★ = 常考</span>
     <button onclick="zoom(-.1)">缩小</button><button onclick="zoom(.1)">放大</button><button onclick="fit()">适合窗口</button>
   </div>
@@ -311,7 +314,7 @@ const N=[
 
 {id:'curv',ch:13,x:680,y:430,t:'曲率 κ',s:'13.3',star:2,f:String.raw`\(\kappa=\frac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^3}\)`,
  what:'曲线弯得有多厉害。',
- use:'判断最弯的点；法向加速度 a_N = κ|v|²。',
+ use:'判断最弯的点；法向加速度 a<sub>N</sub> = κ|v|²。',
  derive:String.raw`定义：单位切向量 T 每走一单位路程转了多少，\(\kappa=|d\mathbf T/ds|\)。<br>链式法则：\(\frac{d\mathbf T}{dt}=\frac{d\mathbf T}{ds}\cdot\frac{ds}{dt}\)，所以 \(\kappa=\frac{|\mathbf T'|}{|\mathbf r'|}\)。再化简就得到<b>叉积</b>公式。`,
  intu:'直线 κ = 0；半径为 R 的圆 κ = 1/R。越弯 κ 越大。',
  F:String.raw`$$\kappa=\left|\frac{d\mathbf T}{ds}\right|=\frac{|\mathbf T'(t)|}{|\mathbf r'(t)|}=\frac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^3}$$ $$y=f(x):\quad \kappa=\frac{|f''(x)|}{\big(1+f'(x)^2\big)^{3/2}}$$`,
@@ -322,7 +325,7 @@ const N=[
  what:'粒子的速度、速率、加速度。',
  use:'抛体运动、轨道问题。',
  derive:'正着：位置求导一次是速度，两次是加速度。反着：加速度积分两次，每次用初始条件定常数。',
- intu:'a_T 让你变快变慢（踩油门），a_N 让你转弯（打方向盘）。',
+ intu:'a<sub>T</sub> 让你变快变慢（踩油门），a<sub>N</sub> 让你转弯（打方向盘）。',
  F:String.raw`$$\mathbf v=\mathbf r',\quad \text{speed}=|\mathbf v|,\quad \mathbf a=\mathbf r''$$ $$a_T=\frac{\mathbf r'\cdot\mathbf r''}{|\mathbf r'|},\qquad a_N=\frac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|}=\kappa|\mathbf v|^2$$`,
  types:['由 a(t)、初速度、初位置求 r(t)','抛体：最高点（竖直速度 = 0）、落地时间、射程、落地速度','速度最大/最小的时刻','切向和法向加速度'],
  trap:'g 的单位：9.8 m/s² 还是 32 ft/s²；初始高度别漏。'},
@@ -339,16 +342,16 @@ const N=[
 {id:'partial',ch:14,x:300,y:710,t:'偏导数',s:'14.3',star:2,f:String.raw`\(f_x=\frac{\partial f}{\partial x}\)`,
  what:'只让一个变量动，函数变得多快。',
  use:'切平面、梯度、链式法则、找极值，全靠它。',
- derive:'把 y 固定成常数 b，f(x,b) 就变成一元函数，正常求导。几何上：用平面 y=b 切曲面，得到一条曲线，f_x 是它的切线斜率。',
- intu:'只往东走，坡有多陡（f_x）；只往北走，坡有多陡（f_y）。',
+ derive:'把 y 固定成常数 b，f(x,b) 就变成一元函数，正常求导。几何上：用平面 y=b 切曲面，得到一条曲线，f<sub>x</sub> 是它的切线斜率。',
+ intu:'只往东走，坡有多陡（f<sub>x</sub>）；只往北走，坡有多陡（f<sub>y</sub>）。',
  F:String.raw`$$f_x(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}{h}$$ $$f_{xy}=f_{yx}\ \ (\text{Clairaut}),\qquad F(x,y,z)=0\Rightarrow\frac{\partial z}{\partial x}=-\frac{F_x}{F_z}$$`,
- types:['计算一阶、二阶偏导','从等高线图判断 f_x、f_y 的正负','隐函数求 ∂z/∂x','验证函数满足某个方程'],
- trap:'对 x 求偏导时，含 y 的东西都当常数，包括 e^y、sin y。'},
+ types:['计算一阶、二阶偏导','从等高线图判断 f<sub>x</sub>、f<sub>y</sub> 的正负','隐函数求 ∂z/∂x','验证函数满足某个方程'],
+ trap:'对 x 求偏导时，含 y 的东西都当常数，包括 e<sup>y</sup>、sin y。'},
 
 {id:'tplane',ch:14,x:40,y:840,t:'切平面 & 线性化',s:'14.4',star:3,f:String.raw`\(L=f+f_x\Delta x+f_y\Delta y\)`,
  what:'在一点附近，用一张平面代替弯曲的曲面。',
  use:'近似计算、估计误差。它就是二元版的“一阶 Taylor”。',
- derive:String.raw`x 方向的切线斜率是 f_x，y 方向的是 f_y，两条切线都在切平面里 → 平面方程（12.5）就是 \(z-z_0=f_x(x-x_0)+f_y(y-y_0)\)。<br>另一条路：把曲面写成 F=f(x,y)−z=0，法向量就是 ∇F（14.6）。`,
+ derive:String.raw`x 方向的切线斜率是 f<sub>x</sub>，y 方向的是 f<sub>y</sub>，两条切线都在切平面里 → 平面方程（12.5）就是 \(z-z_0=f_x(x-x_0)+f_y(y-y_0)\)。<br>另一条路：把曲面写成 F=f(x,y)−z=0，法向量就是 ∇F（14.6）。`,
  intu:'一元的“切线近似”升级成“切平面近似”。放大到足够近，任何光滑曲面都像平面。',
  F:String.raw`$$z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)=L(x,y)$$ $$dz=f_x\,dx+f_y\,dy$$ $$F(x,y,z)=k:\ \ F_x(x-x_0)+F_y(y-y_0)+F_z(z-z_0)=0$$`,
  types:['曲面某点的切平面','用 L(x,y) 近似数值（如 √(3.02²+3.97²)）','用 dz 估计变化量或误差','切平面在哪点水平 / 平行于某平面'],
@@ -366,7 +369,7 @@ const N=[
 {id:'grad',ch:14,x:420,y:840,t:'梯度 & 方向导数',s:'14.6',star:3,f:String.raw`\(D_{\mathbf u}f=\nabla f\cdot\mathbf u\)`,
  what:'任意方向上 f 变得多快；哪个方向最陡。',
  use:'最快上升方向、等高面的切平面、拉格朗日乘数的核心。',
- derive:String.raw`沿单位方向 u 走：\(g(t)=f(a+tu_1,\,b+tu_2)\)。用<b>链式法则</b>：\(g'(0)=f_xu_1+f_yu_2=\nabla f\cdot\mathbf u\)。<br>再用<b>点积</b>：\(=|\nabla f|\cos\theta\) → θ=0 时最大，最大值是 |∇f|。<br>沿等高线走 f 不变 → D_u f=0 → ∇f 垂直等高线。`,
+ derive:String.raw`沿单位方向 u 走：\(g(t)=f(a+tu_1,\,b+tu_2)\)。用<b>链式法则</b>：\(g'(0)=f_xu_1+f_yu_2=\nabla f\cdot\mathbf u\)。<br>再用<b>点积</b>：\(=|\nabla f|\cos\theta\) → θ=0 时最大，最大值是 |∇f|。<br>沿等高线走 f 不变 → D<sub>u</sub> f=0 → ∇f 垂直等高线。`,
  intu:'∇f 是指向“最陡上坡”的箭头，长度是坡度。',
  F:String.raw`$$\nabla f=\langle f_x,f_y,f_z\rangle,\qquad D_{\mathbf u}f=\nabla f\cdot\mathbf u=|\nabla f|\cos\theta$$ $$\max D_{\mathbf u}f=|\nabla f|\ (\text{方向 }\nabla f),\qquad \nabla f\perp\text{等高线}$$`,
  types:['某点沿某方向的方向导数','最快增长方向和最大变化率','哪些方向变化率为 0','等高面 F=k 的切平面和法线（n = ∇F）'],
@@ -377,7 +380,7 @@ const N=[
  use:'优化问题的第一步。',
  derive:String.raw`光滑的山顶/谷底处切平面一定是水平的 → \(f_x=f_y=0\)（也就是 ∇f=0）。<br>再看弯曲方向：用二阶偏导组成 D 来判断。`,
  intu:'D<0：一个方向往上弯，另一个方向往下弯 → 马鞍（12.6 的双曲抛物面）。',
- F:String.raw`$$f_x=0,\ f_y=0,\qquad D=f_{xx}f_{yy}-(f_{xy})^2$$ <table><tr><th>情况</th><th>结论</th></tr><tr><td>D>0, f_xx>0</td><td>局部最小</td></tr><tr><td>D>0, f_xx<0</td><td>局部最大</td></tr><tr><td>D<0</td><td>鞍点</td></tr><tr><td>D=0</td><td>无法判断</td></tr></table>`,
+ F:String.raw`$$f_x=0,\ f_y=0,\qquad D=f_{xx}f_{yy}-(f_{xy})^2$$ <table><tr><th>情况</th><th>结论</th></tr><tr><td>D>0, f<sub>xx</sub>>0</td><td>局部最小</td></tr><tr><td>D>0, f<sub>xx</sub><0</td><td>局部最大</td></tr><tr><td>D<0</td><td>鞍点</td></tr><tr><td>D=0</td><td>无法判断</td></tr></table>`,
  types:['求所有临界点并分类','应用题：无盖盒子体积最大、点到曲面最近距离'],
  trap:'解方程组别丢解：因式分解，不要随手两边除以 x。'},
 
@@ -402,7 +405,7 @@ const N=[
 {id:'seq',ch:11,x:1220,y:580,t:'数列',s:'11.1',star:1,f:String.raw`\(\lim_{n\to\infty}a_n\)`,
  what:'一串无穷多的数，最后会靠近哪里。',
  use:'级数收不收敛，就是“部分和这个数列”收不收敛。',
- derive:'把 a_n 看成函数 f(n)，可以用函数极限的所有方法。',
+ derive:'把 a<sub>n</sub> 看成函数 f(n)，可以用函数极限的所有方法。',
  intu:'一直走下去，最后停在哪。',
  F:String.raw`$$|r|<1\Rightarrow r^n\to0,\qquad \lim\frac{\ln n}{n}=0,\qquad \Big(1+\frac1n\Big)^n\to e$$`,
  types:['判断数列收敛并求极限（L’Hôpital、夹逼）','单调有界 → 收敛'],
@@ -415,16 +418,16 @@ const N=[
  intu:'每次加上前一项的 r 倍。|r|<1 时越加越少，总和有限。',
  F:String.raw`$$\sum_{n=0}^{\infty}ar^n=\frac{a}{1-r}\ \ (|r|<1)$$ $$\lim a_n\neq0\Rightarrow\text{发散（反过来不成立）}$$`,
  types:['几何级数求和','裂项相消求和','循环小数化分数','用发散判别法判断发散'],
- trap:'a 是“第一项”，要看 n 从几开始；a_n→0 不代表收敛（如 Σ1/n）。'},
+ trap:'a 是“第一项”，要看 n 从几开始；a<sub>n</sub>→0 不代表收敛（如 Σ1/n）。'},
 
 {id:'alt',ch:11,x:1000,y:710,t:'交错级数 + 误差',s:'11.5',star:2,f:String.raw`\(|R_n|\le b_{n+1}\)`,
  what:'正负交替的级数什么时候收敛，截断后误差多大。',
  use:'很多 Taylor 级数（sin、cos、ln、arctan）是交错的，用它估误差最快。',
- derive:'部分和一会儿在上、一会儿在下，跳的幅度越来越小，把真实的和夹在中间 → 误差不会超过下一次跳的大小 b_{n+1}。',
+ derive:'部分和一会儿在上、一会儿在下，跳的幅度越来越小，把真实的和夹在中间 → 误差不会超过下一次跳的大小 b<sub>n+1</sub>。',
  intu:'像钟摆越摆越小，停在中间。',
  F:String.raw`$$b_{n+1}\le b_n,\ \ b_n\to0\ \Rightarrow\ \sum(-1)^{n}b_n\ \text{收敛},\qquad |S-s_n|\le b_{n+1}$$`,
  types:['用 AST 判断收敛','要几项才能误差 < 0.001','用交错的 Taylor 级数近似数值并给误差'],
- trap:'b_n 要同时满足“递减”和“趋于 0”。'},
+ trap:'b<sub>n</sub> 要同时满足“递减”和“趋于 0”。'},
 
 {id:'power',ch:11,x:1220,y:840,t:'幂级数 & 收敛半径',s:'11.9',star:3,f:String.raw`\(\frac1{1-x}=\sum x^n\)`,
  what:'把函数写成“无限次多项式” Σcₙ(x−a)ⁿ。',
@@ -447,7 +450,7 @@ const N=[
  <tr><td>\(\ln(1+x)\)</td><td>\(\sum\frac{(-1)^{n-1}x^n}{n}\)</td><td>1</td></tr>
  <tr><td>\(\arctan x\)</td><td>\(\sum\frac{(-1)^nx^{2n+1}}{2n+1}\)</td><td>1</td></tr>
  <tr><td>\((1+x)^k\)</td><td>\(\sum\binom{k}{n}x^n\)（看老师）</td><td>1</td></tr></table>`,
- types:['用定义求 x=a 处的 Taylor 级数（求几阶导找规律）','用已知级数换元/相乘：x²e^{−x}、sin(x²)','由级数反求 f⁽ⁿ⁾(0) = n!·cₙ','用级数求极限：lim (sin x − x)/x³','认出级数的和：Σ(−1)ⁿπ²ⁿ/(2n)! = cos π'],
+ types:['用定义求 x=a 处的 Taylor 级数（求几阶导找规律）','用已知级数换元/相乘：x²e<sup>−x</sup>、sin(x²)','由级数反求 f⁽ⁿ⁾(0) = n!·cₙ','用级数求极限：lim (sin x − x)/x³','认出级数的和：Σ(−1)ⁿπ²ⁿ/(2n)! = cos π'],
  trap:'sin 是奇次方，cos 是偶次方；阶乘和次数要对上。'},
 
 {id:'tpoly',ch:11,x:1000,y:1100,t:'Taylor 多项式 + 误差',s:'11.11',star:3,f:String.raw`\(|R_n|\le\frac{M|x-a|^{n+1}}{(n+1)!}\)`,
@@ -456,7 +459,7 @@ const N=[
  derive:String.raw`\(T_n\) = Taylor 级数截到第 n 次。\(T_1\) 就是切线，正是 14.4 线性化的一元版。<br>误差两条路：级数交错 → 用<b>交错级数估计</b>（下一项）；否则用 <b>Taylor 不等式</b>。`,
  intu:'n 越大，多项式贴着 f 的范围越宽、越准。',
  F:String.raw`$$T_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k$$ $$|R_n(x)|\le\frac{M}{(n+1)!}|x-a|^{n+1},\qquad M\ge|f^{(n+1)}|\ \text{在区间上}$$`,
- types:['写出 T₂、T₃，近似 √4.1、e^{0.1}、sin 0.2','给出误差上界','最少要几次 n 才能误差 < 给定值'],
+ types:['写出 T₂、T₃，近似 √4.1、e<sup>0.1</sup>、sin 0.2','给出误差上界','最少要几次 n 才能误差 < 给定值'],
  trap:'M 要取区间上 |f⁽ⁿ⁺¹⁾| 的最大值；交错时直接用下一项更快。'}
 ];
 
@@ -530,7 +533,7 @@ dist:{plain:String.raw`<p>“点到平面的距离”指的是<b>最短</b>距�
 <p><b>两个平行平面的距离</b>：在一个平面上取一个点，算它到另一个平面的距离。</p>
 <p><b>点到直线</b>：\(\overrightarrow{P_0P}\) 和方向 v 围成平行四边形，面积 ÷ 底 |v| = 高 = 距离。</p>`,
  steps:[String.raw`在平面上取 \(P_0\)，作 \(\mathbf b=\overrightarrow{P_0P_1}\)`,String.raw`距离 = \(|\mathrm{comp}_{\mathbf n}\mathbf b|=\frac{|\mathbf n\cdot\mathbf b|}{|\mathbf n|}\)`,'展开后 P₀ 的坐标正好凑成 d，得到公式'],
- ex:[{q:String.raw`点 \((1,2,3)\) 到平面 \(6x+3y+2z=6\) 的距离。`,s:[String.raw`写成 \(6x+3y+2z-6=0\)，所以 \(d=-6\)`,String.raw`分子：\(|6+6+6-6|=12\)`,String.raw`分母：\(\sqrt{36+9+4}=7\)`],a:String.raw`\(12/7\)`},
+ ex:[{q:String.raw`点 \((1,2,3)\) 到平面 \(6x+3y+2z=6\) 的距离。`,s:[String.raw`写成 \(6x+3y+2z-6=0\)，常数项是 \(-6\)（就是绝对值里要加进去的那个数）`,String.raw`分子：\(|6+6+6-6|=12\)`,String.raw`分母：\(\sqrt{36+9+4}=7\)`],a:String.raw`\(12/7\)`},
  {q:String.raw`平行平面 \(2x+y-2z=1\) 与 \(2x+y-2z=7\) 的距离。`,s:[String.raw`在第一个平面上取点 \((0,1,0)\)`,String.raw`到第二个：\(\frac{|0+1-0-7|}{\sqrt{4+1+4}}=\frac63\)`],a:'2'}],
  how:[['点到平面','先把平面写成 …= 0，再套公式'],['平行平面','一个面上取点 → 点到面'],['点到直线','|P₀P × v| ÷ |v|']]},
 
@@ -586,11 +589,11 @@ motion:{plain:String.raw`<p>位置 r(t) → 求导 → 速度 v(t) → 求导 �
 <p>考试更常反过来：给加速度，<b>积分两次</b>得到位置。每积分一次出一个常数向量，用“初速度”“初位置”定。</p>
 <p><b>抛体</b>：只有重力，\(\mathbf a=\langle0,-g\rangle\)。水平方向匀速，竖直方向匀加速。</p>
 <ul><li>最高点：竖直速度 = 0。</li><li>落地：竖直位置 = 0（或等于地面高度）。</li><li>射程：落地时间代入水平位置。</li></ul>
-<p><b>切向 / 法向加速度</b>：把 a 拆成沿着速度（a_T，改变快慢）和垂直速度（a_N，改变方向）两部分。a_T 是投影，a_N 用叉积。</p>`,
+<p><b>切向 / 法向加速度</b>：把 a 拆成沿着速度（a<sub>T</sub>，改变快慢）和垂直速度（a<sub>N</sub>，改变方向）两部分。a<sub>T</sub> 是投影，a<sub>N</sub> 用叉积。</p>`,
  steps:['v = r′，a = r″','反过来：v = ∫a + v₀，r = ∫v + r₀',String.raw`\(a_T\) = a 在 v 方向的投影 \(=\frac{\mathbf r'\cdot\mathbf r''}{|\mathbf r'|}\)`],
  ex:[{q:String.raw`从地面以 20 m/s、仰角 30° 抛出（g = 9.8）。求最大高度和射程。`,s:[String.raw`\(\mathbf v_0=\langle20\cos30^\circ,20\sin30^\circ\rangle=\langle10\sqrt3,10\rangle\)`,String.raw`\(\mathbf v(t)=\langle10\sqrt3,\ 10-9.8t\rangle\)`,String.raw`\(\mathbf r(t)=\langle10\sqrt3\,t,\ 10t-4.9t^2\rangle\)`,String.raw`最高点：\(10-9.8t=0\Rightarrow t\approx1.02\)，高度 \(\approx5.10\) m`,String.raw`落地：\(10t-4.9t^2=0\Rightarrow t=10/4.9\approx2.04\)，射程 \(10\sqrt3\cdot2.04\approx35.3\) m`],a:'最大高度约 5.10 m，射程约 35.3 m。'},
  {q:String.raw`\(\mathbf r=\langle t,t^2,0\rangle\)，求 t=1 时的 \(a_T,a_N\)。`,s:[String.raw`\(\mathbf r'(1)=\langle1,2,0\rangle,\ \mathbf r''=\langle0,2,0\rangle\)`,String.raw`\(a_T=\frac{0+4+0}{\sqrt5}=\frac4{\sqrt5}\)`,String.raw`\(\mathbf r'\times\mathbf r''=\langle0,0,2\rangle\Rightarrow a_N=\frac2{\sqrt5}\)`,String.raw`检查：\(a_T^2+a_N^2=\frac{16+4}5=4=|\mathbf a|^2\) ✓`],a:String.raw`\(a_T=4/\sqrt5,\ a_N=2/\sqrt5\)`}],
- how:[['给 a 求 r','积分两次，两次都代初值'],['最高点','竖直速度 = 0'],['落地 / 射程','竖直位置 = 地面高度，解 t'],['速率最小','写出 |v|²（避免根号）求最小'],['a_T、a_N','点积 / 叉积公式；可用 a_T²+a_N²=|a|² 检查']]},
+ how:[['给 a 求 r','积分两次，两次都代初值'],['最高点','竖直速度 = 0'],['落地 / 射程','竖直位置 = 地面高度，解 t'],['速率最小','写出 |v|²（避免根号）求最小'],['a<sub>T</sub>、a<sub>N</sub>','点积 / 叉积公式；可用 a<sub>T</sub>²+a<sub>N</sub>²=|a|² 检查']]},
 
 mvf:{plain:String.raw`<p>到这里开始进入“多个输入”的世界。\(z=f(x,y)\)：给一个地面位置 (x,y)，输出一个高度 z。所有点合起来是一张<b>曲面</b>，像一片地形。</p>
 <p><b>定义域</b>：哪些 (x,y) 能代进去。画出来是平面上的一块区域。</p>
@@ -608,10 +611,10 @@ partial:{plain:String.raw`<p>两个输入时，“导数”要问：<b>往哪个
 <p><b>二阶偏导</b>：再求一次。\(f_{xy}\) 表示先对 x、再对 y。Clairaut 定理说（函数好的时候）顺序无所谓：\(f_{xy}=f_{yx}\)，可以用来检查。</p>
 <p><b>从等高线图读符号</b>：在点上往右走（x 增大），高度变大则 \(f_x>0\)。</p>
 <p><b>隐函数</b>：z 没有单独解出来时，用 \(\frac{\partial z}{\partial x}=-\frac{F_x}{F_z}\)。</p>`,
- steps:['固定 y = b，得到一元函数 g(x) = f(x,b)','fₓ(a,b) = g′(a)，就是一元导数的定义'],
+ steps:['固定 y = b，得到一元函数 g(x) = f(x,b)','f<sub>x</sub>(a,b) = g′(a)，就是一元导数的定义'],
  ex:[{q:String.raw`\(f=x^3+x^2y^3-2y^2\)，求 \(f_x(2,1)\)、\(f_y(2,1)\)，并验证 \(f_{xy}=f_{yx}\)。`,s:[String.raw`\(f_x=3x^2+2xy^3\Rightarrow f_x(2,1)=12+4=16\)`,String.raw`\(f_y=3x^2y^2-4y\Rightarrow f_y(2,1)=12-4=8\)`,String.raw`\(f_{xy}=\partial_y(3x^2+2xy^3)=6xy^2\)`,String.raw`\(f_{yx}=\partial_x(3x^2y^2-4y)=6xy^2\) ✓`],a:String.raw`\(f_x=16,\ f_y=8\)`},
  {q:String.raw`\(x^3+y^3+z^3+6xyz=1\)，求 \(\partial z/\partial x\)。`,s:[String.raw`令 \(F=x^3+y^3+z^3+6xyz-1\)`,String.raw`\(F_x=3x^2+6yz,\ F_z=3z^2+6xy\)`],a:String.raw`\(\frac{\partial z}{\partial x}=-\frac{x^2+2yz}{z^2+2xy}\)`}],
- how:[['算偏导','另一个变量当常数'],['等高线图判断符号','沿 x 或 y 正方向走，看高度增还是减'],['隐函数','−Fₓ/F_z'],['验证方程','把偏导求出来代进去']]},
+ how:[['算偏导','另一个变量当常数'],['等高线图判断符号','沿 x 或 y 正方向走，看高度增还是减'],['隐函数','−F<sub>x</sub>/F<sub>z</sub>'],['验证方程','把偏导求出来代进去']]},
 
 tplane:{plain:String.raw`<p>站在曲面上一点，放大再放大，脚下会越来越像一块平板。这块平板就是<b>切平面</b>。</p>
 <p>切平面需要什么？一个点 + 一个法向量（12.5 的套路）。点是 \((a,b,f(a,b))\)。方向从偏导来：</p>
@@ -622,7 +625,7 @@ tplane:{plain:String.raw`<p>站在曲面上一点，放大再放大，脚下会�
  steps:[String.raw`x 方向切线斜率 \(f_x\)，y 方向切线斜率 \(f_y\)`,String.raw`过 \((a,b,f(a,b))\) 且两个方向斜率分别为 \(f_x,f_y\) 的平面：\(z-z_0=f_x(x-a)+f_y(y-b)\)`,String.raw`等价写法：法向量 \(\langle f_x,f_y,-1\rangle\)`],
  ex:[{q:String.raw`求 \(z=2x^2+y^2\) 在 \((1,1,3)\) 的切平面。`,s:[String.raw`\(f_x=4x=4,\ f_y=2y=2\)`,String.raw`\(z-3=4(x-1)+2(y-1)\)`],a:String.raw`\(z=4x+2y-3\)`},
  {q:String.raw`用线性化近似 \(\sqrt{3.02^2+3.97^2}\)。`,s:[String.raw`取 \(f=\sqrt{x^2+y^2}\)，基准点 \((3,4)\)（好算的点），\(f=5\)`,String.raw`\(f_x=x/f=3/5,\ f_y=y/f=4/5\)`,String.raw`\(dx=0.02,\ dy=-0.03\)`,String.raw`\(L=5+0.6(0.02)+0.8(-0.03)=4.988\)`],a:String.raw`\(\approx4.988\)（真值 4.98812）`}],
- how:[['z=f(x,y) 的切平面','fₓ、f_y 在点上的值 → 套公式'],['近似数值','选附近“好算”的点当基准 → L(x,y)'],['估计误差/变化','dz = fₓdx + f_ydy'],['切平面水平','fₓ = f_y = 0']]},
+ how:[['z=f(x,y) 的切平面','f<sub>x</sub>、f<sub>y</sub> 在点上的值 → 套公式'],['近似数值','选附近“好算”的点当基准 → L(x,y)'],['估计误差/变化','dz = f<sub>x</sub>dx + f<sub>y</sub>dy'],['切平面水平','f<sub>x</sub> = f<sub>y</sub> = 0']]},
 
 chain:{plain:String.raw`<p>情景：z 依赖 x、y，而 x、y 又随时间 t 变。问：z 随 t 变得多快？</p>
 <p>t 动一下 → x 动了（带动 z），y 也动了（也带动 z）。两条影响<b>加起来</b>。</p>
@@ -648,9 +651,9 @@ crit:{plain:String.raw`<p>山顶和谷底有个共同点：站在那里，<b>往
 <p>用二阶偏导组成判别式 D 来区分：</p>
 <ul><li>D>0：两个方向弯得一样（都朝上或都朝下）。再看 \(f_{xx}\)：正 → 碗（最小）；负 → 倒扣的碗（最大）。</li><li>D<0：两个方向弯得相反 → 马鞍。</li><li>D=0：这个方法判断不了。</li></ul>
 <p><b>最难的部分通常是解方程组</b>。技巧：从一个方程解出 y=…，代入另一个；遇到 \(x^3=x\) 这种，<b>移项因式分解</b>，不要两边除以 x（会丢掉 x=0 的解）。</p>`,
- steps:['光滑的极值点处切平面水平','切平面水平 ⇔ fₓ = f_y = 0','二阶：看曲面在点附近是碗、倒碗还是马鞍 → D'],
+ steps:['光滑的极值点处切平面水平','切平面水平 ⇔ f<sub>x</sub> = f<sub>y</sub> = 0','二阶：看曲面在点附近是碗、倒碗还是马鞍 → D'],
  ex:[{q:String.raw`求 \(f=x^4+y^4-4xy+1\) 的局部极值和鞍点。`,s:[String.raw`\(f_x=4x^3-4y=0\Rightarrow y=x^3\)`,String.raw`\(f_y=4y^3-4x=0\Rightarrow x=y^3=x^9\)`,String.raw`\(x^9-x=x(x^8-1)=0\Rightarrow x=0,1,-1\)；点 \((0,0),(1,1),(-1,-1)\)`,String.raw`\(f_{xx}=12x^2,\ f_{yy}=12y^2,\ f_{xy}=-4\Rightarrow D=144x^2y^2-16\)`,String.raw`\((0,0)\)：\(D=-16<0\) → 鞍点`,String.raw`\((\pm1,\pm1)\)：\(D=128>0,\ f_{xx}=12>0\) → 局部最小，值 \(-1\)`],a:String.raw`鞍点 \((0,0)\)；局部最小 \(f(1,1)=f(-1,-1)=-1\)。`}],
- how:[['找并分类临界点','fₓ=f_y=0 → 列出所有点 → 逐个算 D'],['最近距离','最小化距离的平方（去掉根号），把 z 用曲面方程代掉'],['盒子体积','用约束消掉一个变量，再求两变量极值']]},
+ how:[['找并分类临界点','f<sub>x</sub>=f<sub>y</sub>=0 → 列出所有点 → 逐个算 D'],['最近距离','最小化距离的平方（去掉根号），把 z 用曲面方程代掉'],['盒子体积','用约束消掉一个变量，再求两变量极值']]},
 
 abs:{plain:String.raw`<p>上一节找的是“局部”极值（附近最高）。这里要的是整个区域里的<b>绝对</b>最大和最小。</p>
 <p>好消息：区域是<b>封闭、有界</b>的（包括边界，不会无限延伸），最值一定存在。只要把所有候选点找齐，比大小就行。</p>
@@ -675,11 +678,11 @@ seq:{plain:String.raw`<p>数列就是一串排好队的数：\(a_1,a_2,a_3,\dots
 <p>会 → 收敛，那个数叫极限；不会（越来越大，或来回跳）→ 发散。</p>
 <p>工具全是 Math 124 学过的：把 n 换成 x，用函数极限、L’Hôpital、夹逼定理。</p>
 <p><b>为什么要学</b>：后面级数“加起来等于多少”，定义就是“前 n 项和”这个数列的极限。</p>`,
- steps:['把 aₙ 看成 f(n)','若 lim_{x→∞} f(x) = L，则 aₙ → L'],
+ steps:['把 aₙ 看成 f(n)','若 lim<sub>x→∞</sub> f(x) = L，则 aₙ → L'],
  ex:[{q:String.raw`\(a_n=\frac{\ln n}{n}\)`,s:[String.raw`换成 \(\frac{\ln x}{x}\)，是 ∞/∞`,String.raw`L’Hôpital：\(\frac{1/x}{1}\to0\)`],a:'收敛到 0'},
  {q:String.raw`\(a_n=\frac{(-1)^n}{n}\)`,s:[String.raw`\(-\frac1n\le a_n\le\frac1n\)，两边都 → 0`,'夹逼'],a:'收敛到 0'},
  {q:String.raw`\(a_n=\left(1+\frac3n\right)^n\)`,s:[String.raw`公式 \(\left(1+\frac{c}{n}\right)^n\to e^c\)`],a:String.raw`\(e^3\)`}],
- how:[['分式','看最高次项，或 L’Hôpital'],['带 (−1)ⁿ','取绝对值 + 夹逼'],['1^∞ 型','取 ln 或用 e^c 公式']]},
+ how:[['分式','看最高次项，或 L’Hôpital'],['带 (−1)ⁿ','取绝对值 + 夹逼'],['1^∞ 型','取 ln 或用 e<sup>c</sup> 公式']]},
 
 series:{plain:String.raw`<p>级数 = 把数列的项<b>全部加起来</b>：\(a_1+a_2+a_3+\cdots\)。</p>
 <p>无穷多个数怎么加？先加前 n 个得到 \(s_n\)（部分和），再看 \(s_n\) 当 n→∞ 时靠近哪个数。靠近 S，就说级数和是 S。</p>
@@ -767,13 +770,13 @@ const E=[
 ['line','vfun','r₀+tv 推广'],['vfun','deriv','逐分量求导'],['deriv','arc','∫速度 = 路程'],
 ['deriv','motion','v=r′, a=r″'],['arc','curv','T 对弧长转多快'],['cross','curv','|r′×r″|','h'],
 ['mvf','partial','固定一个变量'],['partial','tplane','两条切线定平面'],['partial','chain','路径相乘相加'],
-['tplane','chain','Δz≈fₓΔx+f_yΔy'],['chain','grad','沿 u 求导'],['partial','grad','打包成向量','h'],
+['tplane','chain','Δz≈f<sub>x</sub>Δx+f<sub>y</sub>Δy'],['chain','grad','沿 u 求导'],['partial','grad','打包成向量','h'],
 ['grad','tplane','∇F = 法向量'],['partial','crit','∇f = 0'],['crit','abs','+边界+角点'],
 ['grad','lagr','相切 ⇒ ∇f∥∇g'],['abs','lagr','边界有约束'],
 ['seq','series','部分和的极限'],['series','alt','正负交替'],['series','power','1/(1−x)=Σxⁿ'],
 ['power','taylor','cₙ=f⁽ⁿ⁾(a)/n!'],['taylor','tpoly','截断前 n 项'],['alt','tpoly','误差 ≤ 下一项'],
 /* 跨部分的桥 */
-['dot','grad','D_u f = ∇f·u'],['plane','tplane','同一个平面公式'],['quad','mvf','曲面 z=f(x,y)'],
+['dot','grad','D<sub>u</sub> f = ∇f·u'],['plane','tplane','同一个平面公式'],['quad','mvf','曲面 z=f(x,y)'],
 ['deriv','chain','一元求导 → 多元'],['tplane','tpoly','T₁ = 线性化']
 ];
 const BRIDGE=[
@@ -795,14 +798,15 @@ const PATHS={
 };
 const QUICK={
  1:[['垂直 / 夹角 / 投影 / 功','点积'],['面积 / 体积 / 垂直两向量','叉积'],['平面方程','一个点 + 法向量 n'],['直线方程','一个点 + 方向 v'],['认曲面','配方 → 看符号 → 切片'],['曲线的切线','求 t₀ → r′(t₀)'],['弧长 / 曲率','|r′| 或 |r′×r″|/|r′|³'],['已知加速度求位置','积分两次 + 初值']],
- 2:[['切平面 z=f(x,y)','fₓ, f_y 代入基准点'],['切平面 F(x,y,z)=k','n = ∇F'],['近似数值','线性化 L(x,y)'],['变化率（套变量）','链式法则树状图'],['最陡 / 方向导数','∇f，再点积 u'],['极值分类','∇f=0 → D 判别'],['闭区域最值','内部 + 边界 + 角点'],['“subject to” 最值','∇f = λ∇g']],
+ 2:[['切平面 z=f(x,y)','f<sub>x</sub>, f<sub>y</sub> 代入基准点'],['切平面 F(x,y,z)=k','n = ∇F'],['近似数值','线性化 L(x,y)'],['变化率（套变量）','链式法则树状图'],['最陡 / 方向导数','∇f，再点积 u'],['极值分类','∇f=0 → D 判别'],['闭区域最值','内部 + 边界 + 角点'],['“subject to” 最值','∇f = λ∇g']],
  3:[['数列极限','当函数，L’Hôpital / 夹逼'],['级数求和','几何？裂项？认 Maclaurin？'],['交错级数误差','≤ 下一项'],['幂级数 + R','凑 1/(1−□)，|□|<1'],['求 f⁽ⁿ⁾(0)','写出级数 → n!·cₙ'],['用级数求极限','展开前几项'],['近似值 + 误差','Tₙ → 交错估计 或 Taylor 不等式']]
 };
 
 /* ================= 交互图形引擎（纯 Canvas，按需重绘） ================= */
 const COL={b:'#2563eb',o:'#ea580c',p:'#9333ea',r:'#d1342f',g:'#059669',k:'#222',m:'#9a978f'};
 const deg=Math.PI/180, TAU=2*Math.PI;
-const f2=x=>{const v=Math.round(x*100)/100;return (Object.is(v,-0)?0:v).toFixed(2);};
+const f2=x=>{const v=Math.round(x*100)/100;const s=(Object.is(v,-0)?0:v).toFixed(2);return s[0]==='-'?'−'+s.slice(1):s;};
+const term=(c,v,a)=>`${c<0?' − ':' + '}${f2(Math.abs(c))}(${v} ${a<0?'+':'−'} ${f2(Math.abs(a))})`;
 const add3=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], sc3=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
 const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const norm=a=>Math.hypot(...a), unit=a=>sc3(a,1/(norm(a)||1));
@@ -994,7 +998,7 @@ curv:{title:'曲率 κ = 1 / 贴合圆的半径',view:[-2.6,2.6,-.6,3.6],eq:1,ct
  tip:'橙色圆叫“密切圆”：在这一点和曲线贴得最紧的圆。曲线越弯，这个圆越小，κ = 1/R 越大。拖到 x = 0：那里最弯，κ = 2，圆半径只有 0.5。往两边拖，曲线越来越直，圆越来越大。',
  draw(G,S){G.grid();G.fn(x=>x*x,COL.b,3);const x=S.x,y=x*x,fp=2*x,k=2/Math.pow(1+fp*fp,1.5),cx=x-fp*(1+fp*fp)/2,cy=y+(1+fp*fp)/2;
   G.circle(cx,cy,1/k,COL.o,2.2);G.seg(cx,cy,x,y,COL.o,1.5,[4,4]);G.fn(X=>y+fp*(X-x),'#999',1.5,x-1.3,x+1.3,[5,4]);G.dot(x,y,COL.r,6);G.dot(cx,cy,COL.o,4);
-  return `y = x²：κ = |f″| / (1 + f′²)^{3/2} = 2 / (1 + ${f2(fp*fp)})^{1.5} = <b>${f2(k)}</b>　　半径 R = 1/κ = ${f2(1/k)}`;}},
+  return `y = x²：κ = |f″| / (1 + f′²)<sup>3/2</sup> = 2 / (1 + ${f2(fp*fp)})<sup>1.5</sup> = <b>${f2(k)}</b>　　半径 R = 1/κ = ${f2(1/k)}`;}},
 motion:{title:'抛体运动：速度箭头、最高点、射程',eq:1,h:340,ctrl:[{k:'v',l:'初速度 (m/s)',min:5,max:30,step:.5,v:20},{k:'a',l:'仰角（度）',min:10,max:80,step:1,v:30},{k:'f',l:'时间进度',min:0,max:1,step:.005,v:.35}],
  view:S=>{const a=S.a*deg,vx=S.v*Math.cos(a),vy=S.v*Math.sin(a),T=2*vy/9.8,R=vx*T,H=vy*vy/19.6,m=Math.max(R,H*1.4);return [-.06*m,1.1*m,-.12*m,Math.max(H*1.35,.35*m)];},
  tip:'默认值就是例 1（20 m/s，30°）。蓝箭头是速度 v，虚线是它的水平、竖直两个分量；红箭头是加速度，一直朝下。拖动“时间进度”：水平分量始终不变，竖直分量越来越小，到最高点变成 0，然后变负。把仰角调到 45°，射程最大。',
@@ -1013,22 +1017,22 @@ mvf:{title:'曲面 z = f(x, y) 和它底下的等高线地图',d3:1,R:2.7,init:{
   G.poly([[-d,-d,S.k],[d,-d,S.k],[d,d,S.k],[-d,d,S.k]],'rgba(209,52,47,.08)','rgba(209,52,47,.35)');
   const segs=contour(F.f,-d,d,-d,d,44,S.k);segs.forEach(s=>{G.line([s[0][0],s[0][1],fl],[s[1][0],s[1][1],fl],COL.r,2.4);G.line([s[0][0],s[0][1],S.k],[s[1][0],s[1][1],S.k],COL.r,2.4);});
   return `${F.name}　等高线 f(x, y) = ${f2(S.k)}：${segs.length?'红线':'不存在（这个高度切不到）'}`;}},
-partial:{title:'偏导数 fₓ：用竖直平面 y = b 切曲面，看切线斜率',d3:1,R:2.5,center:()=>[0,0,.9],ctrl:[{k:'a',l:'点的 x（a）',min:-1.5,max:1.5,step:.02,v:.9},{k:'b',l:'点的 y（b）',min:-1.5,max:1.5,step:.02,v:.6},{k:'dir',l:'只动哪个变量',opt:[['x','只动 x → fₓ'],['y','只动 y → f_y']],v:'x'}],
- tip:'曲面是 f = 2 − x²/2 − y²/4（一座山）。橙色竖直平面把山切出一条曲线（橙），红线是这条曲线在点上的切线，它的斜率就是偏导数。点在山顶右边时 fₓ < 0（往右走在下坡）；在左边时 fₓ > 0。',
+partial:{title:'偏导数 f<sub>x</sub>：用竖直平面 y = b 切曲面，看切线斜率',d3:1,R:2.5,center:()=>[0,0,.9],ctrl:[{k:'a',l:'点的 x（a）',min:-1.5,max:1.5,step:.02,v:.9},{k:'b',l:'点的 y（b）',min:-1.5,max:1.5,step:.02,v:.6},{k:'dir',l:'只动哪个变量',opt:[['x','只动 x（看 fx）'],['y','只动 y（看 fy）']],v:'x'}],
+ tip:'曲面是 f = 2 − x²/2 − y²/4（一座山）。橙色竖直平面把山切出一条曲线（橙），红线是这条曲线在点上的切线，它的斜率就是偏导数。点在山顶右边时 f<sub>x</sub> < 0（往右走在下坡）；在左边时 f<sub>x</sub> > 0。',
  draw(G,S){const f=(x,y)=>2-x*x/2-y*y/4,a=S.a,b=S.b,z=f(a,b),fx=-a,fy=-b/2,X=S.dir==='x';
   G.axes(2);G.surf(f,-1.8,1.8,-1.8,1.8,20,z=>`hsla(${215-185*Math.max(0,Math.min(1,(z+.5)/2.5))},60%,72%,.55)`);
   if(X){G.poly([[-1.9,b,-.6],[1.9,b,-.6],[1.9,b,2.3],[-1.9,b,2.3]],'rgba(234,88,12,.1)','rgba(234,88,12,.4)');const c=[];for(let i=0;i<=60;i++){const x=-1.8+3.6*i/60;c.push([x,b,f(x,b)]);}G.path(c,COL.o,3.2);G.line([a-.9,b,z-.9*fx],[a+.9,b,z+.9*fx],COL.r,3.2);}
   else{G.poly([[a,-1.9,-.6],[a,1.9,-.6],[a,1.9,2.3],[a,-1.9,2.3]],'rgba(234,88,12,.1)','rgba(234,88,12,.4)');const c=[];for(let i=0;i<=60;i++){const y=-1.8+3.6*i/60;c.push([a,y,f(a,y)]);}G.path(c,COL.o,3.2);G.line([a,b-.9,z-.9*fy],[a,b+.9,z+.9*fy],COL.r,3.2);}
   G.dot([a,b,z],COL.k,6);
-  return `点 (${f2(a)}, ${f2(b)})，高度 f = ${f2(z)}<br>fₓ = −x = <b>${f2(fx)}</b>　　f_y = −y/2 = <b>${f2(fy)}</b>　（现在画的是 ${X?'fₓ':'f_y'} 的切线）`;}},
+  return `点 (${f2(a)}, ${f2(b)})，高度 f = ${f2(z)}<br>f<sub>x</sub> = −x = <b>${f2(fx)}</b>　　f<sub>y</sub> = −y/2 = <b>${f2(fy)}</b>　（现在画的是 ${X?'f<sub>x</sub>':'f<sub>y</sub>'} 的切线）`;}},
 tplane:{title:'切平面：放大到足够近，曲面就像一块平板',d3:1,R:2.4,center:S=>[S.a,S.b,(S.a*S.a/2+S.b*S.b/4)],ctrl:[{k:'a',l:'点的 x（a）',min:-1.2,max:1.2,step:.02,v:.8},{k:'b',l:'点的 y（b）',min:-1.2,max:1.2,step:.02,v:-.6},{k:'zoom',l:'放大倍数',min:1,max:6,step:.1,v:1}],
- tip:'曲面是 f = x²/2 + y²/4（一个碗），蓝色是点上的切平面，红箭头是法向量 ⟨fₓ, f_y, −1⟩ 的反方向。拖动“放大倍数”：越放大，彩色曲面和蓝色平面越分不出来。这就是“在一点附近用平面代替曲面”能成立的原因。',
+ tip:'曲面是 f = x²/2 + y²/4（一个碗），蓝色是点上的切平面，红箭头是法向量 ⟨f<sub>x</sub>, f<sub>y</sub>, −1⟩ 的反方向。拖动“放大倍数”：越放大，彩色曲面和蓝色平面越分不出来。这就是“在一点附近用平面代替曲面”能成立的原因。',
  draw(G,S){const f=(x,y)=>x*x/2+y*y/4,a=S.a,b=S.b,z=f(a,b),fx=a,fy=b/2,r=2/S.zoom,L=(x,y)=>z+fx*(x-a)+fy*(y-b);
   G.surf(f,a-r,a+r,b-r,b+r,20,hcol(z-r,z+r));
   const q=r*.6;G.poly([[a-q,b-q,L(a-q,b-q)],[a+q,b-q,L(a+q,b-q)],[a+q,b+q,L(a+q,b+q)],[a-q,b+q,L(a-q,b+q)]],'rgba(37,99,235,.3)','rgba(37,99,235,.8)');
   G.arrow([a,b,z],sc3(unit([-fx,-fy,1]),r*.5),COL.r,'法向量',2.6);G.dot([a,b,z],COL.k,6);
   const dx=.1,X=a+dx,Y=b+dx;
-  return `L(x, y) = ${f2(z)} + ${f2(fx)}(x − ${f2(a)}) + ${f2(fy)}(y − ${f2(b)})<br>往旁边走 0.1：f = ${f2(f(X,Y))}，L = ${f2(L(X,Y))}，只差 ${(f(X,Y)-L(X,Y)).toFixed(4)}`;}},
+  return `L(x, y) = ${f2(z)}${term(fx,'x',a)}${term(fy,'y',b)}<br>往旁边走 0.1：f = ${f2(f(X,Y))}，L = ${f2(L(X,Y))}，只差 ${(f(X,Y)-L(X,Y)).toFixed(4)}`;}},
 chain:{title:'链式法则的树状图：路径上相乘，路径之间相加',view:[0,10,0,6.2],h:320,ctrl:[{k:'m',l:'情况',opt:[['t','x、y 都是 t 的函数 → dz/dt'],['s','x、y 是 s、t 的函数 → ∂z/∂s']],v:'t'}],
  tip:'红色是从 z 走到目标变量的所有路径。每条路径把线上的导数乘起来，再把所有路径加起来，就是答案。第二种情况里，通往 t 的线是灰的，因为求 ∂z/∂s 用不到它们。',
  draw(G,S){const N0={z:[5,5.4],x:[2.6,3.2],y:[7.4,3.2]},T=S.m==='t';const bot=T?{t:[5,.9]}:{s:[3.4,.9],t:[6.6,.9]};
@@ -1045,9 +1049,9 @@ grad:{title:'梯度 ∇f：指向最陡上坡，并且垂直于等高线',view:[
   if(c>1e-4)G.ell(Math.sqrt(c),Math.sqrt(c/2),COL.r,2.2);
   const k=.28;G.arrow(a,b,a+g[0]*k,b+g[1]*k,COL.r,'∇f',3.2);G.arrow(a,b,a+u[0]*.8,b+u[1]*.8,COL.b,'u',2.8);G.dot(a,b,COL.k,5);
   const th=Math.acos(Math.max(-1,Math.min(1,D/(gl||1))))/deg;
-  return `∇f = ⟨2x, 4y⟩ = ⟨${f2(g[0])}, ${f2(g[1])}⟩，|∇f| = ${f2(gl)}<br>D_u f = ∇f · u = |∇f| cosθ = ${f2(gl)} × cos ${th.toFixed(0)}° = <b>${f2(D)}</b>　${Math.abs(D)<.05?'（沿等高线：不变）':D>gl-.02?'（最大！）':''}`;}},
+  return `∇f = ⟨2x, 4y⟩ = ⟨${f2(g[0])}, ${f2(g[1])}⟩，|∇f| = ${f2(gl)}<br>D<sub>u</sub> f = ∇f · u = |∇f| cosθ = ${f2(gl)} × cos ${th.toFixed(0)}° = <b>${f2(D)}</b>　${Math.abs(D)<.05?'（沿等高线：不变）':D>gl-.02?'（最大！）':''}`;}},
 crit:{title:'临界点：山顶、谷底、马鞍',d3:1,R:2.5,ctrl:[{k:'fn',l:'函数',opt:[['min','碗：x² + y²'],['max','倒碗：−x² − y²'],['sad','马鞍：x² − y²'],['ex','例 1：x⁴ + y⁴ − 4xy + 1']],v:'ex'}],
- tip:'黑点是临界点，小蓝方块是那里的切平面：全都是水平的（fₓ = f_y = 0）。但形状不同：碗底是最小，倒碗顶是最大，马鞍是一个方向往上、另一个方向往下。旋转“例 1”，你能看到两个谷底和中间的一个马鞍，和例题答案一样。',
+ tip:'黑点是临界点，小蓝方块是那里的切平面：全都是水平的（f<sub>x</sub> = f<sub>y</sub> = 0）。但形状不同：碗底是最小，倒碗顶是最大，马鞍是一个方向往上、另一个方向往下。旋转“例 1”，你能看到两个谷底和中间的一个马鞍，和例题答案一样。',
  draw(G,S){const F=CR[S.fn];G.axes(2);G.surf(F.f,-F.d,F.d,-F.d,F.d,26,hcol(F.z0,F.z1),[F.z0-.01,F.z1]);
   F.pts.forEach(p=>{const z=F.f(p[0],p[1]),q=.32;G.poly([[p[0]-q,p[1]-q,z],[p[0]+q,p[1]-q,z],[p[0]+q,p[1]+q,z],[p[0]-q,p[1]+q,z]],'rgba(37,99,235,.45)',COL.b);G.dot([p[0],p[1],z],COL.k,6);});
   return F.say;}},
@@ -1058,7 +1062,7 @@ abs:{title:'闭区域上的最值：内部 + 边界 + 角点，全部比大小',
   G.pl([[0,0],[3,0],[3,2],[0,2],[0,0]],'#333',2);
   const st=+S.st,C=[[1,1,'内部',1],[2,2,'边界 y=2',2],[0,0,'角点',3],[3,0,'角点',3],[3,2,'角点',3],[0,2,'角点',3]];
   C.filter(c=>c[3]<=st).forEach(c=>{const v=f(c[0],c[1]);const col=st===4?(v===9?COL.r:v===0?COL.b:'#555'):'#222';G.dot(c[0],c[1],col,st===4&&(v===9||v===0)?8:6);G.text(c[0],c[1],`f = ${v}`,col);});
-  return ['内部：fₓ = 2x − 2y = 0，f_y = −2x + 2 = 0 → (1, 1)，f = 1','边界 y = 2 上 f = (x − 2)²，最小在 (2, 2)，f = 0（其它边的极值都在角点）','四个角：f(0,0) = 0，f(3,0) = 9，f(3,2) = 1，f(0,2) = 4','<b>最大 9 在 (3, 0)；最小 0 在 (0, 0) 和 (2, 2)</b>'][st-1];}},
+  return ['内部：f<sub>x</sub> = 2x − 2y = 0，f<sub>y</sub> = −2x + 2 = 0 → (1, 1)，f = 1','边界 y = 2 上 f = (x − 2)²，最小在 (2, 2)，f = 0（其它边的极值都在角点）','四个角：f(0,0) = 0，f(3,0) = 9，f(3,2) = 1，f(0,2) = 4','<b>最大 9 在 (3, 0)；最小 0 在 (0, 0) 和 (2, 2)</b>'][st-1];}},
 lagr:{title:'拉格朗日：沿约束走，到 ∇f 与 ∇g 平行的地方',view:[-1.9,1.9,-1.4,1.4],eq:1,ctrl:[{k:'t',l:'点在圆上的位置（度）',min:0,max:360,step:1,v:35}],
  tip:'灰色椭圆是 f = x² + 2y² 的等高线，蓝圆是约束 x² + y² = 1。沿圆拖动点：大多数位置，红 ∇f 和蓝 ∇g 方向不同，说明沿着圆再走一点，f 还会变大或变小。只有 0°、90°、180°、270° 四个位置两箭头平行：这时穿过点的等高线（红）刚好和圆相切。这 4 个点就是候选点。',
  draw(G,S){G.grid();[.5,1,1.5,2,2.5,3].forEach(c=>G.ell(Math.sqrt(c),Math.sqrt(c/2),'#d6d2c8',1.2));G.circle(0,0,1,COL.b,2.5);
@@ -1120,16 +1124,16 @@ const QS={
  cy:{eq:'x² + y² = 1（缺 z）',surf:[[(u,v)=>[Math.cos(v),Math.sin(v),u],-1.8,1.8,0,TAU,10,28]],trace:k=>Math.abs(k)<=1.8?[ring(1,1,k)]:[],say:()=>'永远是同一个圆 → 沿 z 方向无限拉长'}
 };
 const MV={
- peak:{name:'山峰 f = 2e^(−x²−y²)',f:(x,y)=>2*Math.exp(-x*x-y*y),d:2,lv:[.2,.5,.9,1.3,1.7],z0:0,z1:2},
+ peak:{name:'山峰 f = 2e<sup>−x²−y²</sup>',f:(x,y)=>2*Math.exp(-x*x-y*y),d:2,lv:[.2,.5,.9,1.3,1.7],z0:0,z1:2},
  bowl:{name:'碗 f = 0.55(x² + y²) − 1.5',f:(x,y)=>.55*(x*x+y*y)-1.5,d:2,lv:[-1.2,-.8,-.3,.3,1,1.8],z0:-1.5,z1:2.2},
  sad:{name:'马鞍 f = 0.45(y² − x²)',f:(x,y)=>.45*(y*y-x*x),d:2,lv:[-1.2,-.7,-.3,.3,.7,1.2],z0:-1.8,z1:1.8},
  wave:{name:'波浪 f = sin x · cos y',f:(x,y)=>Math.sin(x)*Math.cos(y),d:2.6,lv:[-.8,-.4,.4,.8],z0:-1,z1:1}
 };
 const CR={
- min:{f:(x,y)=>.5*(x*x+y*y)-1,d:1.8,z0:-1,z1:2.3,pts:[[0,0]],say:'fₓₓ = 2, f_yy = 2, fₓ_y = 0 → D = 4 > 0 且 fₓₓ > 0 → <b>局部最小</b>'},
- max:{f:(x,y)=>1-.5*(x*x+y*y),d:1.8,z0:-2.3,z1:1,pts:[[0,0]],say:'fₓₓ = −2, f_yy = −2, fₓ_y = 0 → D = 4 > 0 且 fₓₓ < 0 → <b>局部最大</b>'},
- sad:{f:(x,y)=>.5*(x*x-y*y),d:1.8,z0:-1.7,z1:1.7,pts:[[0,0]],say:'fₓₓ = 2, f_yy = −2 → D = −4 < 0 → <b>鞍点</b>（x 方向是谷，y 方向是山）'},
- ex:{f:(x,y)=>.5*(x**4+y**4-4*x*y+1),d:1.65,z0:-.6,z1:2.4,pts:[[0,0],[1,1],[-1,-1]],say:'(0,0)：D = −16 → <b>鞍点</b>　(1,1) 与 (−1,−1)：D = 128 > 0, fₓₓ = 12 > 0 → <b>局部最小</b>，f = −1（图里高度缩小一半）'}
+ min:{f:(x,y)=>.5*(x*x+y*y)-1,d:1.8,z0:-1,z1:2.3,pts:[[0,0]],say:'f<sub>xx</sub> = 2, f<sub>yy</sub> = 2, f<sub>xy</sub> = 0 → D = 4 > 0 且 f<sub>xx</sub> > 0 → <b>局部最小</b>'},
+ max:{f:(x,y)=>1-.5*(x*x+y*y),d:1.8,z0:-2.3,z1:1,pts:[[0,0]],say:'f<sub>xx</sub> = −2, f<sub>yy</sub> = −2, f<sub>xy</sub> = 0 → D = 4 > 0 且 f<sub>xx</sub> < 0 → <b>局部最大</b>'},
+ sad:{f:(x,y)=>.5*(x*x-y*y),d:1.8,z0:-1.7,z1:1.7,pts:[[0,0]],say:'f<sub>xx</sub> = 2, f<sub>yy</sub> = −2 → D = −4 < 0 → <b>鞍点</b>（x 方向是谷，y 方向是山）'},
+ ex:{f:(x,y)=>.5*(x**4+y**4-4*x*y+1),d:1.65,z0:-.6,z1:2.4,pts:[[0,0],[1,1],[-1,-1]],say:'(0,0)：D = −16 → <b>鞍点</b>　(1,1) 与 (−1,−1)：D = 128 > 0, f<sub>xx</sub> = 12 > 0 → <b>局部最小</b>，f = −1（图里高度缩小一半）'}
 };
 const SQ={ln:{f:n=>Math.log(n)/n,L:0,yr:[-.05,.42]},alt:{f:n=>(-1)**n/n,L:0,yr:[-1.05,.6]},fr:{f:n=>n/(n+1),L:1,yr:[0,1.12]},e3:{f:n=>(1+3/n)**n,L:Math.exp(3),yr:[0,21.5]}};
 const _fa=k=>{let r=1;for(let i=2;i<=k;i++)r*=i;return r;};
@@ -1164,26 +1168,26 @@ deriv:[['某点的切线和单位切向量。','切线 = 点 + 方向，方向�
 arc:[['一段曲线的长度。','L = ∫|r′(t)| dt。','求 r′ → 求长度 → 根号里凑成完全平方 → 积分。'],
  ['螺旋线一圈的长度。','同一个公式；螺旋线的速率是常数。','|r′| 是常数，直接乘以时间长度。']],
 curv:[['螺旋线的曲率。','空间曲线用 κ = |r′ × r″| / |r′|³。','求 r′、r″ → 叉积 → 两个长度 → 代入。'],
- ['y = x² 哪里最弯。','平面曲线公式 κ = |f″| / (1 + f′²)^{3/2}；“最弯”就是 κ 最大。','写出 κ(x) → 分子是常数，所以看分母最小在哪。']],
+ ['y = x² 哪里最弯。','平面曲线公式 κ = |f″| / (1 + f′²)<sup>3/2</sup>；“最弯”就是 κ 最大。','写出 κ(x) → 分子是常数，所以看分母最小在哪。']],
 motion:[['最大高度和射程。','位置 r(t)（由加速度积分两次得到）；最高点时竖直速度 = 0；落地时竖直位置 = 0。','把初速度分解 → 积分两次写出 r(t) → 用两个条件分别解 t → 代回。'],
- ['t = 1 时的切向、法向加速度。','a_T 是投影（点积），a_N 用叉积。','求 r′(1)、r″ → 分别代入两个公式 → 用 a_T² + a_N² = |a|² 检查。']],
+ ['t = 1 时的切向、法向加速度。','a<sub>T</sub> 是投影（点积），a<sub>N</sub> 用叉积。','求 r′(1)、r″ → 分别代入两个公式 → 用 a<sub>T</sub>² + a<sub>N</sub>² = |a|² 检查。']],
 mvf:[['函数的定义域。','三条限制：根号里 ≥ 0、分母 ≠ 0、ln 里 > 0。','逐条写出不等式 → 在 xy 平面上画出区域 → 合起来。'],
  ['两个函数的等高线。','等高线就是令 f(x, y) = k。','取几个 k，解出曲线，认出是圆还是抛物线。']],
-partial:[['某点的两个偏导，并验证混合偏导相等。','求 fₓ 时把 y 当常数，求 f_y 时把 x 当常数。','分别求导 → 代点 → 再对结果求一次另一变量的导，比较。'],
- ['隐函数的 ∂z/∂x。','z 没有单独解出时，∂z/∂x = −Fₓ / F_z。','移项写成 F = 0 → 求 Fₓ、F_z → 相除加负号。']],
-tplane:[['曲面在某点的切平面。','切平面公式要三样东西：z₀、fₓ(a,b)、f_y(a,b)。','求两个偏导 → 代点 → 套公式 → 整理。'],
- ['一个难算的数的近似值。','线性化 L(x,y) 在“好算的基准点”附近很准；需要 f、fₓ、f_y 在基准点的值。','认出函数是 √(x² + y²) → 选附近的 (3, 4) → 算三个值 → 代 dx、dy。']],
+partial:[['某点的两个偏导，并验证混合偏导相等。','求 f<sub>x</sub> 时把 y 当常数，求 f<sub>y</sub> 时把 x 当常数。','分别求导 → 代点 → 再对结果求一次另一变量的导，比较。'],
+ ['隐函数的 ∂z/∂x。','z 没有单独解出时，∂z/∂x = −F<sub>x</sub> / F<sub>z</sub>。','移项写成 F = 0 → 求 F<sub>x</sub>、F<sub>z</sub> → 相除加负号。']],
+tplane:[['曲面在某点的切平面。','切平面公式要三样东西：z₀、f<sub>x</sub>(a,b)、f<sub>y</sub>(a,b)。','求两个偏导 → 代点 → 套公式 → 整理。'],
+ ['一个难算的数的近似值。','线性化 L(x,y) 在“好算的基准点”附近很准；需要 f、f<sub>x</sub>、f<sub>y</sub> 在基准点的值。','认出函数是 √(x² + y²) → 选附近的 (3, 4) → 算三个值 → 代 dx、dy。']],
 chain:[['t = 0 时的 dz/dt。','树状图：两条路径各自相乘再相加；每个导数都要用 t = 0 时的值。','先算 t = 0 时 x、y 的值 → 算四个导数 → 代入公式。'],
  ['体积的变化率 dV/dt。','V 对 r、h 的偏导，以及 dr/dt、dh/dt（减小的取负号）。','写链式法则 → 代 r、h 和两个速率。']],
-grad:[['某方向的方向导数，以及最大变化率。','D_u f = ∇f · u（u 必须是单位向量）；最大变化率 = |∇f|。','求 ∇f 代点 → 把 v 单位化 → 点积；再求 |∇f|。'],
+grad:[['某方向的方向导数，以及最大变化率。','D<sub>u</sub> f = ∇f · u（u 必须是单位向量）；最大变化率 = |∇f|。','求 ∇f 代点 → 把 v 单位化 → 点积；再求 |∇f|。'],
  ['椭球（等高面）的切平面。','等高面 F = k 的法向量就是 ∇F。','求 ∇F → 代点得 n → 套平面公式 → 整理。']],
-crit:[['所有局部极值点和鞍点。','临界点由 fₓ = f_y = 0 给出；类型由 D = fₓₓf_yy − fₓ_y² 判断。','解方程组（代入 + 因式分解，不要两边除以 x）→ 列出所有点 → 逐点算 D。']],
+crit:[['所有局部极值点和鞍点。','临界点由 f<sub>x</sub> = f<sub>y</sub> = 0 给出；类型由 D = f<sub>xx</sub>f<sub>yy</sub> − f<sub>xy</sub>² 判断。','解方程组（代入 + 因式分解，不要两边除以 x）→ 列出所有点 → 逐点算 D。']],
 abs:[['矩形上 f 的绝对最大值和最小值。','闭区域的最值只可能在：内部临界点、边界上的极值点、角点。','按四步列出所有候选点 → 求出每点的 f 值 → 比大小。']],
 lagr:[['f 在圆上的最大值和最小值。','约束最值的必要条件：∇f = λ∇g，再加上约束本身。','列方程 → 第一个方程分情况（x = 0 或 λ = 1）→ 每种情况解出点 → 代入 f 比较。'],
  ['固定用料下盒子的最大体积。','目标是 f = xyz，约束是表面积 = 12；用拉格朗日把三个变量的关系找出来。','列 ∇f = λ∇g → 各式乘 x、y、z 让左边都变成 xyz → 比较得到 x = y、y = 2z → 代回约束。']],
 seq:[['数列的极限。','∞/∞ 型可以把 n 换成 x 用 L’Hôpital。','换成函数 → 求导 → 取极限。'],
  ['带 (−1)ⁿ 的数列极限。','正负号来回跳时，用夹逼：把它夹在 −1/n 和 1/n 之间。','取绝对值 → 两边极限都是 0 → 中间也是 0。'],
- ['1^∞ 型的极限。','公式 (1 + c/n)ⁿ → e^c。','认出 c = 3，直接写出。']],
+ ['1^∞ 型的极限。','公式 (1 + c/n)ⁿ → e<sup>c</sup>。','认出 c = 3，直接写出。']],
 series:[['一个几何级数的和。','和 = 第一项 / (1 − r)，前提 |r| < 1。','写出 n = 1 时的第一项 → 读出 r → 检查 |r| < 1 → 代公式。'],
  ['一个裂项级数的和。','部分分式拆开后，相邻项会互相抵消。','拆成 1/n − 1/(n+1) → 写出 sₙ → 取极限。'],
  ['循环小数化分数。','循环小数可以写成几何级数。','写成 27/100 + 27/100² + … → 读出 a、r → 代公式。'],
@@ -1198,9 +1202,9 @@ taylor:[['ln x 在 a = 1 的 Taylor 级数。','系数 cₙ = f⁽ⁿ⁾(1) / n!
  ['f⁽¹⁰⁾(0)。','f⁽ⁿ⁾(0) = n! · cₙ；cₙ 可以直接从已知级数读出，不用真的求 10 次导。','写出 x²eˣ 的级数 → 找 x¹⁰ 那一项的系数 → 乘 10!。'],
  ['一个 0/0 型极限。','sin x 的级数，展开后可以约掉 x³。','把 sin x 换成级数 → 化简分子 → 除以 x³ → 取极限。'],
  ['一个级数的和。','Maclaurin 表：Σ xⁿ/n! = eˣ。','对照表，看代入的是哪个 x。'],
- ['一个积不出来的积分。','e^(−x²) 的级数（在 eˣ 里把 x 换成 −x²），级数可以逐项积分。','写出级数 → 逐项积分 → 代上下限。']],
+ ['一个积不出来的积分。','e<sup>−x²</sup> 的级数（在 eˣ 里把 x 换成 −x²），级数可以逐项积分。','写出级数 → 逐项积分 → 代上下限。']],
 tpoly:[['√4.1 的近似值和误差。','选 a = 4（离 4.1 近，√4 好算）；需要 f、f′、f″ 在 4 的值；误差用 Taylor 不等式，M 是 |f‴| 在 [4, 4.1] 上的最大值。','算三个导数值 → 写 T₂ 代 4.1 → 求 f‴ 的最大值 M → 代入误差公式。'],
- ['e^0.1 的近似值和误差上界。','a = 0；M 是 |f‴| = eˣ 在 [0, 0.1] 上的最大值，取一个好算的上界即可。','写 T₂ → 用 e^0.1 < 1.2 当 M → 代入 Taylor 不等式。'],
+ ['e<sup>0.1</sup> 的近似值和误差上界。','a = 0；M 是 |f‴| = eˣ 在 [0, 0.1] 上的最大值，取一个好算的上界即可。','写 T₂ → 用 e<sup>0.1</sup> < 1.2 当 M → 代入 Taylor 不等式。'],
  ['sin 0.2 的近似和误差。','sin 的级数代 0.2 后是交错递减的，所以误差 ≤ 下一项。','用 x − x³/6 算近似 → 下一项 x⁵/120 就是误差上界。']]
 };
 /* ================= 你可能会问 ================= */
@@ -1217,10 +1221,10 @@ vfun:[['t 一定是时间吗？','不一定，它只是参数，但把它想成�
 deriv:[['r′(t) 的长度代表什么？','速率，也就是走得多快。'],['已经有 r′ 了，为什么还要单位切向量 T？','只关心方向时用 T；曲率、法向量 N 都建立在 T 上。']],
 arc:[['弧长和参数怎么选有关吗？','无关。同一段曲线不管怎么参数化，长度都一样。'],['根号里凑不成平方怎么办？','先检查导数有没有算错；考试题几乎都设计成能凑平方。']],
 curv:[['为什么不直接用 |T′(t)|？','T′(t) 是对时间求导，会受走得快慢影响；除以 |r′| 之后只剩“弯曲程度”。'],['平面曲线能用叉积公式吗？','能，补上 z = 0 就行，但 y = f(x) 那个公式更快。']],
-motion:[['a_T 是负数说明什么？','在减速。'],['怎么求速率最小的时刻？','求 |v|² 的最小值，避开根号，结果一样。']],
+motion:[['a<sub>T</sub> 是负数说明什么？','在减速。'],['怎么求速率最小的时刻？','求 |v|² 的最小值，避开根号，结果一样。']],
 mvf:[['等高线会相交吗？','不会。同一个点只有一个高度。'],['等高线图上怎么看陡不陡？','高度差相同的相邻等高线，挨得越近越陡。']],
-partial:[['f_xy 和 f_yx 一定相等吗？','二阶偏导连续时相等（Clairaut 定理），考试里的函数都满足。'],['偏导的几何意义再说一遍？','用竖直平面切曲面得到一条曲线，偏导是这条曲线的切线斜率。']],
-tplane:[['线性化什么时候准？','离基准点越近越准，离远了误差变大。'],['为什么要选“好算”的基准点？','基准点的 f、fₓ、f_y 要能精确算出来，近似才有意义。']],
+partial:[['f<sub>xy</sub> 和 f<sub>yx</sub> 一定相等吗？','二阶偏导连续时相等（Clairaut 定理），考试里的函数都满足。'],['偏导的几何意义再说一遍？','用竖直平面切曲面得到一条曲线，偏导是这条曲线的切线斜率。']],
+tplane:[['线性化什么时候准？','离基准点越近越准，离远了误差变大。'],['为什么要选“好算”的基准点？','基准点的 f、f<sub>x</sub>、f<sub>y</sub> 要能精确算出来，近似才有意义。']],
 chain:[['怎么保证不漏项？','画树状图，从 z 到目标变量有几条路径，答案就有几项。'],['题目给的是表格怎么办？','先确定要用哪一点的值，再从表里一个个查出来代入。']],
 grad:[['梯度和方向导数是什么关系？','方向导数 = 梯度 · 单位方向。梯度把所有方向的信息打包在一起。'],['为什么梯度垂直于等高线？','沿等高线走，f 不变，方向导数为 0；点积为 0 就是垂直。']],
 crit:[['临界点一定是极值吗？','不一定，也可能是鞍点。'],['D = 0 怎么办？','这个判别法失效，要换别的办法；考试一般不会让你深究。']],
@@ -1309,7 +1313,7 @@ function draw(v){
     const pa=document.createElementNS('http://www.w3.org/2000/svg','path');
     pa.setAttribute('d',d); pa.setAttribute('class','e'); pa.setAttribute('marker-end',`url(#arr${p})`);
     pa.dataset.a=e[0]; pa.dataset.b=e[1]; svg.appendChild(pa); v.paths.push(pa);
-    const lb=document.createElement('div'); lb.className='elab'; lb.textContent=e[2];
+    const lb=document.createElement('div'); lb.className='elab'; lb.innerHTML=e[2];
     lb.style.left=((x1+x2)/2)+'px'; lb.style.top=(k==='side'?A.y-16:(y1+y2)/2)+'px';
     frag.appendChild(lb); v.labels.push(lb);
   });
